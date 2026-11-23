@@ -8,7 +8,7 @@ suppressMessages({ library(tidyverse); library(jsonlite) })
 ROOT <- r"(C:\Users\danielarnon\Dropbox\My PC (LAPTOP-V9QNAF2J)\Documents\daniel\Universities\Arizona\Research\Genocide Perceptions)"
 FIG  <- file.path(ROOT, "Figures")
 
-DV_KEYS  <- c("genocide_binary", "genocide_fit", "support_action", "act_diplomatic", "act_economic",
+DV_KEYS  <- c("genocide_binary", "genocide_fit", "support_action", "support_unsure", "act_diplomatic", "act_economic",
               "act_humanitarian", "act_legal", "act_military", "act_none")
 MODEL_KEYS <- c("No controls" = "no", "With controls" = "ctrl")
 
@@ -20,7 +20,7 @@ eff_block <- function(eff, cond_order) {
     setNames(lapply(names(MODEL_KEYS), function(m) {
       s <- sub %>% filter(model == m) %>% slice(match(cond_order, condition))
       stopifnot(nrow(s) == length(cond_order))
-      transmute(s, e = estimate, lo = conf.low, hi = conf.high, p = p.value)
+      transmute(s, e = estimate, lo = conf.low, hi = conf.high, p = p.value, q = q_bh)
     }), MODEL_KEYS)
   }), DV_KEYS)
 }
@@ -47,10 +47,12 @@ t_conds <- t_means$cond
 tactic <- list(
   n = t_means$n,
   means = list(genocide_binary = t_means$mean_genocide, genocide_fit = t_means$mean_fit,
-               support_action = t_means$mean_action) %>%
-    c(setNames(lapply(DV_KEYS[4:9], function(k) t_means[[paste0("mean_", k)]]), DV_KEYS[4:9])),
+               support_action = t_means$mean_action, support_unsure = t_means$mean_unsure) %>%
+    c(setNames(lapply(DV_KEYS[5:10], function(k) t_means[[paste0("mean_", k)]]), DV_KEYS[5:10])),
   eff = eff_block(read_csv(file.path(FIG, "exp2_treatment_effects.csv"), show_col_types = FALSE), t_conds[-1]),
-  gaza = gaza_block("tactic", t_conds)
+  gaza = gaza_block("tactic", t_conds),
+  sev = read_csv(file.path(FIG, "exp2_factorial.csv"), show_col_types = FALSE) %>%
+    transmute(dv, term, e = estimate, lo = conf.low, hi = conf.high, p = p.value)
 )
 
 # --- Experiment 1: intent -----------------------------------------------------
@@ -60,8 +62,34 @@ intent <- list(
   n = i_means$n,
   means = setNames(lapply(DV_KEYS, function(k) i_means[[paste0(k, "_mean")]]), DV_KEYS),
   eff = eff_block(read_csv(file.path(FIG, "intent", "intent_treatment_effects.csv"), show_col_types = FALSE), i_conds[-1]),
-  gaza = gaza_block("intent", i_conds)
+  gaza = gaza_block("intent", i_conds),
+  prec = read_csv(file.path(FIG, "intent", "intent_precision.csv"), show_col_types = FALSE) %>%
+    filter(dv == "genocide_binary") %>% transmute(condition, mde = mde_80, ci90_low, ci90_high, equiv = equiv_bound_rejectable)
 )
+
+# --- Experiment 4: organization × labeling ------------------------------------
+l_means <- read_csv(file.path(FIG, "label", "label_summary_means.csv"), show_col_types = FALSE)
+l_conds <- l_means$arm
+label <- list(
+  n = l_means$n,
+  means = setNames(lapply(DV_KEYS, function(k) l_means[[paste0(k, "_mean")]]), DV_KEYS),
+  eff = eff_block(read_csv(file.path(FIG, "label", "label_treatment_effects.csv"), show_col_types = FALSE), l_conds[-1]),
+  gaza = gaza_block("label", l_conds),
+  sev = read_csv(file.path(FIG, "label", "label_factorial.csv"), show_col_types = FALSE) %>%
+    transmute(dv, term, e = estimate, lo = conf.low, hi = conf.high, p = p.value),
+  prec = read_csv(file.path(FIG, "label", "label_precision.csv"), show_col_types = FALSE) %>%
+    transmute(condition, mde = mde_80, ci90_low, ci90_high, equiv = equiv_bound_rejectable)
+)
+
+# Moderator balance for the Gaza analysis, and control-group comparability across surveys
+gz_bal <- read_csv(file.path(FIG, "gaza_moderator_balance.csv"), show_col_types = FALSE)
+gz_set <- function(obj, sv) { b <- filter(gz_bal, survey == sv); obj$gaza$bal_rw <- b$p_real_world_by_arm; obj$gaza$bal_gz <- b$p_gaza_by_arm; obj }
+tactic <- gz_set(tactic, "tactic"); intent <- gz_set(intent, "intent"); label <- gz_set(label, "label")
+ctl_cmp <- read_csv(file.path(FIG, "robustness", "control_comparability.csv"), show_col_types = FALSE)
+ctl_all <- read_csv(file.path(FIG, "robustness", "control_rates_all_surveys.csv"), show_col_types = FALSE)
+comparability <- list(ctl_e2 = ctl_all$genocide_rate[ctl_all$survey == "tactic"], ctl_e1 = ctl_all$genocide_rate[ctl_all$survey == "intent"],
+                      ctl_e4 = ctl_all$genocide_rate[ctl_all$survey == "label"], p_e1_e2 = ctl_cmp$p[1])
+tactic$cmp <- comparability; intent$cmp <- comparability; label$cmp <- comparability
 
 # --- Post-treatment attitude descriptives (pooled across conditions) ---------
 att_desc   <- read_csv(file.path(FIG, "secondary", "attitudes_descriptives.csv"), show_col_types = FALSE)
@@ -84,11 +112,12 @@ att_block <- function(sv) {
 }
 tactic$att <- att_block("tactic")
 intent$att <- att_block("intent")
+label$att  <- att_block("label")
 
 # --- Cross tabs: share saying "genocide" by respondent characteristic --------
 xt  <- read_csv(file.path(FIG, "crosstabs", "crosstabs_genocide_binary.csv"), show_col_types = FALSE)
 xtc <- read_csv(file.path(FIG, "crosstabs", "crosstabs_chisq.csv"), show_col_types = FALSE)
-XT_VARS <- c("age", "gender", "income", "educ", "party", "ideology", "religion", "religiosity",
+XT_VARS <- c("age", "gender", "race", "income", "educ", "party", "vote2024", "ideology", "religion", "religiosity",
              "news", "warnews", "n_platforms")
 XT_PLAT <- c(sm_facebook = "Facebook", sm_x = "Twitter/X", sm_instagram = "Instagram", sm_tiktok = "TikTok",
              sm_youtube = "YouTube", sm_other = "Other platform", sm_none = "No social media")
@@ -126,11 +155,13 @@ ses_block <- function(sv_label) {
 }
 tactic$ses <- ses_block("Exp 2: Tactic × Severity")
 intent$ses <- ses_block("Exp 1: Intent")
+label$ses  <- ses_block("Exp 4: Organization × Label")
 
 tactic$xtab <- xtab_block("Exp 2: Tactic × Severity", weighted.mean(t_means$mean_genocide, t_means$n))
 intent$xtab <- xtab_block("Exp 1: Intent", weighted.mean(i_means$genocide_binary_mean, i_means$n))
+label$xtab  <- xtab_block("Exp 4: Organization × Label", weighted.mean(l_means$genocide_binary_mean, l_means$n))
 
-js <- paste0("const DATA = ", toJSON(list(intent = intent, tactic = tactic), auto_unbox = TRUE, digits = NA,
+js <- paste0("const DATA = ", toJSON(list(intent = intent, tactic = tactic, label = label), auto_unbox = TRUE, digits = NA,
                                       dataframe = "rows"), ";")
 
 p <- file.path(ROOT, "dashboard.html")

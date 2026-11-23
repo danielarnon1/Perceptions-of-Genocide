@@ -104,12 +104,11 @@ d <- d %>%
     ),
     # DV2: Genocide fit scale (1–5)
     genocide_fit = as.numeric(exp_1_genocide_leve),
-    # DV3: Support for international action (1=Yes, 2=No → 1/0)
-    support_action = case_when(
-      exp1_takeaction == 1 ~ 1L,
-      exp1_takeaction == 2 ~ 0L,
-      TRUE ~ NA_integer_
-    ),
+    # DV3: Obligation to respond (1=Yes, 2=No, 3=Not sure). "Not sure" varies by
+    # arm, so dropping it would select on a post-treatment response: code Yes vs
+    # not-Yes and analyse "Not sure" as its own outcome.
+    support_action = as.integer(exp1_takeaction == 1),
+    support_unsure = as.integer(exp1_takeaction == 3),
     # DV4–9: Most-supported response (exp1_actiontype, select one) → one indicator per option
     act_diplomatic   = as.integer(exp1_actiontype == 1),
     act_economic     = as.integer(exp1_actiontype == 2),
@@ -173,10 +172,11 @@ CONTROLS <- c("ideology_num", "party_dem", "party_rep", "educ_num",
 # =============================================================================
 ACT_DVS <- c("act_diplomatic", "act_economic", "act_humanitarian",
              "act_legal", "act_military", "act_none")
-DVS    <- c("genocide_binary", "genocide_fit", "support_action", ACT_DVS)
+DVS    <- c("genocide_binary", "genocide_fit", "support_action", "support_unsure", ACT_DVS)
 DVLABS <- c("Genocide classification\n(binary)",
             "Genocide fit\n(1–5 scale)",
-            "Support for\ninternational action",
+            "Obligation to respond\n(Yes vs. No / Not sure)",
+            "Obligation to respond:\nNot sure",
             "Most supported: Diplomatic pressure",
             "Most supported: Economic sanctions",
             "Most supported: Humanitarian assistance",
@@ -219,7 +219,9 @@ run_models <- function(data, dv, dv_label, controls = CONTROLS) {
   )
 }
 
-all_results <- map2_dfr(DVS, DVLABS, ~ run_models(d, .x, .y))
+all_results <- map2_dfr(DVS, DVLABS, ~ run_models(d, .x, .y)) %>%
+  mutate(family = if_else(str_starts(dv, "Most supported"), "response types", "main outcomes")) %>%
+  group_by(model, family) %>% mutate(q_bh = p.adjust(p.value, "BH")) %>% ungroup()
 
 cat("\nEstimation complete. Rows:", nrow(all_results), "\n")
 print(as.data.frame(all_results))
@@ -272,7 +274,7 @@ p <- ggplot(plot_df,
   )
 
 ggsave(file.path(OUT_DIR, "fig_tactic_severity.png"), p,
-       width = 14, height = 11, dpi = 300)
+       width = 14, height = 13, dpi = 300)
 message("Saved: fig_tactic_severity.png")
 
 # =============================================================================
@@ -287,6 +289,7 @@ summary_table <- d %>%
     se_genocide   = sd(genocide_binary,   na.rm = TRUE) / sqrt(n()),
     mean_fit      = mean(genocide_fit,    na.rm = TRUE),
     mean_action   = mean(support_action,  na.rm = TRUE),
+    mean_unsure   = mean(support_unsure,  na.rm = TRUE),
     across(all_of(ACT_DVS), ~ mean(.x, na.rm = TRUE), .names = "mean_{.col}"),
     .groups = "drop"
   )
@@ -299,3 +302,35 @@ write_csv(summary_table,  file.path(OUT_DIR, "exp2_summary_means.csv"))
 cat("\nAll outputs saved to:", OUT_DIR, "\n")
 
 
+
+# =============================================================================
+# 10. Factorial analysis of the six treated arms (tactic × severity)
+#     PAP H4 (severity/tactic) and H7 (interaction) are framed factorially.
+# =============================================================================
+fac <- d %>% filter(!is.na(cond), cond != COND_LABELS[1]) %>%
+  mutate(tactic = factor(str_extract(condition, "kill|sex|infra"), c("kill", "sex", "infra"),
+                         c("Killing", "Sexual violence", "Infrastructure")),
+         high = as.integer(str_detect(condition, "high")))
+wald_p <- function(fit, pattern) {
+  k <- grep(pattern, names(coef(fit))); b <- coef(fit)[k]; V <- vcov(fit)[k, k, drop = FALSE]
+  pchisq(as.numeric(t(b) %*% solve(V, b)), length(k), lower.tail = FALSE)
+}
+factorial <- map_dfr(c(genocide_binary = "Genocide classification (binary)", genocide_fit = "Genocide fit (1–5)"), function(lbl) {
+  dv <- names(which(c(genocide_binary = "Genocide classification (binary)", genocide_fit = "Genocide fit (1–5)") == lbl))
+  main <- lm_robust(as.formula(paste(dv, "~ tactic + high")), data = fac, se_type = "HC2")
+  inter <- lm_robust(as.formula(paste(dv, "~ tactic * high")), data = fac, se_type = "HC2")
+  within <- map_dfr(levels(fac$tactic), function(tc) {
+    f <- lm_robust(as.formula(paste(dv, "~ high")), data = filter(fac, tactic == tc), se_type = "HC2")
+    tibble(term = paste("High vs. low severity:", tc), estimate = coef(f)[["high"]], conf.low = f$conf.low[["high"]],
+           conf.high = f$conf.high[["high"]], p.value = f$p.value[["high"]])
+  })
+  bind_rows(
+    tibble(term = "Severity main effect (avg. over tactics)", estimate = coef(main)[["high"]],
+           conf.low = main$conf.low[["high"]], conf.high = main$conf.high[["high"]], p.value = main$p.value[["high"]]),
+    tibble(term = "Tactic main effect (joint test)", estimate = NA, conf.low = NA, conf.high = NA, p.value = wald_p(main, "^tactic")),
+    tibble(term = "Tactic × severity interaction (joint test)", estimate = NA, conf.low = NA, conf.high = NA,
+           p.value = wald_p(inter, ":high")),
+    within) %>% mutate(dv = lbl, .before = 1)
+})
+write_csv(factorial, file.path(OUT_DIR, "exp2_factorial.csv"))
+cat("\n== Exp 2 factorial (treated arms) ==\n"); print(factorial %>% mutate(across(where(is.numeric), ~ round(.x, 3))), n = Inf)

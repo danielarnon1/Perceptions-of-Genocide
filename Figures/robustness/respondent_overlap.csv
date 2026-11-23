@@ -1,0 +1,2 @@
+n_tactic,n_intent,shared_case_ids,note
+2500,1300,0,"case_id is a per-response ID, so a panelist taking both surveys would not be detectable here; Verasight panelist IDs are needed."

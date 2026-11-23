@@ -1,37 +1,61 @@
 survey,p_chi,var
 Exp 1: Intent,4.670816909379756e-4,age
 Exp 2: Tactic × Severity,0.0465630881929614,age
+Exp 4: Organization × Label,2.805035530565793e-10,age
 Exp 1: Intent,4.328893783745576e-6,gender
 Exp 2: Tactic × Severity,4.0574816688386237e-7,gender
+Exp 4: Organization × Label,1.5720965563397847e-9,gender
+Exp 1: Intent,0.006522253806680718,race
+Exp 2: Tactic × Severity,6.652594640854872e-13,race
+Exp 4: Organization × Label,1.1908186835013873e-13,race
 Exp 1: Intent,0.03384774508851758,income
 Exp 2: Tactic × Severity,5.968850963643888e-4,income
+Exp 4: Organization × Label,3.672229417777664e-18,income
 Exp 1: Intent,0.005319506037578034,educ
 Exp 2: Tactic × Severity,1.1635129780230118e-8,educ
+Exp 4: Organization × Label,9.374608392334771e-18,educ
 Exp 1: Intent,0.0016549948966969106,party
 Exp 2: Tactic × Severity,0.02676849694806103,party
+Exp 4: Organization × Label,6.607814538241212e-10,party
+Exp 1: Intent,0.2014347228213425,vote2024
+Exp 2: Tactic × Severity,0.054882918669799,vote2024
+Exp 4: Organization × Label,1.6072597969740445e-13,vote2024
 Exp 1: Intent,2.158189640832454e-4,ideology
 Exp 2: Tactic × Severity,0.017530762864309584,ideology
+Exp 4: Organization × Label,4.3439227153119953e-10,ideology
 Exp 1: Intent,0.17942404893766278,religion
 Exp 2: Tactic × Severity,1.9145402086715848e-7,religion
+Exp 4: Organization × Label,2.131445506134528e-4,religion
 Exp 1: Intent,0.846196620812282,religiosity
 Exp 2: Tactic × Severity,0.09362950321746401,religiosity
+Exp 4: Organization × Label,0.03750767617874277,religiosity
 Exp 1: Intent,0.38363446578055604,news
 Exp 2: Tactic × Severity,0.0022541090965956198,news
+Exp 4: Organization × Label,0.01091220605781373,news
 Exp 1: Intent,0.02266451329162636,warnews
 Exp 2: Tactic × Severity,0.024884295412334268,warnews
+Exp 4: Organization × Label,0.01149403298165125,warnews
 Exp 1: Intent,0.0018382192018726918,n_platforms
 Exp 2: Tactic × Severity,4.2747775561514605e-7,n_platforms
+Exp 4: Organization × Label,8.362644955523954e-7,n_platforms
 Exp 1: Intent,0.2625610955392092,Facebook
 Exp 2: Tactic × Severity,0.0035258779312873486,Facebook
+Exp 4: Organization × Label,0.0017829024922401146,Facebook
 Exp 1: Intent,0.2899559732075166,Twitter/X
 Exp 2: Tactic × Severity,2.1944317197294824e-4,Twitter/X
+Exp 4: Organization × Label,0.7207141236609823,Twitter/X
 Exp 1: Intent,8.54926618095858e-5,Instagram
 Exp 2: Tactic × Severity,1.4751365494697065e-5,Instagram
+Exp 4: Organization × Label,6.617045295992652e-6,Instagram
 Exp 1: Intent,1.1002233119731879e-9,TikTok
 Exp 2: Tactic × Severity,4.735914834421836e-8,TikTok
+Exp 4: Organization × Label,1.4488325070622974e-22,TikTok
 Exp 1: Intent,0.6041105822431418,YouTube
 Exp 2: Tactic × Severity,0.011530755079313114,YouTube
+Exp 4: Organization × Label,0.1406444470035333,YouTube
 Exp 1: Intent,0.04224806197861962,Other platform
 Exp 2: Tactic × Severity,0.0016753238490377783,Other platform
+Exp 4: Organization × Label,6.176901099022315e-4,Other platform
 Exp 1: Intent,0.11097587960652225,No social media
 Exp 2: Tactic × Severity,0.04973058509409528,No social media
+Exp 4: Organization × Label,0.00981696606487216,No social media

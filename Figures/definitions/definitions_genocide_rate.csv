@@ -1,0 +1,49 @@
+survey,mentions,p,n,theme
+Exp 1: Intent,0,0.5305810397553516,654,group
+Exp 1: Intent,1,0.4551083591331269,646,group
+Exp 2: Tactic × Severity,0,0.6016205266711682,1481,group
+Exp 2: Tactic × Severity,1,0.39980353634577603,1018,group
+Exp 4: Organization × Label,0,0.4133644133644134,1287,group
+Exp 4: Organization × Label,1,0.21239669421487603,1210,group
+Exp 1: Intent,0,0.48899521531100476,1045,intent
+Exp 1: Intent,1,0.5098039215686274,255,intent
+Exp 2: Tactic × Severity,0,0.5340215861098077,2131,intent
+Exp 2: Tactic × Severity,1,0.43478260869565216,368,intent
+Exp 4: Organization × Label,0,0.3328282828282828,1980,intent
+Exp 4: Organization × Label,1,0.2514506769825919,517,intent
+Exp 1: Intent,0,0.5100806451612904,992,elimination
+Exp 1: Intent,1,0.4383116883116883,308,elimination
+Exp 2: Tactic × Severity,0,0.5442655935613682,1988,elimination
+Exp 2: Tactic × Severity,1,0.4227005870841487,511,elimination
+Exp 4: Organization × Label,0,0.35106382978723405,1786,elimination
+Exp 4: Organization × Label,1,0.22784810126582278,711,elimination
+Exp 1: Intent,0,0.5217821782178218,1010,scale
+Exp 1: Intent,1,0.3931034482758621,290,scale
+Exp 2: Tactic × Severity,0,0.5407872219053051,1753,scale
+Exp 2: Tactic × Severity,1,0.4691689008042895,746,scale
+Exp 4: Organization × Label,0,0.33557046979865773,1937,scale
+Exp 4: Organization × Label,1,0.24821428571428572,560,scale
+Exp 1: Intent,0,0.5293398533007335,818,killing
+Exp 1: Intent,1,0.4315352697095436,482,killing
+Exp 2: Tactic × Severity,0,0.5606177606177606,1295,killing
+Exp 2: Tactic × Severity,1,0.4750830564784053,1204,killing
+Exp 4: Organization × Label,0,0.36859838274932616,1484,killing
+Exp 4: Organization × Label,1,0.2388943731490622,1013,killing
+Exp 1: Intent,0,0.49624060150375937,1197,systematic
+Exp 1: Intent,1,0.4563106796116505,103,systematic
+Exp 2: Tactic × Severity,0,0.5196850393700787,2286,systematic
+Exp 2: Tactic × Severity,1,0.5164319248826291,213,systematic
+Exp 4: Organization × Label,0,0.3236994219653179,2249,systematic
+Exp 4: Organization × Label,1,0.24596774193548387,248,systematic
+Exp 1: Intent,0,0.47920277296360486,1154,civilians
+Exp 1: Intent,1,0.6027397260273972,146,civilians
+Exp 2: Tactic × Severity,0,0.5086705202312138,2249,civilians
+Exp 2: Tactic × Severity,1,0.616,250,civilians
+Exp 4: Organization × Label,0,0.3134065934065934,2275,civilians
+Exp 4: Organization × Label,1,0.34234234234234234,222,civilians
+Exp 1: Intent,0,0.5069306930693069,1010,legal
+Exp 1: Intent,1,0.44482758620689655,290,legal
+Exp 2: Tactic × Severity,0,0.5510204081632653,2058,legal
+Exp 2: Tactic × Severity,1,0.37188208616780044,441,legal
+Exp 4: Organization × Label,0,0.35632808256382403,1841,legal
+Exp 4: Organization × Label,1,0.2027439024390244,656,legal

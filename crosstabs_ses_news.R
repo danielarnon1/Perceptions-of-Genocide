@@ -130,7 +130,7 @@ int_e <- lm_robust(genocide ~ educ3 * war3 + sv_arm, data = reg, se_type = "HC2"
 int_i <- lm_robust(genocide ~ inc4 * war3 + sv_arm, data = reg, se_type = "HC2")
 
 cat("\n== Composition: share following news very/extremely closely ==\n")
-comp %>% mutate(cell = sprintf("%.0f%%", 100 * share), s = ifelse(str_detect(survey, "Intent"), "E1", "E2"),
+comp %>% mutate(cell = sprintf("%.0f%%", 100 * share), s = str_extract(survey, "Exp [0-9]"),
                 item = ifelse(str_detect(item, "war"), "war", "intl")) %>%
   select(ses, level, item, s, cell) %>% pivot_wider(names_from = c(item, s), values_from = cell) %>% print(n = Inf)
 cat("\n== Pooled joint cross tab: genocide % (n) — SES × war-news attention ==\n")
@@ -200,5 +200,5 @@ write_csv(int_sv, file.path(OUT, "ses_news_interaction_by_survey.csv"))
 cat("\n== Per-survey interaction tests ==\n"); print(int_sv)
 cat("\n== Per-survey arrows (war news: not closely -> very/extremely) ==\n")
 joint_sv %>% filter(news == nws[["war3"]], news_level != "Somewhat closely") %>%
-  mutate(cell = sprintf("%.0f%% (%d)", 100 * p, n), s = ifelse(str_detect(survey, "Intent"), "E1", "E2")) %>%
+  mutate(cell = sprintf("%.0f%% (%d)", 100 * p, n), s = str_extract(survey, "Exp [0-9]")) %>%
   select(s, ses_level, news_level, cell) %>% pivot_wider(names_from = c(s, news_level), values_from = cell) %>% print(n = Inf, width = 200)

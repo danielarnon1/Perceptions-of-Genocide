@@ -1,0 +1,10 @@
+survey,stance,n,control_rate,overall_rate,min_cell,joint_interaction_p
+tactic,No Israel/Gaza mention,2049,0.31893687707641194,0.5104929233772572,5,NA
+tactic,Israel as perpetrator,51,0.3333333333333333,0.5686274509803921,5,NA
+tactic,Other Israel/Gaza mention,399,0.36,0.5588972431077694,5,NA
+intent,No Israel/Gaza mention,929,0.41284403669724773,0.4628632938643703,9,NA
+intent,Israel as perpetrator,48,0.5625,0.625,9,NA
+intent,Other Israel/Gaza mention,323,0.38461538461538464,0.5603715170278638,9,NA
+label,No Israel/Gaza mention,1854,0.31272727272727274,0.3193096008629989,6,NA
+label,Israel as perpetrator,65,0.4444444444444444,0.4307692307692308,6,NA
+label,Other Israel/Gaza mention,578,0.24691358024691357,0.29238754325259514,6,NA

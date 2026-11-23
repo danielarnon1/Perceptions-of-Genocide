@@ -37,8 +37,8 @@ intent <- intent_raw %>%
     genocide_binary = as.integer(exp_1_genocide_force == 1),
     genocide_fit    = as.numeric(exp_1_genocide_leve),            # 1–5
     takeaction_cat  = factor(exp1_takeaction, 1:3, c("Yes", "No", "Not sure")),
-    support_action  = case_when(exp1_takeaction == 1 ~ 1L, exp1_takeaction == 2 ~ 0L,
-                                TRUE ~ NA_integer_),              # Not sure → NA, as in Exp 2
+    support_action  = as.integer(exp1_takeaction == 1),          # Yes vs. No / Not sure
+    support_unsure  = as.integer(exp1_takeaction == 3),
     act_diplomatic   = exp1_actiontype_1,
     act_economic     = exp1_actiontype_2,
     act_humanitarian = exp1_actiontype_3,

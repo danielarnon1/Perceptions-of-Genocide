@@ -1,0 +1,13 @@
+dv,term,estimate,conf.low,conf.high,p.value
+Genocide classification (binary),Severity main effect (avg. over tactics),0.03332054354540352,-0.008290838688250445,0.0749319257790575,0.11648378458654662
+Genocide classification (binary),Tactic main effect (joint test),NA,NA,NA,1.0039121284657464e-13
+Genocide classification (binary),Tactic × severity interaction (joint test),NA,NA,NA,0.035538250710035524
+Genocide classification (binary),High vs. low severity: Killing,0.08357839343754875,0.014428149346763425,0.15272863752833407,0.017911111986453503
+Genocide classification (binary),High vs. low severity: Sexual violence,0.05949008498583542,-0.014255925612801458,0.1332360955844723,0.11368741607349776
+Genocide classification (binary),High vs. low severity: Infrastructure,-0.042844914792623146,-0.11614612770981028,0.03045629812456399,0.25153778980967717
+Genocide fit (1–5),Severity main effect (avg. over tactics),0.0649762114708314,-0.043789101712619655,0.17374152465428244,0.24151138697263613
+Genocide fit (1–5),Tactic main effect (joint test),NA,NA,NA,4.371401398451975e-14
+Genocide fit (1–5),Tactic × severity interaction (joint test),NA,NA,NA,0.004357904493638292
+Genocide fit (1–5),High vs. low severity: Killing,0.16765980498374902,-0.021152646755027926,0.35647225672252597,0.08170424590138343
+Genocide fit (1–5),High vs. low severity: Sexual violence,0.21529745042492807,0.01946406228370623,0.4111308385661499,0.031228064717436242
+Genocide fit (1–5),High vs. low severity: Infrastructure,-0.1860166524005914,-0.3659325213976016,-0.0061007834035812225,0.04274049091108933
