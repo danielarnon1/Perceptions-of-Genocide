@@ -1,0 +1,13 @@
+stance,n,survey,share
+No Israel/Gaza mention,2049,tactic,0.8199279711884754
+Israel as perpetrator,51,tactic,0.02040816326530612
+Neutral / unclear,391,tactic,0.1564625850340136
+Hamas / Oct 7 framing,8,tactic,0.003201280512204882
+No Israel/Gaza mention,929,intent,0.7146153846153847
+Israel as perpetrator,48,intent,0.036923076923076927
+Neutral / unclear,310,intent,0.23846153846153847
+Hamas / Oct 7 framing,13,intent,0.01
+No Israel/Gaza mention,1854,label,0.7424909891870244
+Israel as perpetrator,65,label,0.026031237484981977
+Neutral / unclear,571,label,0.22867440929114938
+Hamas / Oct 7 framing,7,label,0.002803364036844213

@@ -23,6 +23,18 @@ Exp 2: Tactic × Severity,Bachelor's degree,Very / extremely closely,299,0.47826
 Exp 2: Tactic × Severity,Postgraduate,Not closely,66,0.3484848484848485,Education,Follows international news
 Exp 2: Tactic × Severity,Postgraduate,Somewhat closely,155,0.3741935483870968,Education,Follows international news
 Exp 2: Tactic × Severity,Postgraduate,Very / extremely closely,222,0.44594594594594594,Education,Follows international news
+Exp 4: Organization × Label,High school or less,Not closely,220,0.4681818181818182,Education,Follows international news
+Exp 4: Organization × Label,High school or less,Somewhat closely,271,0.4280442804428044,Education,Follows international news
+Exp 4: Organization × Label,High school or less,Very / extremely closely,178,0.42134831460674155,Education,Follows international news
+Exp 4: Organization × Label,Some college / associate,Not closely,156,0.3269230769230769,Education,Follows international news
+Exp 4: Organization × Label,Some college / associate,Somewhat closely,362,0.27624309392265195,Education,Follows international news
+Exp 4: Organization × Label,Some college / associate,Very / extremely closely,233,0.351931330472103,Education,Follows international news
+Exp 4: Organization × Label,Bachelor's degree,Not closely,93,0.27956989247311825,Education,Follows international news
+Exp 4: Organization × Label,Bachelor's degree,Somewhat closely,234,0.23504273504273504,Education,Follows international news
+Exp 4: Organization × Label,Bachelor's degree,Very / extremely closely,255,0.2980392156862745,Education,Follows international news
+Exp 4: Organization × Label,Postgraduate,Not closely,61,0.18032786885245902,Education,Follows international news
+Exp 4: Organization × Label,Postgraduate,Somewhat closely,193,0.22797927461139897,Education,Follows international news
+Exp 4: Organization × Label,Postgraduate,Very / extremely closely,237,0.20675105485232068,Education,Follows international news
 Exp 1: Intent,High school or less,Not closely,129,0.4573643410852713,Education,Follows news on wars and violence against civilians
 Exp 1: Intent,High school or less,Somewhat closely,165,0.49696969696969695,Education,Follows news on wars and violence against civilians
 Exp 1: Intent,High school or less,Very / extremely closely,107,0.7009345794392523,Education,Follows news on wars and violence against civilians
@@ -47,6 +59,18 @@ Exp 2: Tactic × Severity,Bachelor's degree,Very / extremely closely,298,0.47315
 Exp 2: Tactic × Severity,Postgraduate,Not closely,69,0.30434782608695654,Education,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,Postgraduate,Somewhat closely,162,0.36419753086419754,Education,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,Postgraduate,Very / extremely closely,212,0.4716981132075472,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,High school or less,Not closely,209,0.4019138755980861,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,High school or less,Somewhat closely,277,0.4548736462093863,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,High school or less,Very / extremely closely,183,0.45901639344262296,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Some college / associate,Not closely,160,0.35625,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Some college / associate,Somewhat closely,324,0.2777777777777778,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Some college / associate,Very / extremely closely,267,0.32209737827715357,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Bachelor's degree,Not closely,87,0.27586206896551724,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Bachelor's degree,Somewhat closely,237,0.22362869198312235,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Bachelor's degree,Very / extremely closely,258,0.31007751937984496,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Postgraduate,Not closely,60,0.18333333333333332,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Postgraduate,Somewhat closely,188,0.2074468085106383,Education,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Postgraduate,Very / extremely closely,243,0.2222222222222222,Education,Follows news on wars and violence against civilians
 Exp 1: Intent,Under $50k,Not closely,120,0.4583333333333333,Individual income,Follows international news
 Exp 1: Intent,Under $50k,Somewhat closely,183,0.546448087431694,Individual income,Follows international news
 Exp 1: Intent,Under $50k,Very / extremely closely,107,0.5981308411214953,Individual income,Follows international news
@@ -71,6 +95,18 @@ Exp 2: Tactic × Severity,$100–150k,Very / extremely closely,177,0.50847457627
 Exp 2: Tactic × Severity,$150k+,Not closely,30,0.26666666666666666,Individual income,Follows international news
 Exp 2: Tactic × Severity,$150k+,Somewhat closely,93,0.43010752688172044,Individual income,Follows international news
 Exp 2: Tactic × Severity,$150k+,Very / extremely closely,138,0.4492753623188406,Individual income,Follows international news
+Exp 4: Organization × Label,Under $50k,Not closely,221,0.4434389140271493,Individual income,Follows international news
+Exp 4: Organization × Label,Under $50k,Somewhat closely,312,0.3974358974358974,Individual income,Follows international news
+Exp 4: Organization × Label,Under $50k,Very / extremely closely,219,0.4337899543378995,Individual income,Follows international news
+Exp 4: Organization × Label,$50–100k,Not closely,198,0.3434343434343434,Individual income,Follows international news
+Exp 4: Organization × Label,$50–100k,Somewhat closely,423,0.28132387706855794,Individual income,Follows international news
+Exp 4: Organization × Label,$50–100k,Very / extremely closely,339,0.3185840707964602,Individual income,Follows international news
+Exp 4: Organization × Label,$100–150k,Not closely,46,0.1956521739130435,Individual income,Follows international news
+Exp 4: Organization × Label,$100–150k,Somewhat closely,172,0.21511627906976744,Individual income,Follows international news
+Exp 4: Organization × Label,$100–150k,Very / extremely closely,166,0.21084337349397592,Individual income,Follows international news
+Exp 4: Organization × Label,$150k+,Not closely,37,0.13513513513513514,Individual income,Follows international news
+Exp 4: Organization × Label,$150k+,Somewhat closely,110,0.12727272727272726,Individual income,Follows international news
+Exp 4: Organization × Label,$150k+,Very / extremely closely,145,0.2482758620689655,Individual income,Follows international news
 Exp 1: Intent,Under $50k,Not closely,115,0.43478260869565216,Individual income,Follows news on wars and violence against civilians
 Exp 1: Intent,Under $50k,Somewhat closely,170,0.5352941176470588,Individual income,Follows news on wars and violence against civilians
 Exp 1: Intent,Under $50k,Very / extremely closely,125,0.624,Individual income,Follows news on wars and violence against civilians
@@ -95,3 +131,15 @@ Exp 2: Tactic × Severity,$100–150k,Very / extremely closely,185,0.49189189189
 Exp 2: Tactic × Severity,$150k+,Not closely,37,0.32432432432432434,Individual income,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,$150k+,Somewhat closely,89,0.42696629213483145,Individual income,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,$150k+,Very / extremely closely,135,0.4444444444444444,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Under $50k,Not closely,222,0.4189189189189189,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Under $50k,Somewhat closely,298,0.4161073825503356,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,Under $50k,Very / extremely closely,232,0.43103448275862066,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$50–100k,Not closely,181,0.3370165745856354,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$50–100k,Somewhat closely,417,0.2805755395683453,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$50–100k,Very / extremely closely,362,0.32320441988950277,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$100–150k,Not closely,47,0.14893617021276595,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$100–150k,Somewhat closely,163,0.20245398773006135,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$100–150k,Very / extremely closely,174,0.23563218390804597,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$150k+,Not closely,37,0.13513513513513514,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$150k+,Somewhat closely,109,0.12844036697247707,Individual income,Follows news on wars and violence against civilians
+Exp 4: Organization × Label,$150k+,Very / extremely closely,146,0.2465753424657534,Individual income,Follows news on wars and violence against civilians

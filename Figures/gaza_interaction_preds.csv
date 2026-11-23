@@ -21,3 +21,17 @@ intent,Denies intent + security justification,Did not think of Israel/Gaza,0.404
 intent,Denies intent + security justification,Thought of Israel/Gaza,0.5625996260255459,0.4561296670306484,0.6690695850204434,85,0.06538461538461539
 intent,States intent to destroy,Did not think of Israel/Gaza,0.6045582042160134,0.5412740225547459,0.6678423858772808,230,0.06538461538461539
 intent,States intent to destroy,Thought of Israel/Gaza,0.744078107114162,0.6558630787120914,0.8322931355162326,95,0.06538461538461539
+label,No characterization (control),Did not think of Israel/Gaza,0.3127272727272726,0.2578070873109619,0.36764745814358324,275,NA
+label,No characterization (control),Thought of Israel/Gaza,0.26666666666666883,0.17474880381263203,0.35858452952070563,90,NA
+label,UN — “serious human rights abuses”,Did not think of Israel/Gaza,0.23673469387755203,0.18337250387864823,0.2900968838764558,245,NA
+label,UN — “serious human rights abuses”,Thought of Israel/Gaza,0.3263157894736839,0.23148635859368152,0.4211452203536863,95,NA
+label,UN — “genocide”,Did not think of Israel/Gaza,0.32170542635659016,0.2645665566373126,0.3788442960758677,258,NA
+label,UN — “genocide”,Thought of Israel/Gaza,0.33644859813084,0.24645667003849614,0.42644052622318385,107,NA
+label,Human rights groups — “serious human rights abuses”,Did not think of Israel/Gaza,0.3014705882352956,0.24680802163162546,0.35613315483896574,272,NA
+label,Human rights groups — “serious human rights abuses”,Thought of Israel/Gaza,0.24999999999999936,0.1609897989084375,0.3390102010915612,92,NA
+label,Human rights groups — “genocide”,Did not think of Israel/Gaza,0.37795275590551325,0.3181763189130705,0.437729192897956,254,NA
+label,Human rights groups — “genocide”,Thought of Israel/Gaza,0.38144329896907136,0.28422926189224146,0.47865733604590127,97,NA
+label,US government — “serious human rights abuses”,Did not think of Israel/Gaza,0.308823529411766,0.2537903174786801,0.3638567413448519,272,NA
+label,US government — “serious human rights abuses”,Thought of Israel/Gaza,0.23076923076923114,0.1436817229259012,0.3178567386125611,91,NA
+label,US government — “genocide”,Did not think of Israel/Gaza,0.37050359712230346,0.3136035273984545,0.42740366684615244,278,NA
+label,US government — “genocide”,Thought of Israel/Gaza,0.35211267605633795,0.24016852844982622,0.46405682366284967,71,NA

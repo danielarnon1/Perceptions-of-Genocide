@@ -8,26 +8,37 @@
 ROOT <- r"(C:\Users\danielarnon\Dropbox\My PC (LAPTOP-V9QNAF2J)\Documents\daniel\Universities\Arizona\Research\Genocide Perceptions)"
 invisible(capture.output(source(file.path(ROOT, "analysis.R"))))   # Exp 2: d
 source(file.path(ROOT, "intent_prep.R"))                             # Exp 1: intent_all
+source(file.path(ROOT, "label_prep.R"))                              # Exp 4: label_d
 suppressMessages({ library(scales); library(patchwork) })
 OUT <- file.path(ROOT, "Figures", "crosstabs"); dir.create(OUT, showWarnings = FALSE)
 
-SURVEY_LBL <- c(intent = "Exp 1: Intent", tactic = "Exp 2: Tactic × Severity")
-SURVEY_COL <- c("Exp 1: Intent" = "#a8452c", "Exp 2: Tactic × Severity" = "#2e7ab4")
+SURVEY_LBL <- c(intent = "Exp 1: Intent", tactic = "Exp 2: Tactic × Severity", label = "Exp 4: Organization × Label")
+SURVEY_COL <- c("Exp 1: Intent" = "#a8452c", "Exp 2: Tactic × Severity" = "#2e7ab4", "Exp 4: Organization × Label" = "#2f8a68")
 
 # Harmonize raw codes (Exp 2 news items run 1 = extremely closely; "prefer not"
 # codes differ between surveys: 8/9/4 in Exp 2, 99 in Exp 1).
 lv <- function(x, levels, labels) factor(x, levels, labels)
 code_vars <- function(df, sv) {
-  e2 <- sv == "tactic"
+  e2 <- sv %in% c("tactic", "label")   # Exp 2 and Exp 4 share codebook conventions
   news    <- as.numeric(df$pre_news);     if (e2) news    <- 6 - news
   warnews <- as.numeric(df$pre_news_war); if (e2) warnews <- 6 - warnews
   rel <- as.numeric(df$religion)
   tibble(
     survey = SURVEY_LBL[[sv]],
-    arm = as.character(if (e2) df$cond else df$arm),
+    arm = as.character(if (sv == "tactic") df$cond else df$arm),
     genocide = df$genocide_binary,
     age = lv(pmin(as.numeric(df$age), 6), 1:6, c("18–29", "30–39", "40–49", "50–59", "60–69", "70+")),
     gender = lv(as.numeric(df$gender), 1:2, c("Male", "Female")),
+    race = factor(case_when(as.character(df$vs_hispanic) == "Yes" ~ "Hispanic (any race)", as.character(df$vs_race) == "White" ~ "White",
+                            as.character(df$vs_race) == "Black or African-American" ~ "Black",
+                            as.character(df$vs_race) == "Asian or Asian-American" ~ "Asian",
+                            !is.na(df$vs_race) ~ "Other / mixed race"),
+                  c("White", "Black", "Hispanic (any race)", "Asian", "Other / mixed race")),
+    vote2024 = factor(case_when(as.character(df$vs_votechoice_2024) == "Kamala Harris" ~ "Voted Harris",
+                                as.character(df$vs_votechoice_2024) == "Donald Trump" ~ "Voted Trump",
+                                as.character(df$vs_votechoice_2024) == "Someone else" ~ "Voted someone else",
+                                TRUE ~ "Did not vote / not reported"),
+                      c("Voted Harris", "Voted Trump", "Voted someone else", "Did not vote / not reported")),
     income = lv(as.numeric(df$income), 1:7, c("< $25k", "$25–50k", "$50–75k", "$75–100k", "$100–150k", "$150–200k", "$200k+")),
     educ = lv(as.numeric(df$educ), 1:7, c("Less than high school", "High school", "Some college", "Associate degree",
                                           "Bachelor's degree", "Some postgraduate", "Postgraduate degree")),
@@ -46,11 +57,11 @@ code_vars <- function(df, sv) {
                      0:4, c("0", "1", "2", "3", "4+"))
   )
 }
-dat <- bind_rows(code_vars(d, "tactic"), code_vars(intent_all, "intent")) %>%
+dat <- bind_rows(code_vars(d, "tactic"), code_vars(intent_all, "intent"), code_vars(label_d, "label")) %>%
   mutate(survey = factor(survey, SURVEY_LBL))
 
-VARS <- c(age = "Age", gender = "Gender", income = "Individual income", educ = "Education",
-          party = "Party identification", ideology = "Ideology", religion = "Religion",
+VARS <- c(age = "Age", gender = "Gender", race = "Race / ethnicity", income = "Individual income", educ = "Education",
+          party = "Party identification", vote2024 = "2024 presidential vote", ideology = "Ideology", religion = "Religion",
           religiosity = "Religious service attendance", news = "Follows international news",
           warnews = "Follows news on wars and violence against civilians",
           n_platforms = "Number of social media platforms used regularly")
@@ -104,7 +115,7 @@ pfmt <- function(p) ifelse(p < .001, "p < .001", sprintf("p = %.3f", p))
 panel <- function(var) {
   df <- filter(tabs, var == !!var) %>% mutate(level = fct_rev(level))
   cp <- filter(chis, var == !!var)
-  sub <- paste0("χ² test — ", paste0(c("Exp 1 ", "Exp 2 "), pfmt(cp$p_chi[match(SURVEY_LBL, cp$survey)]), collapse = " · "))
+  sub <- paste0("χ² test — ", paste0(str_extract(SURVEY_LBL, "Exp [0-9]"), " ", pfmt(cp$p_chi[match(SURVEY_LBL, cp$survey)]), collapse = " · "))
   ggplot(df, aes(p, level, color = survey)) +
     geom_vline(data = overall, aes(xintercept = rate, color = survey), linetype = "dotted", linewidth = .5, alpha = .8) +
     geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, linewidth = .5, position = position_dodge(width = .6)) +
@@ -125,9 +136,9 @@ legend_note <- function() {
          paste(ov$txt, collapse = " · "),
          ". Levels differ between surveys because the vignettes differ; compare patterns across groups within each survey.")
 }
-key <- ggplot(tibble(s = factor(SURVEY_LBL, SURVEY_LBL), x = 1:2, y = 1), aes(x, y, color = s)) +
+key <- ggplot(tibble(s = factor(SURVEY_LBL, SURVEY_LBL), x = seq_along(SURVEY_LBL), y = 1), aes(x, y, color = s)) +
   geom_point(size = 3) + geom_text(aes(label = s), hjust = -0.15, color = INK, size = 3.4) +
-  scale_color_manual(values = SURVEY_COL) + xlim(0.9, 2.9) + theme_void() + theme(legend.position = "none")
+  scale_color_manual(values = SURVEY_COL) + xlim(0.9, length(SURVEY_LBL) + 0.9) + theme_void() + theme(legend.position = "none")
 
 assemble <- function(vars, title, file, ncol = 2, height = 9.5) {
   p <- wrap_plots(lapply(vars, panel), ncol = ncol)
@@ -138,14 +149,14 @@ assemble <- function(vars, title, file, ncol = 2, height = 9.5) {
   ggsave(file.path(OUT, file), full, width = 12, height = height, dpi = 300, bg = "white")
 }
 
-assemble(c("age", "gender", "income", "educ"), "Genocide classification by demographics", "xtab_demographics.png", height = 10)
-assemble(c("party", "ideology", "religion", "religiosity"), "Genocide classification by politics and religion", "xtab_politics_religion.png", height = 10)
+assemble(c("age", "gender", "race", "income", "educ"), "Genocide classification by demographics", "xtab_demographics.png", height = 14)
+assemble(c("party", "vote2024", "ideology", "religion", "religiosity"), "Genocide classification by politics and religion", "xtab_politics_religion.png", height = 14)
 assemble(c("news", "warnews"), "Genocide classification by attention to news (pre-treatment)", "xtab_news.png", height = 5.6)
 
 # Social media figure: user vs non-user for each platform, plus number of platforms
 plat_df <- plat %>%
   mutate(uses = factor(if_else(uses == 1, "Uses", "Does not use"), c("Does not use", "Uses")),
-         y = match(platform, rev(PLAT)) + if_else(survey == SURVEY_LBL[["tactic"]], .17, -.17))
+         y = match(platform, rev(PLAT)) + c(-.22, 0, .22)[match(as.character(survey), SURVEY_LBL)])
 seg <- plat_df %>% select(survey, platform, y, uses, p) %>%
   pivot_wider(names_from = uses, values_from = p) %>%
   left_join(plat_chi, by = c("survey", "platform")) %>%
@@ -176,8 +187,8 @@ bind_rows(chis %>% mutate(var = VARS[var]), plat_chi %>% rename(var = platform))
   pivot_wider(names_from = survey, values_from = p_chi) %>% mutate(across(where(is.numeric), ~ round(.x, 4))) %>%
   print(n = Inf)
 cat("\n== Cross tabs (share Yes) ==\n")
-tabs %>% transmute(var, level, survey = ifelse(survey == SURVEY_LBL[["intent"]], "E1", "E2"), cell = sprintf("%.0f%% (n=%d)", 100 * p, n)) %>%
+tabs %>% transmute(var, level, survey = str_extract(survey, "Exp [0-9]"), cell = sprintf("%.0f%% (n=%d)", 100 * p, n)) %>%
   pivot_wider(names_from = survey, values_from = cell) %>% print(n = Inf)
-plat %>% transmute(platform, uses, survey = ifelse(survey == SURVEY_LBL[["intent"]], "E1", "E2"), cell = sprintf("%.0f%% (n=%d)", 100 * p, n)) %>%
+plat %>% transmute(platform, uses, survey = str_extract(survey, "Exp [0-9]"), cell = sprintf("%.0f%% (n=%d)", 100 * p, n)) %>%
   pivot_wider(names_from = survey, values_from = cell) %>% print(n = Inf)
 cat("\nOutputs in", OUT, "\n")

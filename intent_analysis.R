@@ -19,7 +19,8 @@ DVS <- tribble(
   ~dv,                ~label,
   "genocide_binary",  "Genocide classification (binary)",
   "genocide_fit",     "Genocide fit (1–5 scale)",
-  "support_action",   "Obligation to respond (Yes vs. No)",
+  "support_action",   "Obligation to respond (Yes vs. No / Not sure)",
+  "support_unsure",   "Obligation to respond: Not sure",
   "act_diplomatic",   "Respond: Diplomatic pressure",
   "act_economic",     "Respond: Economic sanctions",
   "act_humanitarian", "Respond: Humanitarian assistance",
@@ -47,7 +48,9 @@ run_dv <- function(dv, label, data = d, ref = "No intent (control)") {
 # -----------------------------------------------------------------------------
 # 1. Effects vs. control
 # -----------------------------------------------------------------------------
-effects <- pmap_dfr(DVS, run_dv) %>% select(-reference)
+effects <- pmap_dfr(DVS, run_dv) %>% select(-reference) %>%
+  mutate(family = if_else(str_starts(dv, "Respond:"), "response types", "main outcomes")) %>%
+  group_by(model, family) %>% mutate(q_bh = p.adjust(p.value, "BH")) %>% ungroup()
 write_csv(effects, file.path(INTENT_OUT, "intent_treatment_effects.csv"))
 
 cat("\n== Treatment effects vs. no-intent control ==\n")
@@ -81,8 +84,8 @@ contrasts %>%
 # 3. Robustness: obligation DV excluding "Not sure"; unadjusted for recall flag
 # -----------------------------------------------------------------------------
 rob <- bind_rows(
-  tidy_arm(lm_robust(I(exp1_takeaction == 1) ~ arm, data = d, se_type = "HC2")) %>%
-    mutate(check = "Obligation, Not sure coded as No"),
+  tidy_arm(lm_robust(support_action ~ arm, data = filter(d, exp1_takeaction != 3), se_type = "HC2")) %>%
+    mutate(check = "Obligation, Yes vs No only (Not sure dropped)"),
   tidy_arm(lm_robust(genocide_binary ~ arm, data = d, se_type = "HC2")) %>%
     mutate(check = "Genocide binary, no recall adjustment"),
   tidy_arm(lm_robust(genocide_binary ~ arm, data = filter(d, passed_recall), se_type = "HC2")) %>%
@@ -146,7 +149,7 @@ p_eff <- ggplot(plot_eff, aes(estimate, condition, color = model, shape = sig)) 
        caption = sprintf("N = %s. Both specifications adjust for vignette recall-check failure; 'With controls' adds ideology, party, education, news attention, age, and gender.",
                          comma(nrow(d)))) +
   theme_intent()
-ggsave(file.path(INTENT_OUT, "fig_intent_effects.png"), p_eff, width = 13, height = 9.5, dpi = 300, bg = "white")
+ggsave(file.path(INTENT_OUT, "fig_intent_effects.png"), p_eff, width = 13, height = 12, dpi = 300, bg = "white")
 
 fmt_mean <- function(dv, m) if (dv == "genocide_fit") sprintf("%.2f", m) else percent(m, .1)
 p_means <- ggplot(means_long, aes(mean, arm_s, fill = arm_s)) +
@@ -161,9 +164,28 @@ p_means <- ggplot(means_long, aes(mean, arm_s, fill = arm_s)) +
        subtitle = "Raw group means with 95% CIs. Shares for binary outcomes; 1–5 mean for genocide fit.",
        x = NULL, y = NULL, caption = sprintf("N = %s (including recall-check failures).", comma(nrow(d)))) +
   theme_intent()
-ggsave(file.path(INTENT_OUT, "fig_intent_means.png"), p_means, width = 13, height = 8.5, dpi = 300, bg = "white")
+ggsave(file.path(INTENT_OUT, "fig_intent_means.png"), p_means, width = 13, height = 11, dpi = 300, bg = "white")
 
 cat("\n== Group means ==\n")
 print(means %>% select(arm_s, n, ends_with("_mean")) %>% mutate(across(where(is.double), ~ round(.x, 3))),
       width = 250)
 cat("\nOutputs written to", INTENT_OUT, "\n")
+
+# -----------------------------------------------------------------------------
+# 6. Precision: minimum detectable effects and equivalence (TOST) for arm vs control
+# -----------------------------------------------------------------------------
+prec <- map_dfr(c("genocide_binary", "support_action"), function(dv) {
+  fit <- lm_robust(as.formula(paste(dv, "~ arm + failed_recall")), data = d, se_type = "HC2")
+  k <- grep("^arm", names(coef(fit)))
+  map_dfr(k, function(j) {
+    b <- coef(fit)[[j]]; se <- fit$std.error[[j]]
+    tibble(dv, condition = str_remove(names(coef(fit))[j], "^arm"), estimate = b, se,
+           mde_80 = 2.8 * se,                                   # two-sided α = .05, 80% power
+           ci90_low = b - 1.645 * se, ci90_high = b + 1.645 * se,
+           equiv_bound_rejectable = max(abs(b - 1.645 * se), abs(b + 1.645 * se)),  # smallest ±δ TOST rejects at .05
+           tost_p_10pts = max(pnorm((b - (-.10)) / se, lower.tail = FALSE), pnorm((b - .10) / se)))
+  })
+})
+write_csv(prec, file.path(INTENT_OUT, "intent_precision.csv"))
+cat("\n== Precision / equivalence (vs. control) ==\n")
+print(prec %>% mutate(across(where(is.numeric), ~ round(.x, 3))), width = 200)

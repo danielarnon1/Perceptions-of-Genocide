@@ -1,0 +1,121 @@
+survey,theme,condition,estimate,p.value,joint_p
+Exp 1: Intent,group,Denies intent + security justification,0.02563472563472533,0.5098349361828352,0.6427771419070987
+Exp 1: Intent,group,No intent (control),-0.01672494172494205,0.6720979423274706,0.6427771419070987
+Exp 1: Intent,group,States intent to destroy,0.02596736596736566,0.5069542131836795,0.6427771419070987
+Exp 1: Intent,intent,Denies intent + security justification,-0.01662571662571727,0.569848184021311,0.031882804491480704
+Exp 1: Intent,intent,No intent (control),0.013519813519812953,0.6602749437913268,0.031882804491480704
+Exp 1: Intent,intent,States intent to destroy,0.07351981351981314,0.02203977826365489,0.031882804491480704
+Exp 1: Intent,elimination,Denies intent + security justification,-0.020010920010919798,0.5285649210722079,0.015088030126810969
+Exp 1: Intent,elimination,No intent (control),-5.827505827506594e-5,0.9985837695255062,0.015088030126810969
+Exp 1: Intent,elimination,States intent to destroy,0.0834032634032637,0.015207876056293307,0.015088030126810969
+Exp 1: Intent,scale,Denies intent + security justification,0.03999453999454032,0.23304269388622206,0.11492998242752267
+Exp 1: Intent,scale,No intent (control),-0.025349650349650157,0.4346067726578151,0.11492998242752267
+Exp 1: Intent,scale,States intent to destroy,-0.03342657342657367,0.29454557279926236,0.11492998242752267
+Exp 1: Intent,killing,Denies intent + security justification,-0.039748839748839804,0.29513579220037006,0.14063385672102727
+Exp 1: Intent,killing,No intent (control),-0.08840326340326303,0.019993386094220533,0.14063385672102727
+Exp 1: Intent,killing,States intent to destroy,-0.03981351981352003,0.29723796978386324,0.14063385672102727
+Exp 1: Intent,systematic,Denies intent + security justification,-0.01872781872781875,0.3435436248927811,0.32347822469781873
+Exp 1: Intent,systematic,No intent (control),0.02057109557109553,0.3617370670055704,0.32347822469781873
+Exp 1: Intent,systematic,States intent to destroy,0.0012121212121212512,0.9543293209637779,0.32347822469781873
+Exp 1: Intent,civilians,Denies intent + security justification,-0.006961506961506991,0.7680839122265549,0.6536552197332015
+Exp 1: Intent,civilians,No intent (control),0.009324009324009189,0.7073070245475922,0.6536552197332015
+Exp 1: Intent,civilians,States intent to destroy,0.02317016317016322,0.3582036968817297,0.6536552197332015
+Exp 1: Intent,legal,Denies intent + security justification,-0.020038220038220138,0.5301346482941088,0.042510417963651057
+Exp 1: Intent,legal,No intent (control),-0.03834498834498883,0.22905573743613392,0.042510417963651057
+Exp 1: Intent,legal,States intent to destroy,0.052680652680652446,0.12003318239169179,0.042510417963651057
+Exp 2: Tactic × Severity,group,Infrastructure — tens of thousands,0.05193370165745942,0.15090867804269367,0.03204333053934803
+Exp 2: Tactic × Severity,group,Killing — hundreds,0.09700412419267071,0.007779931830724016,0.03204333053934803
+Exp 2: Tactic × Severity,group,Killing — tens of thousands,0.09424139396515228,0.00922409510023476,0.03204333053934803
+Exp 2: Tactic × Severity,group,No tactic (control),0.08610737112524672,0.017804223081402455,0.03204333053934803
+Exp 2: Tactic × Severity,group,Sexual violence — hundreds,0.07119715774811078,0.05017433858546139,0.03204333053934803
+Exp 2: Tactic × Severity,group,Sexual violence — tens of thousands,0.014539933952076575,0.6850828754768888,0.03204333053934803
+Exp 2: Tactic × Severity,intent,Infrastructure — tens of thousands,-0.01606878842113466,0.5734716626818707,0.011103747913947455
+Exp 2: Tactic × Severity,intent,Killing — hundreds,-0.08085752081550049,0.0019750717506991818,0.011103747913947455
+Exp 2: Tactic × Severity,intent,Killing — tens of thousands,-0.03398397182927626,0.22115227795455034,0.011103747913947455
+Exp 2: Tactic × Severity,intent,No tactic (control),-0.014214525589241519,0.6187527153769026,0.011103747913947455
+Exp 2: Tactic × Severity,intent,Sexual violence — hundreds,-0.05193839700749676,0.05728752937974976,0.011103747913947455
+Exp 2: Tactic × Severity,intent,Sexual violence — tens of thousands,-0.06893556414630675,0.009706194207325766,0.011103747913947455
+Exp 2: Tactic × Severity,elimination,Infrastructure — tens of thousands,0.010100381293284891,0.7489137503288568,0.02341081439796994
+Exp 2: Tactic × Severity,elimination,Killing — hundreds,-0.04905454828417982,0.10170349191385138,0.02341081439796994
+Exp 2: Tactic × Severity,elimination,Killing — tens of thousands,-0.061684172181409855,0.03602057017739657,0.02341081439796994
+Exp 2: Tactic × Severity,elimination,No tactic (control),0.022780382871381136,0.47379032595203086,0.02341081439796994
+Exp 2: Tactic × Severity,elimination,Sexual violence — hundreds,-0.02538619254065367,0.40819831634735004,0.02341081439796994
+Exp 2: Tactic × Severity,elimination,Sexual violence — tens of thousands,-0.05088194324886854,0.08940486674549743,0.02341081439796994
+Exp 2: Tactic × Severity,scale,Infrastructure — tens of thousands,0.046937981480041115,0.15272463230271086,0.00399140663328751
+Exp 2: Tactic × Severity,scale,Killing — hundreds,0.07510699556454792,0.024187018580722034,0.00399140663328751
+Exp 2: Tactic × Severity,scale,Killing — tens of thousands,0.11407929087487181,6.997682542413063e-4,0.00399140663328751
+Exp 2: Tactic × Severity,scale,No tactic (control),0.06775306807806056,0.04094723031837633,0.00399140663328751
+Exp 2: Tactic × Severity,scale,Sexual violence — hundreds,0.017388446308672617,0.5900499043593865,0.00399140663328751
+Exp 2: Tactic × Severity,scale,Sexual violence — tens of thousands,0.10520714319252501,0.0018693029058737005,0.00399140663328751
+Exp 2: Tactic × Severity,killing,Infrastructure — tens of thousands,0.01673021554742873,0.6512598928870432,0.005682087274141742
+Exp 2: Tactic × Severity,killing,Killing — hundreds,0.12377246906855577,8.586970673446907e-4,0.005682087274141742
+Exp 2: Tactic × Severity,killing,Killing — tens of thousands,0.10758302471009769,0.0035796041956732637,0.005682087274141742
+Exp 2: Tactic × Severity,killing,No tactic (control),0.08431217790983872,0.023163683877509778,0.005682087274141742
+Exp 2: Tactic × Severity,killing,Sexual violence — hundreds,0.05319831593445363,0.1526870339268521,0.005682087274141742
+Exp 2: Tactic × Severity,killing,Sexual violence — tens of thousands,0.04753259355485018,0.20114685028785875,0.005682087274141742
+Exp 2: Tactic × Severity,systematic,Infrastructure — tens of thousands,-0.017866313905532876,0.39132378450963434,0.016680864367844387
+Exp 2: Tactic × Severity,systematic,Killing — hundreds,-0.015049412497082006,0.4736490326046481,0.016680864367844387
+Exp 2: Tactic × Severity,systematic,Killing — tens of thousands,0.007725699714649439,0.7263845197348604,0.016680864367844387
+Exp 2: Tactic × Severity,systematic,No tactic (control),0.029326647786186634,0.2067549043318839,0.016680864367844387
+Exp 2: Tactic × Severity,systematic,Sexual violence — hundreds,-0.023101122188659257,0.2612772257123747,0.016680864367844387
+Exp 2: Tactic × Severity,systematic,Sexual violence — tens of thousands,-0.042931150517271116,0.026355417764819783,0.016680864367844387
+Exp 2: Tactic × Severity,civilians,Infrastructure — tens of thousands,0.007485798770523968,0.7360763389368632,0.9418843336761438
+Exp 2: Tactic × Severity,civilians,Killing — hundreds,0.004668897362073353,0.8324251700314271,0.9418843336761438
+Exp 2: Tactic × Severity,civilians,Killing — tens of thousands,0.02420921619816717,0.2897602784161658,0.9418843336761438
+Exp 2: Tactic × Severity,civilians,No tactic (control),0.006917684200752558,0.7547845654502989,0.9418843336761438
+Exp 2: Tactic × Severity,civilians,Sexual violence — hundreds,0.002394628519556556,0.9132444576053261,0.9418843336761438
+Exp 2: Tactic × Severity,civilians,Sexual violence — tens of thousands,-0.003271093860046818,0.8800696234633982,0.9418843336761438
+Exp 2: Tactic × Severity,legal,Infrastructure — tens of thousands,0.025966850828729973,0.3732462108680623,0.17961357340278322
+Exp 2: Tactic × Severity,legal,Killing — hundreds,-0.0022021632557769864,0.9379540085203331,0.17961357340278322
+Exp 2: Tactic × Severity,legal,Killing — tens of thousands,-0.03392325906138019,0.20942136984845142,0.17961357340278322
+Exp 2: Tactic × Severity,legal,No tactic (control),0.027647523097637784,0.34319530767732387,0.17961357340278322
+Exp 2: Tactic × Severity,legal,Sexual violence — hundreds,0.021434272925046963,0.4609583321844395,0.17961357340278322
+Exp 2: Tactic × Severity,legal,Sexual violence — tens of thousands,-0.02105864492197805,0.44688784244441604,0.17961357340278322
+Exp 4: Organization × Label,group,Human rights groups — “serious human rights abuses”,-0.009768009768008588,0.7942720092348937,0.24746047015090372
+Exp 4: Organization × Label,group,No characterization (control),-0.024821449478982075,0.5071307173308636,0.24746047015090372
+Exp 4: Organization × Label,group,UN — “genocide”,-0.05495843578035266,0.14115012626385326,0.24746047015090372
+Exp 4: Organization × Label,group,UN — “serious human rights abuses”,0.022197083961790872,0.5599471535171021,0.24746047015090372
+Exp 4: Organization × Label,group,US government — “genocide”,-0.06301275928782957,0.09492800152868427,0.24746047015090372
+Exp 4: Organization × Label,group,US government — “serious human rights abuses”,-0.005650914741822496,0.8801718285811975,0.24746047015090372
+Exp 4: Organization × Label,intent,Human rights groups — “serious human rights abuses”,-0.033475783475783324,0.28697553887822147,0.24139046991493823
+Exp 4: Organization × Label,intent,No characterization (control),-0.023096436795066008,0.4658742530929372,0.24139046991493823
+Exp 4: Organization × Label,intent,UN — “genocide”,-0.07515123131561408,0.013086573007509332,0.24139046991493823
+Exp 4: Organization × Label,intent,UN — “serious human rights abuses”,-0.027367186190715643,0.39407745145490747,0.24139046991493823
+Exp 4: Organization × Label,intent,US government — “genocide”,-0.053037167650347945,0.08940978735194784,0.24139046991493823
+Exp 4: Organization × Label,intent,US government — “serious human rights abuses”,-0.052176779449506175,0.09205240842605214,0.24139046991493823
+Exp 4: Organization × Label,elimination,Human rights groups — “serious human rights abuses”,-0.032763532763532284,0.33285819272885353,0.40812592903883466
+Exp 4: Organization × Label,elimination,No characterization (control),-0.03076142528197229,0.36345803371730556,0.40812592903883466
+Exp 4: Organization × Label,elimination,UN — “genocide”,-0.03898060336416448,0.24732049739743114,0.40812592903883466
+Exp 4: Organization × Label,elimination,UN — “serious human rights abuses”,0.018593933299816005,0.5982283527080734,0.40812592903883466
+Exp 4: Organization × Label,elimination,US government — “genocide”,0.007461285398248682,0.8306127596781667,0.40812592903883466
+Exp 4: Organization × Label,elimination,US government — “serious human rights abuses”,-0.040286313013585234,0.23209620330895092,0.40812592903883466
+Exp 4: Organization × Label,scale,Human rights groups — “serious human rights abuses”,-0.030118030118030548,0.32600225276529915,0.21189500742230202
+Exp 4: Organization × Label,scale,No characterization (control),-0.04435858408461113,0.14254320192127837,0.21189500742230202
+Exp 4: Organization × Label,scale,UN — “genocide”,0.018655114545524747,0.5578715685348756,0.21189500742230202
+Exp 4: Organization × Label,scale,UN — “serious human rights abuses”,0.0014915367856538702,0.962832090914828,0.21189500742230202
+Exp 4: Organization × Label,scale,US government — “genocide”,0.004171462624183635,0.8958333245668199,0.21189500742230202
+Exp 4: Organization × Label,scale,US government — “serious human rights abuses”,0.025523298250570033,0.42550623466986914,0.21189500742230202
+Exp 4: Organization × Label,killing,Human rights groups — “serious human rights abuses”,-0.015466015466015337,0.6762583046628665,0.5877825839246745
+Exp 4: Organization × Label,killing,No characterization (control),-0.05222651524021307,0.15520681119251484,0.5877825839246745
+Exp 4: Organization × Label,killing,UN — “genocide”,-0.024829254966241016,0.5016418196498293,0.5877825839246745
+Exp 4: Organization × Label,killing,UN — “serious human rights abuses”,-0.047754315401374293,0.20199364039650852,0.5877825839246745
+Exp 4: Organization × Label,killing,US government — “genocide”,-3.8367660144131635e-4,0.9918392182484537,0.5877825839246745
+Exp 4: Organization × Label,killing,US government — “serious human rights abuses”,-0.050128322855595014,0.17326022368582425,0.5877825839246745
+Exp 4: Organization × Label,systematic,Human rights groups — “serious human rights abuses”,-0.012210012210012137,0.5951018999571391,0.6079547905071331
+Exp 4: Organization × Label,systematic,No characterization (control),-0.023439878234398588,0.295547101187173,0.6079547905071331
+Exp 4: Organization × Label,systematic,UN — “genocide”,-0.015220700152206949,0.5046805854739973,0.6079547905071331
+Exp 4: Organization × Label,systematic,UN — “serious human rights abuses”,-0.028758169934640646,0.20081127805670243,0.6079547905071331
+Exp 4: Organization × Label,systematic,US government — “genocide”,-0.016555237185609657,0.47138768382292695,0.6079547905071331
+Exp 4: Organization × Label,systematic,US government — “serious human rights abuses”,0.012855831037649156,0.5942148277519519,0.6079547905071331
+Exp 4: Organization × Label,civilians,Human rights groups — “serious human rights abuses”,0.016381766381766617,0.4396136957463864,0.9452829834928511
+Exp 4: Organization × Label,civilians,No characterization (control),0.0024197010498382245,0.9056842595334025,0.9452829834928511
+Exp 4: Organization × Label,civilians,UN — “genocide”,0.013378605159427123,0.5245137090178253,0.9452829834928511
+Exp 4: Organization × Label,civilians,UN — “serious human rights abuses”,0.014345567286743532,0.5042180304186545,0.9452829834928511
+Exp 4: Organization × Label,civilians,US government — “genocide”,0.01764912366631566,0.4118696529456276,0.9452829834928511
+Exp 4: Organization × Label,civilians,US government — “serious human rights abuses”,1.1772739045466055e-4,0.9953772236160972,0.9452829834928511
+Exp 4: Organization × Label,legal,Human rights groups — “serious human rights abuses”,-0.018416768416767884,0.5822558433804342,0.7544478637793535
+Exp 4: Organization × Label,legal,No characterization (control),-0.032845490379735866,0.322112420976462,0.7544478637793535
+Exp 4: Organization × Label,legal,UN — “genocide”,-0.052023572571517095,0.11235122392034715,0.7544478637793535
+Exp 4: Organization × Label,legal,UN — “serious human rights abuses”,-0.005488520194402017,0.8728567897643893,0.7544478637793535
+Exp 4: Organization × Label,legal,US government — “genocide”,-0.018424640201144017,0.5859473837027883,0.7544478637793535
+Exp 4: Organization × Label,legal,US government — “serious human rights abuses”,-0.025947116856207077,0.4366222816078469,0.7544478637793535

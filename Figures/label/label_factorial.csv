@@ -1,0 +1,19 @@
+dv,term,estimate,conf.low,conf.high,p.value
+Genocide classification (binary),Label main effect: “genocide” vs. “abuses” (avg. over sources),0.07747374069582623,0.03800718376906187,0.11694029762259059,1.2178014821685574e-4
+Genocide classification (binary),Source main effect (joint test),NA,NA,NA,0.20981502276505692
+Genocide classification (binary),Source × label interaction (joint test),NA,NA,NA,0.8673465749287625
+Genocide classification (binary),“Genocide” vs. “abuses”: United Nations,0.06426269137792107,-0.003000251318831762,0.13152563407467388,0.06110111306572389
+Genocide classification (binary),“Genocide” vs. “abuses”: Human rights organizations,0.09045584045584047,0.021381598473863533,0.1595300824378174,0.010341453838528308
+Genocide classification (binary),“Genocide” vs. “abuses”: US government,0.07750597930332226,0.008501862180275377,0.14651009642636914,0.027759402026601546
+Genocide fit (1–5 scale),Label main effect: “genocide” vs. “abuses” (avg. over sources),0.13442687010885407,0.0373917522292742,0.23146198798843393,0.006645680732727539
+Genocide fit (1–5 scale),Source main effect (joint test),NA,NA,NA,0.19733345124120108
+Genocide fit (1–5 scale),Source × label interaction (joint test),NA,NA,NA,0.8391110181376494
+Genocide fit (1–5 scale),“Genocide” vs. “abuses”: United Nations,0.1425866236905721,-0.023974647727096926,0.30914789510824114,0.09325713911248211
+Genocide fit (1–5 scale),“Genocide” vs. “abuses”: Human rights organizations,0.1654456654456653,-0.008304183143818616,0.33919551403514925,0.06196809195239576
+Genocide fit (1–5 scale),“Genocide” vs. “abuses”: US government,0.0952031384435657,-0.06923029511599202,0.2596365720031234,0.2560424700541146
+Obligation to respond (Yes vs. No / Not sure),Label main effect: “genocide” vs. “abuses” (avg. over sources),-0.02920497450971148,-0.06704463247199001,0.008634683452567047,0.1302814038830986
+Obligation to respond (Yes vs. No / Not sure),Source main effect (joint test),NA,NA,NA,5.893607205979065e-4
+Obligation to respond (Yes vs. No / Not sure),Source × label interaction (joint test),NA,NA,NA,0.777480100435549
+Obligation to respond (Yes vs. No / Not sure),“Genocide” vs. “abuses”: United Nations,-0.04669621273166807,-0.11166711079577787,0.018274685332441747,0.15865613242793564
+Obligation to respond (Yes vs. No / Not sure),“Genocide” vs. “abuses”: Human rights organizations,-0.014245014245014372,-0.07687209369834744,0.0483820652083187,0.6553232949800547
+Obligation to respond (Yes vs. No / Not sure),“Genocide” vs. “abuses”: US government,-0.026924625257524454,-0.09608251871664113,0.04223326820159222,0.4449077183314175
