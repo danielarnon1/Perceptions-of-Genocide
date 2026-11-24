@@ -1,0 +1,5 @@
+outcome,contrast,estimate,p.value
+Classified as genocide (yes/no),“Genocide” vs. “abuses”,0.07658258202762355,1.452902686884755e-4
+How well “genocide” fits (1–5),“Genocide” vs. “abuses”,0.13310981163456842,0.0071909800699558185
+Classified as genocide (yes/no),Differences among the three organizations (joint),NA,0.2500905320962234
+How well “genocide” fits (1–5),Differences among the three organizations (joint),NA,0.21222874421910826

@@ -81,6 +81,26 @@ label <- list(
     transmute(condition, mde = mde_80, ci90_low, ci90_high, equiv = equiv_bound_rejectable)
 )
 
+# Exp 4 pooled treatments (by label across organizations; by organization across labels)
+pooled_all <- read_csv(file.path(FIG, "label", "pooled_effects_all_outcomes.csv"), show_col_types = FALSE)
+pool_block <- function(pl, short) {
+  P <- filter(pooled_all, pooling == pl)
+  groups <- unique(P$group)
+  list(groups = unname(short[groups]),
+       eff = setNames(lapply(DV_KEYS, function(k) setNames(lapply(names(MODEL_KEYS), function(m) {
+         P %>% filter(dv == k, model == m) %>% slice(match(groups, group)) %>% transmute(e = estimate, lo = conf.low, hi = conf.high, p = p.value)
+       }), MODEL_KEYS)), DV_KEYS),
+       cmp = setNames(lapply(DV_KEYS, function(k) setNames(lapply(names(MODEL_KEYS), function(m) {
+         r <- P %>% filter(dv == k, model == m) %>% slice(1); list(e = r$contrast_est, p = r$contrast_p)
+       }), MODEL_KEYS)), DV_KEYS))
+}
+label$pooled <- list(
+  label = pool_block("label", c("“Serious human rights abuses” (any organization)" = "“Abuses” label",
+                                "“Genocide” (any organization)" = "“Genocide” label")),
+  organization = pool_block("organization", c("United Nations (either label)" = "United Nations",
+                                              "Human rights organizations (either label)" = "Human rights orgs",
+                                              "US government (either label)" = "US government")))
+
 # Moderator balance for the Gaza analysis, and control-group comparability across surveys
 gz_bal <- read_csv(file.path(FIG, "gaza_moderator_balance.csv"), show_col_types = FALSE)
 gz_set <- function(obj, sv) { b <- filter(gz_bal, survey == sv); obj$gaza$bal_rw <- b$p_real_world_by_arm; obj$gaza$bal_gz <- b$p_gaza_by_arm; obj }

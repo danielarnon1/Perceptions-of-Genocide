@@ -1,0 +1,15 @@
+group,mean,se,n,outcome,dv,lo,hi,pooling
+No characterization (control),0.3013698630136986,0.024050431713518203,365,Classified as genocide (yes/no),genocide_binary,0.25423101685520294,0.3485087091721943,label
+“Serious human rights abuses” (any organization),0.2802249297094658,0.013755398683588075,1067,Classified as genocide (yes/no),genocide_binary,0.2532643482896331,0.3071855111292984,label
+“Genocide” (any organization),0.3568075117370892,0.014686444292728496,1065,Classified as genocide (yes/no),genocide_binary,0.32802208092334134,0.38559294255083704,label
+No characterization (control),1.9917808219178081,0.06091376936623181,365,How well “genocide” fits (1–5),genocide_fit,1.8723898339599938,2.1111718098756227,label
+“Serious human rights abuses” (any organization),1.8809746954076851,0.034219397130914646,1067,How well “genocide” fits (1–5),genocide_fit,1.8139046770310925,1.9480447137842778,label
+“Genocide” (any organization),2.0140845070422535,0.03573196838323064,1065,How well “genocide” fits (1–5),genocide_fit,1.9440498490111215,2.0841191650733855,label
+No characterization (control),0.3013698630136986,0.024050431713518203,365,Classified as genocide (yes/no),genocide_binary,0.25423101685520294,0.3485087091721943,organization
+United Nations (either label),0.2950354609929078,0.017188358976453325,705,Classified as genocide (yes/no),genocide_binary,0.26134627739905925,0.3287246445867563,organization
+Human rights organizations (either label),0.3328671328671329,0.017635692605480407,715,Classified as genocide (yes/no),genocide_binary,0.2983011753603913,0.36743309037387445,organization
+US government (either label),0.32724719101123595,0.01759668757133315,712,Classified as genocide (yes/no),genocide_binary,0.292757683371423,0.3617366986510489,organization
+No characterization (control),1.9917808219178081,0.06091376936623181,365,How well “genocide” fits (1–5),genocide_fit,1.8723898339599938,2.1111718098756227,organization
+United Nations (either label),1.9120567375886526,0.042501647807459464,705,How well “genocide” fits (1–5),genocide_fit,1.828753507886032,1.9953599672912732,organization
+Human rights organizations (either label),2.00979020979021,0.044279228454639816,715,How well “genocide” fits (1–5),genocide_fit,1.9230029220191158,2.096577497561304,organization
+US government (either label),1.9199438202247192,0.041845531740787006,712,How well “genocide” fits (1–5),genocide_fit,1.8379265780127767,2.0019610624366617,organization
