@@ -1,0 +1,17 @@
+outcome,response,share,share_weighted
+Genocide classification,No,0.5852941176470589,0.5744540533287535
+Genocide classification,Yes,0.4147058823529412,0.42554594667124634
+Genocide fit (1–5),Not well at all,0.3952941176470588,0.38036308986856593
+Genocide fit (1–5),Slightly well,0.24764705882352941,0.2529224673797693
+Genocide fit (1–5),Moderately well,0.20176470588235293,0.2084485060050071
+Genocide fit (1–5),Very well,0.11,0.11037050948992284
+Genocide fit (1–5),Extremely well,0.045294117647058825,0.04789542725673477
+Obligation to respond,Yes,0.7335294117647059,0.7303051145949502
+Obligation to respond,No,0.09117647058823529,0.09694293762943969
+Obligation to respond,Not sure,0.17529411764705882,0.17275194777561015
+Response types (select all),Humanitarian assistance,0.758235294117647,0.7485025950108155
+Response types (select all),Diplomatic pressure,0.6223529411764706,0.6013054973194755
+Response types (select all),Economic sanctions,0.5535294117647059,0.5440732782791375
+Response types (select all),Legal accountability,0.5205882352941177,0.513942397771082
+Response types (select all),Military intervention,0.29470588235294115,0.30687097425373006
+Response types (select all),None of the above,0.06294117647058824,0.06733861593450721

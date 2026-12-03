@@ -15,6 +15,14 @@ Exp 2: Tactic × Severity,Bachelor's degree,620,Education,Follows international 
 Exp 2: Tactic × Severity,Bachelor's degree,620,Education,Follows war/conflict news very/extremely closely,0.4806451612903226,0.020065432891583697
 Exp 2: Tactic × Severity,Postgraduate,443,Education,Follows international news very/extremely closely,0.5011286681715575,0.02375565638277398
 Exp 2: Tactic × Severity,Postgraduate,443,Education,Follows war/conflict news very/extremely closely,0.4785553047404063,0.023733857531595553
+Exp 3: Target group × Activity,High school or less,470,Education,Follows international news very/extremely closely,0.2531914893617021,0.0200576593889411
+Exp 3: Target group × Activity,High school or less,470,Education,Follows war/conflict news very/extremely closely,0.2723404255319149,0.020533890934776554
+Exp 3: Target group × Activity,Some college / associate,477,Education,Follows international news very/extremely closely,0.33962264150943394,0.021683791146801086
+Exp 3: Target group × Activity,Some college / associate,477,Education,Follows war/conflict news very/extremely closely,0.3522012578616352,0.021870379144043866
+Exp 3: Target group × Activity,Bachelor's degree,400,Education,Follows international news very/extremely closely,0.4175,0.024657339171127123
+Exp 3: Target group × Activity,Bachelor's degree,400,Education,Follows war/conflict news very/extremely closely,0.4075,0.024568463016639848
+Exp 3: Target group × Activity,Postgraduate,350,Education,Follows international news very/extremely closely,0.4742857142857143,0.026690756854344275
+Exp 3: Target group × Activity,Postgraduate,350,Education,Follows war/conflict news very/extremely closely,0.4228571428571429,0.02640611290655668
 Exp 4: Organization × Label,High school or less,669,Education,Follows international news very/extremely closely,0.26606875934230195,0.01708486575113936
 Exp 4: Organization × Label,High school or less,669,Education,Follows war/conflict news very/extremely closely,0.273542600896861,0.017234730743006074
 Exp 4: Organization × Label,Some college / associate,751,Education,Follows international news very/extremely closely,0.31025299600532624,0.01688040782708903
@@ -39,6 +47,14 @@ Exp 2: Tactic × Severity,$100–150k,384,Individual income,Follows internationa
 Exp 2: Tactic × Severity,$100–150k,384,Individual income,Follows war/conflict news very/extremely closely,0.4817708333333333,0.02549855477331422
 Exp 2: Tactic × Severity,$150k+,261,Individual income,Follows international news very/extremely closely,0.5287356321839081,0.030898068945041424
 Exp 2: Tactic × Severity,$150k+,261,Individual income,Follows war/conflict news very/extremely closely,0.5172413793103449,0.030930817304996704
+Exp 3: Target group × Activity,Under $50k,524,Individual income,Follows international news very/extremely closely,0.28435114503816794,0.019706606176883523
+Exp 3: Target group × Activity,Under $50k,524,Individual income,Follows war/conflict news very/extremely closely,0.3148854961832061,0.02029047742642108
+Exp 3: Target group × Activity,$50–100k,631,Individual income,Follows international news very/extremely closely,0.3518225039619651,0.019010524638138508
+Exp 3: Target group × Activity,$50–100k,631,Individual income,Follows war/conflict news very/extremely closely,0.347068145800317,0.01895075978184272
+Exp 3: Target group × Activity,$100–150k,257,Individual income,Follows international news very/extremely closely,0.4396887159533074,0.03096141372971468
+Exp 3: Target group × Activity,$100–150k,257,Individual income,Follows war/conflict news very/extremely closely,0.43190661478599224,0.030898559452279605
+Exp 3: Target group × Activity,$150k+,217,Individual income,Follows international news very/extremely closely,0.5069124423963134,0.033938967866100615
+Exp 3: Target group × Activity,$150k+,217,Individual income,Follows war/conflict news very/extremely closely,0.4470046082949309,0.033751018995234965
 Exp 4: Organization × Label,Under $50k,752,Individual income,Follows international news very/extremely closely,0.2912234042553192,0.016567573312481352
 Exp 4: Organization × Label,Under $50k,752,Individual income,Follows war/conflict news very/extremely closely,0.30851063829787234,0.016842978852987075
 Exp 4: Organization × Label,$50–100k,960,Individual income,Follows international news very/extremely closely,0.353125,0.015425484000206444

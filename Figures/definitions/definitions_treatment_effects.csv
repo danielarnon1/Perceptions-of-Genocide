@@ -71,6 +71,38 @@ Exp 2: Tactic × Severity,legal,Killing — tens of thousands,-0.033923259061380
 Exp 2: Tactic × Severity,legal,No tactic (control),0.027647523097637784,0.34319530767732387,0.17961357340278322
 Exp 2: Tactic × Severity,legal,Sexual violence — hundreds,0.021434272925046963,0.4609583321844395,0.17961357340278322
 Exp 2: Tactic × Severity,legal,Sexual violence — tens of thousands,-0.02105864492197805,0.44688784244441604,0.17961357340278322
+Exp 3: Target group × Activity,group,Political opposition — non-violent,0.04247446587208187,0.2666861100664519,0.7397330360713774
+Exp 3: Target group × Activity,group,Political opposition — violent,0.013488715099128207,0.7246237147686021,0.7397330360713774
+Exp 3: Target group × Activity,group,Racial minority — non-violent,0.04106707708092855,0.28321645632167475,0.7397330360713774
+Exp 3: Target group × Activity,group,Racial minority — violent,0.037226052807788935,0.3376134020724312,0.7397330360713774
+Exp 3: Target group × Activity,intent,Political opposition — non-violent,-0.009241734445069542,0.7458532980783791,0.5081064401442036
+Exp 3: Target group × Activity,intent,Political opposition — violent,0.01786204294436448,0.5440350412703571,0.5081064401442036
+Exp 3: Target group × Activity,intent,Racial minority — non-violent,0.020212902398358608,0.49308920682232127,0.5081064401442036
+Exp 3: Target group × Activity,intent,Racial minority — violent,0.04056499629006285,0.184342478184643,0.5081064401442036
+Exp 3: Target group × Activity,elimination,Political opposition — non-violent,0.03875731068937915,0.23954264878127246,0.399460917105351
+Exp 3: Target group × Activity,elimination,Political opposition — violent,0.051931124374014,0.11857361294163145,0.399460917105351
+Exp 3: Target group × Activity,elimination,Racial minority — non-violent,0.051122226497371165,0.12394982796410955,0.399460917105351
+Exp 3: Target group × Activity,elimination,Racial minority — violent,0.058137430551785434,0.08619494121092373,0.399460917105351
+Exp 3: Target group × Activity,scale,Political opposition — non-violent,0.015576244309171724,0.6326126104509073,0.2228336354134437
+Exp 3: Target group × Activity,scale,Political opposition — violent,-0.020786169993826164,0.5124545851164816,0.2228336354134437
+Exp 3: Target group × Activity,scale,Racial minority — non-violent,-0.053276901372322806,0.08362108573905015,0.2228336354134437
+Exp 3: Target group × Activity,scale,Racial minority — violent,-0.02149953852000666,0.5034351775504501,0.2228336354134437
+Exp 3: Target group × Activity,killing,Political opposition — non-violent,-0.043037154500656497,0.24900524594092344,0.09624294502062154
+Exp 3: Target group × Activity,killing,Political opposition — violent,-0.07577004870686721,0.04071797716561797,0.09624294502062154
+Exp 3: Target group × Activity,killing,Racial minority — non-violent,0.0015134025907400442,0.9679998108161967,0.09624294502062154
+Exp 3: Target group × Activity,killing,Racial minority — violent,-0.06942106882385934,0.06477637080056904,0.09624294502062154
+Exp 3: Target group × Activity,systematic,Political opposition — non-violent,-0.034059713199311226,0.12903857227744675,0.39177701749311744
+Exp 3: Target group × Activity,systematic,Political opposition — violent,-0.0074432324895385175,0.7547675015494477,0.39177701749311744
+Exp 3: Target group × Activity,systematic,Racial minority — non-violent,9.490829806334897e-4,0.9687287548875974,0.39177701749311744
+Exp 3: Target group × Activity,systematic,Racial minority — violent,-0.026204824728088816,0.25786542978971794,0.39177701749311744
+Exp 3: Target group × Activity,civilians,Political opposition — non-violent,-0.045978481422749184,0.05150560280283909,0.10284422680143701
+Exp 3: Target group × Activity,civilians,Political opposition — violent,-0.010607463812855383,0.6751072511668336,0.10284422680143701
+Exp 3: Target group × Activity,civilians,Racial minority — non-violent,-0.03993843786071534,0.09509265142398104,0.10284422680143701
+Exp 3: Target group × Activity,civilians,Racial minority — violent,-0.05310639376006628,0.023929044167886937,0.10284422680143701
+Exp 3: Target group × Activity,legal,Political opposition — non-violent,0.021416270226951157,0.5109076622304678,0.6725662966505885
+Exp 3: Target group × Activity,legal,Political opposition — violent,0.04030321739726972,0.22246833510650624,0.6725662966505885
+Exp 3: Target group × Activity,legal,Racial minority — non-violent,0.03662947287418274,0.2660386250942125,0.6725662966505885
+Exp 3: Target group × Activity,legal,Racial minority — violent,0.042800007238901865,0.20226177701409798,0.6725662966505885
 Exp 4: Organization × Label,group,Human rights groups — “serious human rights abuses”,-0.009768009768008588,0.7942720092348937,0.24746047015090372
 Exp 4: Organization × Label,group,No characterization (control),-0.024821449478982075,0.5071307173308636,0.24746047015090372
 Exp 4: Organization × Label,group,UN — “genocide”,-0.05495843578035266,0.14115012626385326,0.24746047015090372

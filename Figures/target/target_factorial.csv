@@ -1,0 +1,22 @@
+dv,term,estimate,conf.low,conf.high,p.value
+Genocide classification (binary),Group main effect: racial minority vs. political opposition,0.1308586519710035,0.07872479730279992,0.18299250663920708,9.519670416748697e-7
+Genocide classification (binary),Activity main effect: violent vs. non-violent,-0.010906325935798352,-0.0630122987562844,0.041199646884687705,0.681425388846895
+Genocide classification (binary),Group × activity interaction,-0.0461350750874479,-0.1504523405104979,0.0581821903356021,0.3857762551081326
+Genocide classification (binary),Racial minority vs. political opposition: violent,0.11064710693109764,0.03627747050998155,0.18501674335221374,0.0036031556526077454
+Genocide classification (binary),Racial minority vs. political opposition: non-violent,0.15625506156945027,0.08307146771222815,0.22943865542667238,3.124485743697562e-5
+Genocide classification (binary),Violent vs. non-violent: Political opposition,0.008430070823872511,-0.06322520539898668,0.0800853470467317,0.8173897927161191
+Genocide classification (binary),Violent vs. non-violent: Racial minority,-0.03578991128961946,-0.11174679782051704,0.040166975241278116,0.35520315195400276
+Genocide fit (1–5 scale),Group main effect: racial minority vs. political opposition,0.3135580755541617,0.18855534993020806,0.43856080117811536,9.674850683607821e-7
+Genocide fit (1–5 scale),Activity main effect: violent vs. non-violent,-0.0010846146783102862,-0.12589429345691958,0.123725064100299,0.9864011608811054
+Genocide fit (1–5 scale),Group × activity interaction,-0.259312449100522,-0.509251698981249,-0.009373199219794959,0.04201652721016481
+Genocide fit (1–5 scale),Racial minority vs. political opposition: violent,0.18500817828664892,0.008077112422999716,0.3619392441502981,0.04044612719890072
+Genocide fit (1–5 scale),Racial minority vs. political opposition: non-violent,0.44379944764001145,0.2667574408426465,0.6208414544373764,1.0743460490338556e-6
+Genocide fit (1–5 scale),Violent vs. non-violent: Political opposition,0.11731237688525292,-0.048925053486550796,0.28354980725705664,0.16632746777332827
+Genocide fit (1–5 scale),Violent vs. non-violent: Racial minority,-0.13667299194700114,-0.3231127050556912,0.0497667211616889,0.15050708806495697
+Obligation to respond (Yes vs. No / Not sure),Group main effect: racial minority vs. political opposition,0.02058527199722131,-0.02631607362443276,0.06748661761887538,0.38938602072093487
+Obligation to respond (Yes vs. No / Not sure),Activity main effect: violent vs. non-violent,-0.06538031298710748,-0.11236133897810355,-0.018399286996111396,0.0064156561803674125
+Obligation to respond (Yes vs. No / Not sure),Group × activity interaction,0.04344973649427269,-0.05058065685432477,0.13748012984287014,0.3648466714726646
+Obligation to respond (Yes vs. No / Not sure),Racial minority vs. political opposition: violent,0.04190203580921215,-0.02761464962572479,0.11141872124414909,0.23701684477899507
+Obligation to respond (Yes vs. No / Not sure),Racial minority vs. political opposition: non-violent,-0.0014239882052455148,-0.0649143908226003,0.062066414412109264,0.9648882249111841
+Obligation to respond (Yes vs. No / Not sure),Violent vs. non-violent: Political opposition,-0.08663518938995228,-0.15347952644036547,-0.01979085233953909,0.01115352101412112
+Obligation to respond (Yes vs. No / Not sure),Violent vs. non-violent: Racial minority,-0.043285033224484674,-0.10962992113260092,0.023059854683631566,0.20062076196044196

@@ -23,6 +23,18 @@ Exp 2: Tactic × Severity,Bachelor's degree,Very / extremely closely,299,0.47826
 Exp 2: Tactic × Severity,Postgraduate,Not closely,66,0.3484848484848485,Education,Follows international news
 Exp 2: Tactic × Severity,Postgraduate,Somewhat closely,155,0.3741935483870968,Education,Follows international news
 Exp 2: Tactic × Severity,Postgraduate,Very / extremely closely,222,0.44594594594594594,Education,Follows international news
+Exp 3: Target group × Activity,High school or less,Not closely,158,0.5,Education,Follows international news
+Exp 3: Target group × Activity,High school or less,Somewhat closely,193,0.5077720207253886,Education,Follows international news
+Exp 3: Target group × Activity,High school or less,Very / extremely closely,119,0.5714285714285714,Education,Follows international news
+Exp 3: Target group × Activity,Some college / associate,Not closely,100,0.5,Education,Follows international news
+Exp 3: Target group × Activity,Some college / associate,Somewhat closely,215,0.3953488372093023,Education,Follows international news
+Exp 3: Target group × Activity,Some college / associate,Very / extremely closely,162,0.4382716049382716,Education,Follows international news
+Exp 3: Target group × Activity,Bachelor's degree,Not closely,72,0.3055555555555556,Education,Follows international news
+Exp 3: Target group × Activity,Bachelor's degree,Somewhat closely,161,0.40372670807453415,Education,Follows international news
+Exp 3: Target group × Activity,Bachelor's degree,Very / extremely closely,167,0.33532934131736525,Education,Follows international news
+Exp 3: Target group × Activity,Postgraduate,Not closely,44,0.29545454545454547,Education,Follows international news
+Exp 3: Target group × Activity,Postgraduate,Somewhat closely,140,0.37142857142857144,Education,Follows international news
+Exp 3: Target group × Activity,Postgraduate,Very / extremely closely,166,0.2710843373493976,Education,Follows international news
 Exp 4: Organization × Label,High school or less,Not closely,220,0.4681818181818182,Education,Follows international news
 Exp 4: Organization × Label,High school or less,Somewhat closely,271,0.4280442804428044,Education,Follows international news
 Exp 4: Organization × Label,High school or less,Very / extremely closely,178,0.42134831460674155,Education,Follows international news
@@ -59,6 +71,18 @@ Exp 2: Tactic × Severity,Bachelor's degree,Very / extremely closely,298,0.47315
 Exp 2: Tactic × Severity,Postgraduate,Not closely,69,0.30434782608695654,Education,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,Postgraduate,Somewhat closely,162,0.36419753086419754,Education,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,Postgraduate,Very / extremely closely,212,0.4716981132075472,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,High school or less,Not closely,149,0.5100671140939598,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,High school or less,Somewhat closely,193,0.49222797927461137,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,High school or less,Very / extremely closely,128,0.578125,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Some college / associate,Not closely,81,0.4691358024691358,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Some college / associate,Somewhat closely,228,0.37719298245614036,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Some college / associate,Very / extremely closely,168,0.4880952380952381,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Bachelor's degree,Not closely,76,0.35526315789473684,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Bachelor's degree,Somewhat closely,161,0.35403726708074534,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Bachelor's degree,Very / extremely closely,163,0.3619631901840491,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Postgraduate,Not closely,49,0.24489795918367346,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Postgraduate,Somewhat closely,153,0.3202614379084967,Education,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Postgraduate,Very / extremely closely,148,0.3310810810810811,Education,Follows news on wars and violence against civilians
 Exp 4: Organization × Label,High school or less,Not closely,209,0.4019138755980861,Education,Follows news on wars and violence against civilians
 Exp 4: Organization × Label,High school or less,Somewhat closely,277,0.4548736462093863,Education,Follows news on wars and violence against civilians
 Exp 4: Organization × Label,High school or less,Very / extremely closely,183,0.45901639344262296,Education,Follows news on wars and violence against civilians
@@ -95,6 +119,18 @@ Exp 2: Tactic × Severity,$100–150k,Very / extremely closely,177,0.50847457627
 Exp 2: Tactic × Severity,$150k+,Not closely,30,0.26666666666666666,Individual income,Follows international news
 Exp 2: Tactic × Severity,$150k+,Somewhat closely,93,0.43010752688172044,Individual income,Follows international news
 Exp 2: Tactic × Severity,$150k+,Very / extremely closely,138,0.4492753623188406,Individual income,Follows international news
+Exp 3: Target group × Activity,Under $50k,Not closely,157,0.4840764331210191,Individual income,Follows international news
+Exp 3: Target group × Activity,Under $50k,Somewhat closely,218,0.5275229357798165,Individual income,Follows international news
+Exp 3: Target group × Activity,Under $50k,Very / extremely closely,149,0.48322147651006714,Individual income,Follows international news
+Exp 3: Target group × Activity,$50–100k,Not closely,130,0.43846153846153846,Individual income,Follows international news
+Exp 3: Target group × Activity,$50–100k,Somewhat closely,279,0.40860215053763443,Individual income,Follows international news
+Exp 3: Target group × Activity,$50–100k,Very / extremely closely,222,0.36936936936936937,Individual income,Follows international news
+Exp 3: Target group × Activity,$100–150k,Not closely,38,0.42105263157894735,Individual income,Follows international news
+Exp 3: Target group × Activity,$100–150k,Somewhat closely,106,0.330188679245283,Individual income,Follows international news
+Exp 3: Target group × Activity,$100–150k,Very / extremely closely,113,0.37168141592920356,Individual income,Follows international news
+Exp 3: Target group × Activity,$150k+,Not closely,25,0.24,Individual income,Follows international news
+Exp 3: Target group × Activity,$150k+,Somewhat closely,82,0.3170731707317073,Individual income,Follows international news
+Exp 3: Target group × Activity,$150k+,Very / extremely closely,110,0.35454545454545455,Individual income,Follows international news
 Exp 4: Organization × Label,Under $50k,Not closely,221,0.4434389140271493,Individual income,Follows international news
 Exp 4: Organization × Label,Under $50k,Somewhat closely,312,0.3974358974358974,Individual income,Follows international news
 Exp 4: Organization × Label,Under $50k,Very / extremely closely,219,0.4337899543378995,Individual income,Follows international news
@@ -131,6 +167,18 @@ Exp 2: Tactic × Severity,$100–150k,Very / extremely closely,185,0.49189189189
 Exp 2: Tactic × Severity,$150k+,Not closely,37,0.32432432432432434,Individual income,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,$150k+,Somewhat closely,89,0.42696629213483145,Individual income,Follows news on wars and violence against civilians
 Exp 2: Tactic × Severity,$150k+,Very / extremely closely,135,0.4444444444444444,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Under $50k,Not closely,144,0.4652777777777778,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Under $50k,Somewhat closely,215,0.5069767441860465,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,Under $50k,Very / extremely closely,165,0.5272727272727272,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$50–100k,Not closely,121,0.4628099173553719,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$50–100k,Somewhat closely,291,0.3642611683848797,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$50–100k,Very / extremely closely,219,0.4155251141552511,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$100–150k,Not closely,40,0.4,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$100–150k,Somewhat closely,106,0.2641509433962264,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$100–150k,Very / extremely closely,111,0.44144144144144143,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$150k+,Not closely,24,0.20833333333333334,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$150k+,Somewhat closely,96,0.34375,Individual income,Follows news on wars and violence against civilians
+Exp 3: Target group × Activity,$150k+,Very / extremely closely,97,0.3402061855670103,Individual income,Follows news on wars and violence against civilians
 Exp 4: Organization × Label,Under $50k,Not closely,222,0.4189189189189189,Individual income,Follows news on wars and violence against civilians
 Exp 4: Organization × Label,Under $50k,Somewhat closely,298,0.4161073825503356,Individual income,Follows news on wars and violence against civilians
 Exp 4: Organization × Label,Under $50k,Very / extremely closely,232,0.43103448275862066,Individual income,Follows news on wars and violence against civilians

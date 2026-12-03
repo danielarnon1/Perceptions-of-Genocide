@@ -11,3 +11,7 @@ No Israel/Gaza mention,1854,label,0.7424909891870244
 Israel as perpetrator,65,label,0.026031237484981977
 Neutral / unclear,571,label,0.22867440929114938
 Hamas / Oct 7 framing,7,label,0.002803364036844213
+No Israel/Gaza mention,1316,target,0.7741176470588236
+Israel as perpetrator,40,target,0.023529411764705882
+Neutral / unclear,337,target,0.19823529411764707
+Hamas / Oct 7 framing,7,target,0.00411764705882353

@@ -81,10 +81,23 @@ label <- list(
     transmute(condition, mde = mde_80, ci90_low, ci90_high, equiv = equiv_bound_rejectable)
 )
 
-# Exp 4 pooled treatments (by label across organizations; by organization across labels)
-pooled_all <- read_csv(file.path(FIG, "label", "pooled_effects_all_outcomes.csv"), show_col_types = FALSE)
-pool_block <- function(pl, short) {
-  P <- filter(pooled_all, pooling == pl)
+# --- Experiment 3: target group × activity -------------------------------------
+g_means <- read_csv(file.path(FIG, "target", "target_summary_means.csv"), show_col_types = FALSE)
+g_conds <- g_means$arm
+target <- list(
+  n = g_means$n,
+  means = setNames(lapply(DV_KEYS, function(k) g_means[[paste0(k, "_mean")]]), DV_KEYS),
+  eff = eff_block(read_csv(file.path(FIG, "target", "target_treatment_effects.csv"), show_col_types = FALSE), g_conds[-1]),
+  gaza = gaza_block("target", g_conds),
+  sev = read_csv(file.path(FIG, "target", "target_factorial.csv"), show_col_types = FALSE) %>%
+    transmute(dv, term, e = estimate, lo = conf.low, hi = conf.high, p = p.value),
+  prec = read_csv(file.path(FIG, "target", "target_precision.csv"), show_col_types = FALSE) %>%
+    transmute(condition, mde = mde_80, ci90_low, ci90_high, equiv = equiv_bound_rejectable)
+)
+
+# Pooled treatments (Exp 4: by label / by organization; Exp 3: by group / by activity)
+pool_block <- function(folder, pl, short) {
+  P <- read_csv(file.path(FIG, folder, "pooled_effects_all_outcomes.csv"), show_col_types = FALSE) %>% filter(pooling == pl)
   groups <- unique(P$group)
   list(groups = unname(short[groups]),
        eff = setNames(lapply(DV_KEYS, function(k) setNames(lapply(names(MODEL_KEYS), function(m) {
@@ -95,21 +108,28 @@ pool_block <- function(pl, short) {
        }), MODEL_KEYS)), DV_KEYS))
 }
 label$pooled <- list(
-  label = pool_block("label", c("“Serious human rights abuses” (any organization)" = "“Abuses” label",
+  label = pool_block("label", "label", c("“Serious human rights abuses” (any organization)" = "“Abuses” label",
                                 "“Genocide” (any organization)" = "“Genocide” label")),
-  organization = pool_block("organization", c("United Nations (either label)" = "United Nations",
+  organization = pool_block("label", "organization", c("United Nations (either label)" = "United Nations",
                                               "Human rights organizations (either label)" = "Human rights orgs",
                                               "US government (either label)" = "US government")))
+target$pooled <- list(
+  label = pool_block("target", "group", c("Political opposition (either activity)" = "Political opposition",
+                                          "Racial minority (either activity)" = "Racial minority")),
+  organization = pool_block("target", "activity", c("Violent (either group)" = "Violent",
+                                                    "Non-violent (either group)" = "Non-violent")))
 
 # Moderator balance for the Gaza analysis, and control-group comparability across surveys
 gz_bal <- read_csv(file.path(FIG, "gaza_moderator_balance.csv"), show_col_types = FALSE)
 gz_set <- function(obj, sv) { b <- filter(gz_bal, survey == sv); obj$gaza$bal_rw <- b$p_real_world_by_arm; obj$gaza$bal_gz <- b$p_gaza_by_arm; obj }
-tactic <- gz_set(tactic, "tactic"); intent <- gz_set(intent, "intent"); label <- gz_set(label, "label")
+tactic <- gz_set(tactic, "tactic"); intent <- gz_set(intent, "intent"); label <- gz_set(label, "label"); target <- gz_set(target, "target")
 ctl_cmp <- read_csv(file.path(FIG, "robustness", "control_comparability.csv"), show_col_types = FALSE)
 ctl_all <- read_csv(file.path(FIG, "robustness", "control_rates_all_surveys.csv"), show_col_types = FALSE)
 comparability <- list(ctl_e2 = ctl_all$genocide_rate[ctl_all$survey == "tactic"], ctl_e1 = ctl_all$genocide_rate[ctl_all$survey == "intent"],
-                      ctl_e4 = ctl_all$genocide_rate[ctl_all$survey == "label"], p_e1_e2 = ctl_cmp$p[1])
-tactic$cmp <- comparability; intent$cmp <- comparability; label$cmp <- comparability
+                      ctl_e4 = ctl_all$genocide_rate[ctl_all$survey == "label"], ctl_e3 = ctl_all$genocide_rate[ctl_all$survey == "target"],
+                      p_e1_e2 = ctl_cmp$p[1],
+                      p_e3_e2 = read_csv(file.path(FIG, "robustness", "control_vs_exp2.csv"), show_col_types = FALSE) %>% filter(survey == "target") %>% pull(p))
+tactic$cmp <- comparability; intent$cmp <- comparability; label$cmp <- comparability; target$cmp <- comparability
 
 # --- Post-treatment attitude descriptives (pooled across conditions) ---------
 att_desc   <- read_csv(file.path(FIG, "secondary", "attitudes_descriptives.csv"), show_col_types = FALSE)
@@ -133,6 +153,7 @@ att_block <- function(sv) {
 tactic$att <- att_block("tactic")
 intent$att <- att_block("intent")
 label$att  <- att_block("label")
+target$att <- att_block("target")
 
 # --- Cross tabs: share saying "genocide" by respondent characteristic --------
 xt  <- read_csv(file.path(FIG, "crosstabs", "crosstabs_genocide_binary.csv"), show_col_types = FALSE)
@@ -176,12 +197,14 @@ ses_block <- function(sv_label) {
 tactic$ses <- ses_block("Exp 2: Tactic × Severity")
 intent$ses <- ses_block("Exp 1: Intent")
 label$ses  <- ses_block("Exp 4: Organization × Label")
+target$ses <- ses_block("Exp 3: Target group × Activity")
 
 tactic$xtab <- xtab_block("Exp 2: Tactic × Severity", weighted.mean(t_means$mean_genocide, t_means$n))
 intent$xtab <- xtab_block("Exp 1: Intent", weighted.mean(i_means$genocide_binary_mean, i_means$n))
 label$xtab  <- xtab_block("Exp 4: Organization × Label", weighted.mean(l_means$genocide_binary_mean, l_means$n))
+target$xtab <- xtab_block("Exp 3: Target group × Activity", weighted.mean(g_means$genocide_binary_mean, g_means$n))
 
-js <- paste0("const DATA = ", toJSON(list(intent = intent, tactic = tactic, label = label), auto_unbox = TRUE, digits = NA,
+js <- paste0("const DATA = ", toJSON(list(intent = intent, tactic = tactic, target = target, label = label), auto_unbox = TRUE, digits = NA,
                                       dataframe = "rows"), ";")
 
 p <- file.path(ROOT, "dashboard.html")

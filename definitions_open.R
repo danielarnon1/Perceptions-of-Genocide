@@ -40,7 +40,7 @@ code_open <- function(df, sv) {
                                 c("High school or less", "Some college / associate", "Bachelor's degree", "Postgraduate")),
                 sv_arm = paste(survey, arm), substantive = as.integer(words >= 3))
 }
-op <- bind_rows(code_open(d, "tactic"), code_open(intent_all, "intent"), code_open(label_d, "label")) %>% mutate(survey = factor(survey, SURVEY_LBL))
+op <- bind_rows(code_open(d, "tactic"), code_open(intent_all, "intent"), code_open(label_d, "label"), code_open(target_d, "target")) %>% mutate(survey = factor(survey, SURVEY_LBL))
 TH <- c(names(THEMES), "legal")
 
 # Validation sample for hand-coding (respondent text: stays in git-ignored Data/)
