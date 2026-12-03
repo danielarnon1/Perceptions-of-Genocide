@@ -1,0 +1,6 @@
+arm_s,n_raw,pct_failed,failed_recall,n_analytic
+Control,339,0.0471976401179941,16,339
+Opposition · violent,344,0.06976744186046512,24,344
+Opposition · non-violent,346,0.04046242774566474,14,346
+Minority · violent,326,0.046012269938650305,15,326
+Minority · non-violent,345,0.057971014492753624,20,345

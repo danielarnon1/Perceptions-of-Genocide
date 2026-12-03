@@ -1,0 +1,13 @@
+group,mean,se,n,outcome,dv,lo,hi,pooling
+No group specified (control),0.3893805309734513,0.026522477520460393,339,Classified as genocide (yes/no),genocide_binary,0.33739647503334896,0.4413645869135537,group
+Political opposition (either activity),0.3565217391304348,0.018247372463607178,690,Classified as genocide (yes/no),genocide_binary,0.3207568891017647,0.39228658915910486,group
+Racial minority (either activity),0.4873323397913562,0.019310484754917676,671,Classified as genocide (yes/no),genocide_binary,0.44948378967171754,0.5251808899109949,group
+No group specified (control),2.1651917404129795,0.06637119656003145,339,How well “genocide” fits (1–5),genocide_fit,2.0351041951553177,2.295279285670641,group
+Political opposition (either activity),2.0072463768115942,0.04245678201348994,690,How well “genocide” fits (1–5),genocide_fit,1.924031084065154,2.0904616695580347,group
+Racial minority (either activity),2.3204172876304026,0.047541377572466126,671,How well “genocide” fits (1–5),genocide_fit,2.227236187588369,2.4135983876724363,group
+No group specified (control),0.3893805309734513,0.026522477520460393,339,Classified as genocide (yes/no),genocide_binary,0.33739647503334896,0.4413645869135537,activity
+Violent (either group),0.41492537313432837,0.01904923633320836,670,Classified as genocide (yes/no),genocide_binary,0.37758886992123997,0.45226187634741677,activity
+Non-violent (either group),0.426917510853835,0.018830246628423312,691,Classified as genocide (yes/no),genocide_binary,0.3900102274621253,0.4638247942455447,activity
+No group specified (control),2.1651917404129795,0.06637119656003145,339,How well “genocide” fits (1–5),genocide_fit,2.0351041951553177,2.295279285670641,activity
+Violent (either group),2.1597014925373132,0.04505564609339503,670,How well “genocide” fits (1–5),genocide_fit,2.071392426194259,2.2480105588803676,activity
+Non-violent (either group),2.1635311143270624,0.04571720330093493,691,How well “genocide” fits (1–5),genocide_fit,2.0739253958572297,2.253136832796895,activity

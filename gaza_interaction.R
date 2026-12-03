@@ -10,6 +10,7 @@ ROOT <- r"(C:\Users\danielarnon\Dropbox\My PC (LAPTOP-V9QNAF2J)\Documents\daniel
 source(file.path(ROOT, "analysis.R"))      # Exp 2 (tactic): d, cond
 source(file.path(ROOT, "intent_prep.R"))   # Exp 1 (intent): intent_all, arm
 source(file.path(ROOT, "label_prep.R"))    # Exp 4 (labeling): label_d, arm
+source(file.path(ROOT, "target_prep.R"))   # Exp 3 (target group): target_d, arm
 suppressMessages({ library(estimatr); library(broom) })
 
 GAZA_RX <- regex(paste(
@@ -69,23 +70,24 @@ run_gaza <- function(df, tr, extra = NULL, survey) {
 tactic <- run_gaza(code_gaza(d), "cond", survey = "tactic")
 intentg <- run_gaza(code_gaza(intent_all), "arm", extra = "failed_recall", survey = "intent")
 labelg  <- run_gaza(code_gaza(label_d), "arm", survey = "label")
+targetg <- run_gaza(code_gaza(target_d), "arm", extra = "failed_recall", survey = "target")
 
 OUT <- file.path(ROOT, "Figures")
-write_csv(bind_rows(tactic$preds, intentg$preds, labelg$preds), file.path(OUT, "gaza_interaction_preds.csv"))
-write_csv(bind_rows(tactic$effects, intentg$effects, labelg$effects), file.path(OUT, "gaza_interaction_effects.csv"))
-write_csv(bind_rows(tactic$summary, intentg$summary, labelg$summary), file.path(OUT, "gaza_interaction_summary.csv"))
+write_csv(bind_rows(tactic$preds, intentg$preds, labelg$preds, targetg$preds), file.path(OUT, "gaza_interaction_preds.csv"))
+write_csv(bind_rows(tactic$effects, intentg$effects, labelg$effects, targetg$effects), file.path(OUT, "gaza_interaction_effects.csv"))
+write_csv(bind_rows(tactic$summary, intentg$summary, labelg$summary, targetg$summary), file.path(OUT, "gaza_interaction_summary.csv"))
 
-cat("\n== Gaza coding summary ==\n"); print(bind_rows(tactic$summary, intentg$summary, labelg$summary), width = 200)
+cat("\n== Gaza coding summary ==\n"); print(bind_rows(tactic$summary, intentg$summary, labelg$summary, targetg$summary), width = 200)
 cat("\n== Predicted Pr(genocide) ==\n")
-print(bind_rows(tactic$preds, intentg$preds, labelg$preds) %>% mutate(across(c(fit, lwr, upr), ~ round(.x, 3))), n = Inf, width = 200)
+print(bind_rows(tactic$preds, intentg$preds, labelg$preds, targetg$preds) %>% mutate(across(c(fit, lwr, upr), ~ round(.x, 3))), n = Inf, width = 200)
 cat("\n== Treatment effects by Gaza group and interaction ==\n")
-print(bind_rows(tactic$effects, intentg$effects, labelg$effects) %>% as_tibble() %>% mutate(across(where(is.double), ~ round(.x, 3))), n = Inf, width = 200)
+print(bind_rows(tactic$effects, intentg$effects, labelg$effects, targetg$effects) %>% as_tibble() %>% mutate(across(where(is.double), ~ round(.x, 3))), n = Inf, width = 200)
 
 # =============================================================================
 # Balance: does treatment shift the (post-treatment) moderator?
 # =============================================================================
 bal_gz <- map_dfr(list(tactic = code_gaza(d) %>% mutate(arm_v = cond), intent = code_gaza(intent_all) %>% mutate(arm_v = arm),
-                       label = code_gaza(label_d) %>% mutate(arm_v = arm)),
+                       label = code_gaza(label_d) %>% mutate(arm_v = arm), target = code_gaza(target_d) %>% mutate(arm_v = arm)),
   function(x) tibble(p_real_world_by_arm = chisq.test(table(x$arm_v, x$real_world_yes))$p.value,
                      p_gaza_by_arm = chisq.test(table(x$arm_v, x$gaza))$p.value,
                      min_gaza_share = min(tapply(x$gaza, x$arm_v, mean)), max_gaza_share = max(tapply(x$gaza, x$arm_v, mean))),
@@ -109,9 +111,9 @@ code_stance <- function(df) code_gaza(df) %>% mutate(
                      str_detect(txt, ISR_PERP) ~ "Israel as perpetrator",
                      TRUE ~ "Neutral / unclear"),
   stance = factor(stance, c("No Israel/Gaza mention", "Israel as perpetrator", "Neutral / unclear", "Hamas / Oct 7 framing")))
-st_t <- code_stance(d); st_i <- code_stance(intent_all); st_l <- code_stance(label_d)
+st_t <- code_stance(d); st_i <- code_stance(intent_all); st_l <- code_stance(label_d); st_g <- code_stance(target_d)
 stance_tab <- bind_rows(st_t %>% count(stance) %>% mutate(survey = "tactic"), st_i %>% count(stance) %>% mutate(survey = "intent"),
-                        st_l %>% count(stance) %>% mutate(survey = "label")) %>%
+                        st_l %>% count(stance) %>% mutate(survey = "label"), st_g %>% count(stance) %>% mutate(survey = "target")) %>%
   group_by(survey) %>% mutate(share = n / sum(n)) %>% ungroup()
 write_csv(stance_tab, file.path(OUT, "gaza_stance_counts.csv"))
 
@@ -134,7 +136,8 @@ stance_model <- function(df, tr, extra = NULL, survey) {
 }
 stance_res <- bind_rows(stance_model(st_t, "cond", survey = "tactic"),
                         stance_model(st_i, "arm", extra = "failed_recall", survey = "intent"),
-                        stance_model(st_l, "arm", survey = "label"))
+                        stance_model(st_l, "arm", survey = "label"),
+                        stance_model(st_g, "arm", extra = "failed_recall", survey = "target"))
 write_csv(stance_res, file.path(OUT, "gaza_stance_interaction.csv"))
 cat("\n== Stance of Israel/Gaza mentions ==\n"); print(stance_tab %>% mutate(share = round(share, 3)), n = Inf)
 cat("\n== Genocide rate by stance; joint treatment × stance test ==\n"); print(stance_res %>% mutate(across(where(is.double), ~ round(.x, 3))))
@@ -142,7 +145,7 @@ cat("\n== Genocide rate by stance; joint treatment × stance test ==\n"); print(
 # Hand-coding sample for the Gaza dummy and stance (respondent text → git-ignored Data/)
 VALDIR <- file.path(ROOT, "Data", "validation"); dir.create(VALDIR, showWarnings = FALSE, recursive = TRUE)
 set.seed(20261123)
-bind_rows(st_t %>% mutate(survey = "tactic"), st_i %>% mutate(survey = "intent"), st_l %>% mutate(survey = "label")) %>%
+bind_rows(st_t %>% mutate(survey = "tactic"), st_i %>% mutate(survey = "intent"), st_l %>% mutate(survey = "label"), st_g %>% mutate(survey = "target")) %>%
   filter(real_world_yes == 1, nchar(txt) > 0) %>% group_by(stance) %>% slice_sample(n = 40) %>% ungroup() %>%
   transmute(survey, text = txt, dict_gaza = gaza, dict_stance = stance, hand_gaza = NA_integer_, hand_stance = NA_character_) %>%
   write_csv(file.path(VALDIR, "gaza_stance_validation_sample.csv"))

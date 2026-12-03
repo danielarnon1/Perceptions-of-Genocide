@@ -12,13 +12,15 @@ ROOT <- r"(C:\Users\danielarnon\Dropbox\My PC (LAPTOP-V9QNAF2J)\Documents\daniel
 invisible(capture.output(source(file.path(ROOT, "analysis.R"))))
 source(file.path(ROOT, "intent_prep.R"))
 source(file.path(ROOT, "label_prep.R"))
+source(file.path(ROOT, "target_prep.R"))
 suppressMessages({ library(estimatr); library(broom); library(MASS, include.only = "polr") })
 OUT <- file.path(ROOT, "Figures", "robustness"); dir.create(OUT, showWarnings = FALSE)
 
 SV <- list(
   tactic = list(df = d %>% filter(!is.na(cond)) %>% mutate(arm = droplevels(cond)), extra = NULL),
   intent = list(df = intent_all, extra = "failed_recall"),
-  label = list(df = label_d, extra = NULL)
+  label = list(df = label_d, extra = NULL),
+  target = list(df = target_d, extra = "failed_recall")
 )
 
 # (a) Logit AMEs: average change in predicted probability when each respondent is
@@ -86,8 +88,19 @@ cat("\n== (e) Overlap ==\n"); print(overlap %>% select(-note))
 ctl_all <- imap_dfr(SV, function(s, sv) s$df %>% filter(arm == levels(arm)[1]) %>%
   summarise(survey = sv, n = n(), genocide_rate = mean(genocide_binary), fit_mean = mean(genocide_fit)))
 write_csv(ctl_all, file.path(OUT, "control_rates_all_surveys.csv"))
-ids_l <- as.character(label_raw$case_id)
-overlap3 <- tibble(pair = c("Exp 2 vs Exp 1", "Exp 4 vs Exp 1", "Exp 4 vs Exp 2"),
-                   shared_case_ids = c(length(intersect(ids_t, ids_i)), length(intersect(ids_l, ids_i)), length(intersect(ids_l, ids_t))))
+ids_l <- as.character(label_raw$case_id); ids_g <- as.character(target_raw$case_id)
+overlap3 <- tibble(pair = c("Exp 2 vs Exp 1", "Exp 4 vs Exp 1", "Exp 4 vs Exp 2", "Exp 3 vs Exp 1", "Exp 3 vs Exp 2", "Exp 3 vs Exp 4"),
+                   shared_case_ids = c(length(intersect(ids_t, ids_i)), length(intersect(ids_l, ids_i)), length(intersect(ids_l, ids_t)),
+                                       length(intersect(ids_g, ids_i)), length(intersect(ids_g, ids_t)), length(intersect(ids_g, ids_l))))
 write_csv(overlap3, file.path(OUT, "respondent_overlap_all.csv"))
 cat("\n== Control rates, all surveys ==\n"); print(r3(ctl_all)); print(overlap3)
+
+# Pairwise control comparisons vs Exp 2 (June) for the November surveys
+ctl_pairs <- map_dfr(c("intent", "target", "label"), function(sv) {
+  a <- SV$tactic$df %>% filter(arm == levels(arm)[1]) %>% transmute(s = "tactic", genocide_binary)
+  b <- SV[[sv]]$df %>% filter(arm == levels(arm)[1]) %>% transmute(s = sv, genocide_binary)
+  f <- lm_robust(genocide_binary ~ s, data = bind_rows(a, b) %>% mutate(s = factor(s, c("tactic", sv))), se_type = "HC2")
+  tibble(survey = sv, diff_vs_exp2 = coef(f)[[2]], p = f$p.value[[2]])
+})
+write_csv(ctl_pairs, file.path(OUT, "control_vs_exp2.csv"))
+cat("\n== Control vs Exp 2 control ==\n"); print(r3(ctl_pairs))

@@ -1,49 +1,49 @@
 ses_level,news_level,n,p,ses,news,se
-High school or less,Not closely,584,0.4897260273972603,Education,Follows international news,0.02068577887708463
-High school or less,Somewhat closely,722,0.5193905817174516,Education,Follows international news,0.01859407485155957
-High school or less,Very / extremely closely,494,0.5870445344129555,Education,Follows international news,0.022152546623824362
-Some college / associate,Not closely,412,0.44902912621359226,Education,Follows international news,0.02450490192815254
-Some college / associate,Somewhat closely,840,0.4166666666666667,Education,Follows international news,0.017010345435994292
-Some college / associate,Very / extremely closely,572,0.47202797202797203,Education,Follows international news,0.020873309388897497
-Bachelor's degree,Not closely,231,0.39826839826839827,Education,Follows international news,0.03220945259396889
-Bachelor's degree,Somewhat closely,585,0.38290598290598293,Education,Follows international news,0.020097582078525095
-Bachelor's degree,Very / extremely closely,672,0.4017857142857143,Education,Follows international news,0.018912154148225394
-Postgraduate,Not closely,155,0.2709677419354839,Education,Follows international news,0.03569984410970472
-Postgraduate,Somewhat closely,443,0.33182844243792325,Education,Follows international news,0.02237169725310367
-Postgraduate,Very / extremely closely,577,0.3362218370883882,Education,Follows international news,0.019666928197791443
-High school or less,Not closely,552,0.4692028985507246,Education,Follows news on wars and violence against civilians,0.021241005707033682
-High school or less,Somewhat closely,710,0.5169014084507042,Education,Follows news on wars and violence against civilians,0.018753942022884728
-High school or less,Very / extremely closely,538,0.604089219330855,Education,Follows news on wars and violence against civilians,0.021084245709435775
-Some college / associate,Not closely,397,0.44584382871536526,Education,Follows news on wars and violence against civilians,0.02494664882174032
-Some college / associate,Somewhat closely,768,0.4231770833333333,Education,Follows news on wars and violence against civilians,0.01782796256772434
-Some college / associate,Very / extremely closely,659,0.4597875569044006,Education,Follows news on wars and violence against civilians,0.01941414153088696
-Bachelor's degree,Not closely,213,0.352112676056338,Education,Follows news on wars and violence against civilians,0.03272659106170554
-Bachelor's degree,Somewhat closely,607,0.3904448105436573,Education,Follows news on wars and violence against civilians,0.019801222253689493
-Bachelor's degree,Very / extremely closely,668,0.4101796407185629,Education,Follows news on wars and violence against civilians,0.019030872454385273
-Postgraduate,Not closely,157,0.2484076433121019,Education,Follows news on wars and violence against civilians,0.03448449167326155
-Postgraduate,Somewhat closely,444,0.3153153153153153,Education,Follows news on wars and violence against civilians,0.022050901763082886
-Postgraduate,Very / extremely closely,574,0.3554006968641115,Education,Follows news on wars and violence against civilians,0.019977820521132714
-Under $50k,Not closely,587,0.4889267461669506,Individual income,Follows international news,0.02063214702145014
-Under $50k,Somewhat closely,811,0.499383477188656,Individual income,Follows international news,0.017557361333381045
-Under $50k,Very / extremely closely,526,0.5475285171102662,Individual income,Follows international news,0.02170231716796028
-$50–100k,Not closely,508,0.4409448818897638,Individual income,Follows international news,0.02202863620475201
-$50–100k,Somewhat closely,976,0.4108606557377049,Individual income,Follows international news,0.015748216699214487
-$50–100k,Very / extremely closely,932,0.44957081545064376,Individual income,Follows international news,0.016294529524690016
-$100–150k,Not closely,135,0.32592592592592595,Individual income,Follows international news,0.04034097418306748
-$100–150k,Somewhat closely,422,0.3744075829383886,Individual income,Follows international news,0.023559270057279074
-$100–150k,Very / extremely closely,423,0.3971631205673759,Individual income,Follows international news,0.023791081241499337
-$150k+,Not closely,84,0.2261904761904762,Individual income,Follows international news,0.045647242741432476
-$150k+,Somewhat closely,266,0.2932330827067669,Individual income,Follows international news,0.027912823602739372
-$150k+,Very / extremely closely,361,0.3490304709141274,Individual income,Follows international news,0.025087558652339966
-Under $50k,Not closely,564,0.46808510638297873,Individual income,Follows news on wars and violence against civilians,0.02101086512093605
-Under $50k,Somewhat closely,775,0.5070967741935484,Individual income,Follows news on wars and violence against civilians,0.017958720975940128
-Under $50k,Very / extremely closely,585,0.5521367521367522,Individual income,Follows news on wars and violence against civilians,0.02055976317153129
-$50–100k,Not closely,466,0.41416309012875535,Individual income,Follows news on wars and violence against civilians,0.022818185320891138
-$50–100k,Somewhat closely,979,0.40858018386108275,Individual income,Follows news on wars and violence against civilians,0.015710689295445477
-$50–100k,Very / extremely closely,971,0.46446961894953653,Individual income,Follows news on wars and violence against civilians,0.016005199722237826
-$100–150k,Not closely,128,0.3203125,Individual income,Follows news on wars and violence against civilians,0.041241703933161476
-$100–150k,Somewhat closely,407,0.37346437346437344,Individual income,Follows news on wars and violence against civilians,0.023977299625680272
-$100–150k,Very / extremely closely,445,0.39775280898876403,Individual income,Follows news on wars and violence against civilians,0.023201390501254703
-$150k+,Not closely,92,0.25,Individual income,Follows news on wars and violence against civilians,0.04514469490716345
-$150k+,Somewhat closely,260,0.2846153846153846,Individual income,Follows news on wars and violence against civilians,0.02798416224166402
-$150k+,Very / extremely closely,359,0.35097493036211697,Individual income,Follows news on wars and violence against civilians,0.02518961676587729
+High school or less,Not closely,742,0.4919137466307278,Education,Follows international news,0.018353176847973832
+High school or less,Somewhat closely,915,0.5169398907103825,Education,Follows international news,0.016520000797269074
+High school or less,Very / extremely closely,613,0.5840130505709625,Education,Follows international news,0.019907691027471943
+Some college / associate,Not closely,512,0.458984375,Education,Follows international news,0.02202261437606254
+Some college / associate,Somewhat closely,1055,0.41232227488151657,Education,Follows international news,0.01515520389933362
+Some college / associate,Very / extremely closely,734,0.4645776566757493,Education,Follows international news,0.018408965118150426
+Bachelor's degree,Not closely,303,0.37623762376237624,Education,Follows international news,0.02783039593764811
+Bachelor's degree,Somewhat closely,746,0.3873994638069705,Education,Follows international news,0.017836054068392473
+Bachelor's degree,Very / extremely closely,839,0.38855780691299163,Education,Follows international news,0.016827691492105088
+Postgraduate,Not closely,199,0.27638190954773867,Education,Follows international news,0.031701730975558014
+Postgraduate,Somewhat closely,583,0.34133790737564323,Education,Follows international news,0.019637641086729787
+Postgraduate,Very / extremely closely,743,0.32166890982503366,Education,Follows international news,0.017136850107227646
+High school or less,Not closely,701,0.47788873038516405,Education,Follows news on wars and violence against civilians,0.018866264518565393
+High school or less,Somewhat closely,903,0.5116279069767442,Education,Follows news on wars and violence against civilians,0.016634458084618386
+High school or less,Very / extremely closely,666,0.5990990990990991,Education,Follows news on wars and violence against civilians,0.018990252302672008
+Some college / associate,Not closely,478,0.4497907949790795,Education,Follows news on wars and violence against civilians,0.02275386930777368
+Some college / associate,Somewhat closely,996,0.4126506024096386,Education,Follows news on wars and violence against civilians,0.015599469752746996
+Some college / associate,Very / extremely closely,827,0.4655380894800484,Education,Follows news on wars and violence against civilians,0.01734535668984882
+Bachelor's degree,Not closely,289,0.35294117647058826,Education,Follows news on wars and violence against civilians,0.02811085953161232
+Bachelor's degree,Somewhat closely,768,0.3828125,Education,Follows news on wars and violence against civilians,0.017539653357484468
+Bachelor's degree,Very / extremely closely,831,0.4007220216606498,Education,Follows news on wars and violence against civilians,0.016999464952890092
+Postgraduate,Not closely,206,0.24757281553398058,Education,Follows news on wars and violence against civilians,0.030071154819001227
+Postgraduate,Somewhat closely,597,0.3165829145728643,Education,Follows news on wars and violence against civilians,0.01903704282761533
+Postgraduate,Very / extremely closely,722,0.35041551246537395,Education,Follows news on wars and violence against civilians,0.01775582620970371
+Under $50k,Not closely,744,0.4879032258064516,Individual income,Follows international news,0.0183255238029742
+Under $50k,Somewhat closely,1029,0.5053449951409135,Individual income,Follows international news,0.01558610152555043
+Under $50k,Very / extremely closely,675,0.5333333333333333,Individual income,Follows international news,0.019202194661949216
+$50–100k,Not closely,638,0.44043887147335425,Individual income,Follows international news,0.019654239772035578
+$50–100k,Somewhat closely,1255,0.4103585657370518,Individual income,Follows international news,0.013885255823838876
+$50–100k,Very / extremely closely,1154,0.4341421143847487,Individual income,Follows international news,0.014590384612439049
+$100–150k,Not closely,173,0.3468208092485549,Individual income,Follows international news,0.03618642605668151
+$100–150k,Somewhat closely,528,0.36553030303030304,Individual income,Follows international news,0.020958016320733876
+$100–150k,Very / extremely closely,536,0.3917910447761194,Individual income,Follows international news,0.02108488627244485
+$150k+,Not closely,109,0.22935779816513763,Individual income,Follows international news,0.04026891242792926
+$150k+,Somewhat closely,348,0.2988505747126437,Individual income,Follows international news,0.024538200848492082
+$150k+,Very / extremely closely,471,0.3503184713375796,Individual income,Follows international news,0.02198220859340364
+Under $50k,Not closely,708,0.4675141242937853,Individual income,Follows news on wars and violence against civilians,0.01875144694528421
+Under $50k,Somewhat closely,990,0.5070707070707071,Individual income,Follows news on wars and violence against civilians,0.015889454132467805
+Under $50k,Very / extremely closely,750,0.5466666666666666,Individual income,Follows news on wars and violence against civilians,0.01817772344463491
+$50–100k,Not closely,587,0.424190800681431,Individual income,Follows news on wars and violence against civilians,0.02039862395143081
+$50–100k,Somewhat closely,1270,0.3984251968503937,Individual income,Follows news on wars and violence against civilians,0.013737773644115115
+$50–100k,Very / extremely closely,1190,0.45546218487394957,Individual income,Follows news on wars and violence against civilians,0.014436659190804038
+$100–150k,Not closely,168,0.3392857142857143,Individual income,Follows news on wars and violence against civilians,0.03652876543995898
+$100–150k,Somewhat closely,513,0.3508771929824561,Individual income,Follows news on wars and violence against civilians,0.021070862915188348
+$100–150k,Very / extremely closely,556,0.4064748201438849,Individual income,Follows news on wars and violence against civilians,0.020830466788861763
+$150k+,Not closely,116,0.2413793103448276,Individual income,Follows news on wars and violence against civilians,0.03973135421308828
+$150k+,Somewhat closely,356,0.300561797752809,Individual income,Follows news on wars and violence against civilians,0.024300575863871094
+$150k+,Very / extremely closely,456,0.34868421052631576,Individual income,Follows news on wars and violence against civilians,0.022316676748288983

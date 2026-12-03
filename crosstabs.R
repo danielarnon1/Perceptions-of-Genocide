@@ -9,17 +9,18 @@ ROOT <- r"(C:\Users\danielarnon\Dropbox\My PC (LAPTOP-V9QNAF2J)\Documents\daniel
 invisible(capture.output(source(file.path(ROOT, "analysis.R"))))   # Exp 2: d
 source(file.path(ROOT, "intent_prep.R"))                             # Exp 1: intent_all
 source(file.path(ROOT, "label_prep.R"))                              # Exp 4: label_d
+source(file.path(ROOT, "target_prep.R"))                             # Exp 3: target_d
 suppressMessages({ library(scales); library(patchwork) })
 OUT <- file.path(ROOT, "Figures", "crosstabs"); dir.create(OUT, showWarnings = FALSE)
 
-SURVEY_LBL <- c(intent = "Exp 1: Intent", tactic = "Exp 2: Tactic × Severity", label = "Exp 4: Organization × Label")
-SURVEY_COL <- c("Exp 1: Intent" = "#a8452c", "Exp 2: Tactic × Severity" = "#2e7ab4", "Exp 4: Organization × Label" = "#2f8a68")
+SURVEY_LBL <- c(intent = "Exp 1: Intent", tactic = "Exp 2: Tactic × Severity", target = "Exp 3: Target group × Activity", label = "Exp 4: Organization × Label")
+SURVEY_COL <- c("Exp 1: Intent" = "#a8452c", "Exp 2: Tactic × Severity" = "#2e7ab4", "Exp 3: Target group × Activity" = "#8a6bb0", "Exp 4: Organization × Label" = "#2f8a68")
 
 # Harmonize raw codes (Exp 2 news items run 1 = extremely closely; "prefer not"
 # codes differ between surveys: 8/9/4 in Exp 2, 99 in Exp 1).
 lv <- function(x, levels, labels) factor(x, levels, labels)
 code_vars <- function(df, sv) {
-  e2 <- sv %in% c("tactic", "label")   # Exp 2 and Exp 4 share codebook conventions
+  e2 <- sv %in% c("tactic", "label", "target")   # Exps 2, 3 and 4 share codebook conventions
   news    <- as.numeric(df$pre_news);     if (e2) news    <- 6 - news
   warnews <- as.numeric(df$pre_news_war); if (e2) warnews <- 6 - warnews
   rel <- as.numeric(df$religion)
@@ -57,7 +58,7 @@ code_vars <- function(df, sv) {
                      0:4, c("0", "1", "2", "3", "4+"))
   )
 }
-dat <- bind_rows(code_vars(d, "tactic"), code_vars(intent_all, "intent"), code_vars(label_d, "label")) %>%
+dat <- bind_rows(code_vars(d, "tactic"), code_vars(intent_all, "intent"), code_vars(label_d, "label"), code_vars(target_d, "target")) %>%
   mutate(survey = factor(survey, SURVEY_LBL))
 
 VARS <- c(age = "Age", gender = "Gender", race = "Race / ethnicity", income = "Individual income", educ = "Education",
@@ -156,7 +157,7 @@ assemble(c("news", "warnews"), "Genocide classification by attention to news (pr
 # Social media figure: user vs non-user for each platform, plus number of platforms
 plat_df <- plat %>%
   mutate(uses = factor(if_else(uses == 1, "Uses", "Does not use"), c("Does not use", "Uses")),
-         y = match(platform, rev(PLAT)) + c(-.22, 0, .22)[match(as.character(survey), SURVEY_LBL)])
+         y = match(platform, rev(PLAT)) + seq(-.27, .27, length.out = length(SURVEY_LBL))[match(as.character(survey), SURVEY_LBL)])
 seg <- plat_df %>% select(survey, platform, y, uses, p) %>%
   pivot_wider(names_from = uses, values_from = p) %>%
   left_join(plat_chi, by = c("survey", "platform")) %>%

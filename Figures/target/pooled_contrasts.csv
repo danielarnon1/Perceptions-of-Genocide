@@ -1,0 +1,5 @@
+outcome,contrast,estimate,p.value
+Classified as genocide (yes/no),Racial minority vs. political opposition,0.13099585493990504,9.200323164966801e-7
+How well “genocide” fits (1–5),Racial minority vs. political opposition,0.3135717201449116,9.727606863784672e-7
+Classified as genocide (yes/no),Non-violent vs. violent,0.012553204393230426,0.6393093702927319
+How well “genocide” fits (1–5),Non-violent vs. violent,0.005030796547113649,0.9375236891007256
