@@ -204,7 +204,45 @@ intent$xtab <- xtab_block("Exp 1: Intent", weighted.mean(i_means$genocide_binary
 label$xtab  <- xtab_block("Exp 4: Organization × Label", weighted.mean(l_means$genocide_binary_mean, l_means$n))
 target$xtab <- xtab_block("Exp 3: Target group × Activity", weighted.mean(g_means$genocide_binary_mean, g_means$n))
 
-js <- paste0("const DATA = ", toJSON(list(intent = intent, tactic = tactic, target = target, label = label), auto_unbox = TRUE, digits = NA,
+# --- Pooled tab: cross-survey comparisons (cross_survey.R, event_topics.R) ----
+CS <- file.path(FIG, "cross_survey"); ET <- file.path(FIG, "event_topics")
+rcs <- function(f, dir = CS) read_csv(file.path(dir, f), show_col_types = FALSE)
+SVK <- c("Exp 1: Intent" = "intent", "Exp 2: Tactic" = "tactic", "Exp 3: Target group" = "target", "Exp 4: Labeling" = "label")
+wd <- rcs("1_vignette_wording_controls.csv")
+all_tab <- list(
+  ctl = ctl_all %>% transmute(sv = survey, n, rate = genocide_rate, fit = fit_mean,
+                              long = as.integer(survey %in% c("intent", "target"))),
+  wording = wd %>% transmute(outcome, short = short_mean, long = long_mean, d = diff_raw, p = p_raw, d_adj = diff_adj, p_adj,
+                             d_w = diff_wtd, p_w = p_wtd, d_nov = diff_nov_only, p_nov = p_nov_only, d_time = june_vs_nov_short, p_time = p_june_vs_nov_short),
+  eff = rcs("2_all_treatment_effects.csv") %>% transmute(sv = SVK[survey], dv = outcome, arm, e = est, lo, hi, p, q = q_all, ctl = control_mean, rel),
+  indiv = rcs("3a_classification_action_individual.csv") %>% transmute(sv = SVK[survey], dv = outcome, m0 = mean_if_not, m1 = mean_if_genocide,
+                                                                       e = assoc, p, e_adj = assoc_adj, p_adj),
+  link = as.list(rcs("3b_arm_level_link.csv")),
+  mods = rcs("4a_moderators_level.csv") %>% transmute(sv = ifelse(survey %in% names(SVK), SVK[survey], "pooled"), mod = moderator, dv = outcome,
+                                                      e = est, se, p, p_het = p_differs_across_surveys, same = same_sign_all4),
+  mod_inter = rcs("4b_moderators_treatment_interaction.csv") %>% transmute(mod = moderator, sv = SVK[survey], p = p_joint, q),
+  defs = rcs("5a_definition_criteria_by_survey.csv") %>% transmute(sv = SVK[sv_lbl], n, intent = def_intent, group = def_group, destroy = def_destroy,
+                                                                   scale = def_scale, killing = def_killing, state = def_state, innocents = def_innocents, nonlethal = def_nonlethal),
+  def_eff = rcs("5b_definition_criteria_treatment_effects.csv") %>% transmute(sv = SVK[survey], crit = criterion, arm, ctl = control_rate, e = est, p, q),
+  att = rcs("6a_term_attitudes_agree_share_by_survey.csv") %>% transmute(sv = SVK[sv_lbl], commit = att_commit, obligation = att_obligation,
+                                                                         symbolic = att_symbolic, avoid = att_avoid, reserve = att_reserve),
+  att_eff = rcs("6b_term_attitudes_treatment_effects.csv") %>% transmute(sv = SVK[survey], item, arm, ctl = control_mean, e = est, p, q, p_joint),
+  comp = rcs("7a_sample_composition.csv") %>% transmute(sv = SVK[sv_lbl], var = variable, v = ifelse(is.nan(val), NA, val), p = p_differs, sd = max_std_diff),
+  qual = rcs("7b_data_quality.csv") %>% transmute(sv = SVK[sv_lbl], N, mins = median_minutes, fast = share_under_3min, recall_fail, open = open_def_answered,
+                                                  named = named_real_event),
+  topics = rcs("dict_topic_shares_overall.csv", ET) %>% transmute(topic, n, share),
+  topics_sv = rcs("dict_topic_shares_by_survey.csv", ET) %>% transmute(sv = as.character(survey), topic, share),
+  recall = rcs("event_recall_by_survey.csv", ET) %>% transmute(sv = as.character(survey), N, named = named_event, share)
+)
+all_tab$n_total <- sum(all_tab$qual$N); all_tab$n_events <- sum(all_tab$recall$named)
+all_tab$n_arms <- nrow(filter(all_tab$eff, dv == "genocide_binary"))
+# per-survey comparability note now reports the vignette-version comparison
+comparability$long <- wd$long_mean[1]; comparability$short <- wd$short_mean[1]; comparability$p_long <- wd$p_raw[1]
+comparability$d_nov <- wd$diff_nov_only[1]; comparability$p_nov <- wd$p_nov_only[1]
+comparability$d_time <- wd$june_vs_nov_short[1]; comparability$p_time <- wd$p_june_vs_nov_short[1]
+tactic$cmp <- comparability; intent$cmp <- comparability; label$cmp <- comparability; target$cmp <- comparability
+
+js <- paste0("const DATA = ", toJSON(list(intent = intent, tactic = tactic, target = target, label = label, all = all_tab), auto_unbox = TRUE, digits = NA, na = "null",
                                       dataframe = "rows"), ";")
 
 p <- file.path(ROOT, "dashboard.html")

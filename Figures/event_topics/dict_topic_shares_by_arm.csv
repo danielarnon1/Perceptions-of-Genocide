@@ -1,0 +1,323 @@
+survey,arm,topic,n,N,share
+intent,Denies intent,Christians / Nigeria,4,174,0.022988505747126436
+intent,Denies intent,Haiti / Latin America,0,174,0
+intent,Denies intent,"Historical: Armenia, Balkans, Native Americans, slavery",5,174,0.028735632183908046
+intent,Denies intent,Holocaust / WWII / Nazis,12,174,0.06896551724137931
+intent,Denies intent,Iran,9,174,0.05172413793103448
+intent,Denies intent,Israel / Gaza / Palestine,97,174,0.5574712643678161
+intent,Denies intent,Other Africa,9,174,0.05172413793103448
+intent,Denies intent,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",4,174,0.022988505747126436
+intent,Denies intent,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",3,174,0.017241379310344827
+intent,Denies intent,Russia / Ukraine,14,174,0.08045977011494253
+intent,Denies intent,Rwanda,3,174,0.017241379310344827
+intent,Denies intent,Sudan / Darfur,4,174,0.022988505747126436
+intent,Denies intent,"US domestic: ICE, immigration, protests, Trump",12,174,0.06896551724137931
+intent,Denies intent,Unclassified / generic,24,174,0.13793103448275862
+intent,Denies intent + security justification,Christians / Nigeria,4,178,0.02247191011235955
+intent,Denies intent + security justification,Haiti / Latin America,2,178,0.011235955056179775
+intent,Denies intent + security justification,"Historical: Armenia, Balkans, Native Americans, slavery",6,178,0.033707865168539325
+intent,Denies intent + security justification,Holocaust / WWII / Nazis,15,178,0.08426966292134831
+intent,Denies intent + security justification,Iran,12,178,0.06741573033707865
+intent,Denies intent + security justification,Israel / Gaza / Palestine,85,178,0.47752808988764045
+intent,Denies intent + security justification,Other Africa,10,178,0.056179775280898875
+intent,Denies intent + security justification,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",5,178,0.028089887640449437
+intent,Denies intent + security justification,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",2,178,0.011235955056179775
+intent,Denies intent + security justification,Russia / Ukraine,11,178,0.06179775280898876
+intent,Denies intent + security justification,Rwanda,2,178,0.011235955056179775
+intent,Denies intent + security justification,Sudan / Darfur,3,178,0.016853932584269662
+intent,Denies intent + security justification,"US domestic: ICE, immigration, protests, Trump",9,178,0.05056179775280899
+intent,Denies intent + security justification,Unclassified / generic,30,178,0.16853932584269662
+intent,No intent (control),Christians / Nigeria,4,165,0.024242424242424242
+intent,No intent (control),Haiti / Latin America,3,165,0.01818181818181818
+intent,No intent (control),"Historical: Armenia, Balkans, Native Americans, slavery",2,165,0.012121212121212121
+intent,No intent (control),Holocaust / WWII / Nazis,14,165,0.08484848484848485
+intent,No intent (control),Iran,10,165,0.06060606060606061
+intent,No intent (control),Israel / Gaza / Palestine,94,165,0.5696969696969697
+intent,No intent (control),Other Africa,6,165,0.03636363636363636
+intent,No intent (control),"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",3,165,0.01818181818181818
+intent,No intent (control),"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",0,165,0
+intent,No intent (control),Russia / Ukraine,11,165,0.06666666666666667
+intent,No intent (control),Rwanda,2,165,0.012121212121212121
+intent,No intent (control),Sudan / Darfur,4,165,0.024242424242424242
+intent,No intent (control),"US domestic: ICE, immigration, protests, Trump",8,165,0.048484848484848485
+intent,No intent (control),Unclassified / generic,31,165,0.18787878787878787
+intent,States intent to destroy,Christians / Nigeria,7,173,0.04046242774566474
+intent,States intent to destroy,Haiti / Latin America,3,173,0.017341040462427744
+intent,States intent to destroy,"Historical: Armenia, Balkans, Native Americans, slavery",3,173,0.017341040462427744
+intent,States intent to destroy,Holocaust / WWII / Nazis,14,173,0.08092485549132948
+intent,States intent to destroy,Iran,10,173,0.057803468208092484
+intent,States intent to destroy,Israel / Gaza / Palestine,95,173,0.5491329479768786
+intent,States intent to destroy,Other Africa,10,173,0.057803468208092484
+intent,States intent to destroy,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",7,173,0.04046242774566474
+intent,States intent to destroy,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",2,173,0.011560693641618497
+intent,States intent to destroy,Russia / Ukraine,12,173,0.06936416184971098
+intent,States intent to destroy,Rwanda,1,173,0.005780346820809248
+intent,States intent to destroy,Sudan / Darfur,4,173,0.023121387283236993
+intent,States intent to destroy,"US domestic: ICE, immigration, protests, Trump",12,173,0.06936416184971098
+intent,States intent to destroy,Unclassified / generic,22,173,0.12716763005780346
+tactic,Infrastructure — hundreds,Christians / Nigeria,3,146,0.02054794520547945
+tactic,Infrastructure — hundreds,Haiti / Latin America,0,146,0
+tactic,Infrastructure — hundreds,"Historical: Armenia, Balkans, Native Americans, slavery",2,146,0.0136986301369863
+tactic,Infrastructure — hundreds,Holocaust / WWII / Nazis,10,146,0.0684931506849315
+tactic,Infrastructure — hundreds,Iran,28,146,0.1917808219178082
+tactic,Infrastructure — hundreds,Israel / Gaza / Palestine,75,146,0.5136986301369864
+tactic,Infrastructure — hundreds,Other Africa,9,146,0.06164383561643835
+tactic,Infrastructure — hundreds,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",0,146,0
+tactic,Infrastructure — hundreds,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",7,146,0.04794520547945205
+tactic,Infrastructure — hundreds,Russia / Ukraine,7,146,0.04794520547945205
+tactic,Infrastructure — hundreds,Rwanda,0,146,0
+tactic,Infrastructure — hundreds,Sudan / Darfur,4,146,0.0273972602739726
+tactic,Infrastructure — hundreds,"US domestic: ICE, immigration, protests, Trump",6,146,0.0410958904109589
+tactic,Infrastructure — hundreds,Unclassified / generic,17,146,0.11643835616438356
+tactic,Infrastructure — tens of thousands,Christians / Nigeria,5,142,0.035211267605633804
+tactic,Infrastructure — tens of thousands,Haiti / Latin America,2,142,0.014084507042253521
+tactic,Infrastructure — tens of thousands,"Historical: Armenia, Balkans, Native Americans, slavery",3,142,0.02112676056338028
+tactic,Infrastructure — tens of thousands,Holocaust / WWII / Nazis,11,142,0.07746478873239436
+tactic,Infrastructure — tens of thousands,Iran,24,142,0.16901408450704225
+tactic,Infrastructure — tens of thousands,Israel / Gaza / Palestine,70,142,0.49295774647887325
+tactic,Infrastructure — tens of thousands,Other Africa,10,142,0.07042253521126761
+tactic,Infrastructure — tens of thousands,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",0,142,0
+tactic,Infrastructure — tens of thousands,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",2,142,0.014084507042253521
+tactic,Infrastructure — tens of thousands,Russia / Ukraine,10,142,0.07042253521126761
+tactic,Infrastructure — tens of thousands,Rwanda,1,142,0.007042253521126761
+tactic,Infrastructure — tens of thousands,Sudan / Darfur,5,142,0.035211267605633804
+tactic,Infrastructure — tens of thousands,"US domestic: ICE, immigration, protests, Trump",5,142,0.035211267605633804
+tactic,Infrastructure — tens of thousands,Unclassified / generic,15,142,0.1056338028169014
+tactic,Killing — hundreds,Christians / Nigeria,5,148,0.033783783783783786
+tactic,Killing — hundreds,Haiti / Latin America,3,148,0.02027027027027027
+tactic,Killing — hundreds,"Historical: Armenia, Balkans, Native Americans, slavery",4,148,0.02702702702702703
+tactic,Killing — hundreds,Holocaust / WWII / Nazis,12,148,0.08108108108108109
+tactic,Killing — hundreds,Iran,27,148,0.18243243243243243
+tactic,Killing — hundreds,Israel / Gaza / Palestine,52,148,0.35135135135135137
+tactic,Killing — hundreds,Other Africa,17,148,0.11486486486486487
+tactic,Killing — hundreds,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",5,148,0.033783783783783786
+tactic,Killing — hundreds,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",5,148,0.033783783783783786
+tactic,Killing — hundreds,Russia / Ukraine,7,148,0.0472972972972973
+tactic,Killing — hundreds,Rwanda,2,148,0.013513513513513514
+tactic,Killing — hundreds,Sudan / Darfur,5,148,0.033783783783783786
+tactic,Killing — hundreds,"US domestic: ICE, immigration, protests, Trump",13,148,0.08783783783783784
+tactic,Killing — hundreds,Unclassified / generic,27,148,0.18243243243243243
+tactic,Killing — tens of thousands,Christians / Nigeria,5,170,0.029411764705882353
+tactic,Killing — tens of thousands,Haiti / Latin America,1,170,0.0058823529411764705
+tactic,Killing — tens of thousands,"Historical: Armenia, Balkans, Native Americans, slavery",5,170,0.029411764705882353
+tactic,Killing — tens of thousands,Holocaust / WWII / Nazis,18,170,0.10588235294117647
+tactic,Killing — tens of thousands,Iran,33,170,0.19411764705882353
+tactic,Killing — tens of thousands,Israel / Gaza / Palestine,75,170,0.4411764705882353
+tactic,Killing — tens of thousands,Other Africa,8,170,0.047058823529411764
+tactic,Killing — tens of thousands,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",4,170,0.023529411764705882
+tactic,Killing — tens of thousands,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",4,170,0.023529411764705882
+tactic,Killing — tens of thousands,Russia / Ukraine,9,170,0.052941176470588235
+tactic,Killing — tens of thousands,Rwanda,4,170,0.023529411764705882
+tactic,Killing — tens of thousands,Sudan / Darfur,6,170,0.03529411764705882
+tactic,Killing — tens of thousands,"US domestic: ICE, immigration, protests, Trump",11,170,0.06470588235294118
+tactic,Killing — tens of thousands,Unclassified / generic,25,170,0.14705882352941177
+tactic,No tactic (control),Christians / Nigeria,3,127,0.023622047244094488
+tactic,No tactic (control),Haiti / Latin America,1,127,0.007874015748031496
+tactic,No tactic (control),"Historical: Armenia, Balkans, Native Americans, slavery",5,127,0.03937007874015748
+tactic,No tactic (control),Holocaust / WWII / Nazis,7,127,0.05511811023622047
+tactic,No tactic (control),Iran,24,127,0.1889763779527559
+tactic,No tactic (control),Israel / Gaza / Palestine,56,127,0.4409448818897638
+tactic,No tactic (control),Other Africa,8,127,0.06299212598425197
+tactic,No tactic (control),"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",2,127,0.015748031496062992
+tactic,No tactic (control),"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",3,127,0.023622047244094488
+tactic,No tactic (control),Russia / Ukraine,11,127,0.08661417322834646
+tactic,No tactic (control),Rwanda,0,127,0
+tactic,No tactic (control),Sudan / Darfur,4,127,0.031496062992125984
+tactic,No tactic (control),"US domestic: ICE, immigration, protests, Trump",9,127,0.07086614173228346
+tactic,No tactic (control),Unclassified / generic,19,127,0.14960629921259844
+tactic,Sexual violence — hundreds,Christians / Nigeria,4,132,0.030303030303030304
+tactic,Sexual violence — hundreds,Haiti / Latin America,2,132,0.015151515151515152
+tactic,Sexual violence — hundreds,"Historical: Armenia, Balkans, Native Americans, slavery",2,132,0.015151515151515152
+tactic,Sexual violence — hundreds,Holocaust / WWII / Nazis,13,132,0.09848484848484848
+tactic,Sexual violence — hundreds,Iran,13,132,0.09848484848484848
+tactic,Sexual violence — hundreds,Israel / Gaza / Palestine,60,132,0.45454545454545453
+tactic,Sexual violence — hundreds,Other Africa,26,132,0.19696969696969696
+tactic,Sexual violence — hundreds,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",2,132,0.015151515151515152
+tactic,Sexual violence — hundreds,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",4,132,0.030303030303030304
+tactic,Sexual violence — hundreds,Russia / Ukraine,5,132,0.03787878787878788
+tactic,Sexual violence — hundreds,Rwanda,1,132,0.007575757575757576
+tactic,Sexual violence — hundreds,Sudan / Darfur,10,132,0.07575757575757576
+tactic,Sexual violence — hundreds,"US domestic: ICE, immigration, protests, Trump",2,132,0.015151515151515152
+tactic,Sexual violence — hundreds,Unclassified / generic,16,132,0.12121212121212122
+tactic,Sexual violence — tens of thousands,Christians / Nigeria,4,135,0.02962962962962963
+tactic,Sexual violence — tens of thousands,Haiti / Latin America,1,135,0.007407407407407408
+tactic,Sexual violence — tens of thousands,"Historical: Armenia, Balkans, Native Americans, slavery",5,135,0.037037037037037035
+tactic,Sexual violence — tens of thousands,Holocaust / WWII / Nazis,11,135,0.08148148148148149
+tactic,Sexual violence — tens of thousands,Iran,17,135,0.1259259259259259
+tactic,Sexual violence — tens of thousands,Israel / Gaza / Palestine,62,135,0.45925925925925926
+tactic,Sexual violence — tens of thousands,Other Africa,16,135,0.11851851851851852
+tactic,Sexual violence — tens of thousands,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",2,135,0.014814814814814815
+tactic,Sexual violence — tens of thousands,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",8,135,0.05925925925925926
+tactic,Sexual violence — tens of thousands,Russia / Ukraine,8,135,0.05925925925925926
+tactic,Sexual violence — tens of thousands,Rwanda,1,135,0.007407407407407408
+tactic,Sexual violence — tens of thousands,Sudan / Darfur,5,135,0.037037037037037035
+tactic,Sexual violence — tens of thousands,"US domestic: ICE, immigration, protests, Trump",3,135,0.022222222222222223
+tactic,Sexual violence — tens of thousands,Unclassified / generic,20,135,0.14814814814814814
+target,No group specified (control),Christians / Nigeria,6,169,0.03550295857988166
+target,No group specified (control),Haiti / Latin America,7,169,0.04142011834319527
+target,No group specified (control),"Historical: Armenia, Balkans, Native Americans, slavery",3,169,0.01775147928994083
+target,No group specified (control),Holocaust / WWII / Nazis,10,169,0.05917159763313609
+target,No group specified (control),Iran,22,169,0.1301775147928994
+target,No group specified (control),Israel / Gaza / Palestine,69,169,0.40828402366863903
+target,No group specified (control),Other Africa,8,169,0.047337278106508875
+target,No group specified (control),"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",11,169,0.0650887573964497
+target,No group specified (control),"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",3,169,0.01775147928994083
+target,No group specified (control),Russia / Ukraine,17,169,0.10059171597633136
+target,No group specified (control),Rwanda,0,169,0
+target,No group specified (control),Sudan / Darfur,5,169,0.029585798816568046
+target,No group specified (control),"US domestic: ICE, immigration, protests, Trump",12,169,0.07100591715976332
+target,No group specified (control),Unclassified / generic,31,169,0.1834319526627219
+target,Political opposition — non-violent,Christians / Nigeria,5,164,0.03048780487804878
+target,Political opposition — non-violent,Haiti / Latin America,8,164,0.04878048780487805
+target,Political opposition — non-violent,"Historical: Armenia, Balkans, Native Americans, slavery",8,164,0.04878048780487805
+target,Political opposition — non-violent,Holocaust / WWII / Nazis,12,164,0.07317073170731707
+target,Political opposition — non-violent,Iran,16,164,0.0975609756097561
+target,Political opposition — non-violent,Israel / Gaza / Palestine,77,164,0.4695121951219512
+target,Political opposition — non-violent,Other Africa,7,164,0.042682926829268296
+target,Political opposition — non-violent,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",9,164,0.054878048780487805
+target,Political opposition — non-violent,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",7,164,0.042682926829268296
+target,Political opposition — non-violent,Russia / Ukraine,16,164,0.0975609756097561
+target,Political opposition — non-violent,Rwanda,0,164,0
+target,Political opposition — non-violent,Sudan / Darfur,5,164,0.03048780487804878
+target,Political opposition — non-violent,"US domestic: ICE, immigration, protests, Trump",12,164,0.07317073170731707
+target,Political opposition — non-violent,Unclassified / generic,20,164,0.12195121951219512
+target,Political opposition — violent,Christians / Nigeria,1,158,0.006329113924050633
+target,Political opposition — violent,Haiti / Latin America,4,158,0.02531645569620253
+target,Political opposition — violent,"Historical: Armenia, Balkans, Native Americans, slavery",5,158,0.03164556962025317
+target,Political opposition — violent,Holocaust / WWII / Nazis,10,158,0.06329113924050633
+target,Political opposition — violent,Iran,12,158,0.0759493670886076
+target,Political opposition — violent,Israel / Gaza / Palestine,73,158,0.4620253164556962
+target,Political opposition — violent,Other Africa,6,158,0.0379746835443038
+target,Political opposition — violent,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",5,158,0.03164556962025317
+target,Political opposition — violent,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",2,158,0.012658227848101266
+target,Political opposition — violent,Russia / Ukraine,17,158,0.10759493670886076
+target,Political opposition — violent,Rwanda,1,158,0.006329113924050633
+target,Political opposition — violent,Sudan / Darfur,6,158,0.0379746835443038
+target,Political opposition — violent,"US domestic: ICE, immigration, protests, Trump",16,158,0.10126582278481013
+target,Political opposition — violent,Unclassified / generic,30,158,0.189873417721519
+target,Racial minority — non-violent,Christians / Nigeria,6,176,0.03409090909090909
+target,Racial minority — non-violent,Haiti / Latin America,6,176,0.03409090909090909
+target,Racial minority — non-violent,"Historical: Armenia, Balkans, Native Americans, slavery",4,176,0.022727272727272728
+target,Racial minority — non-violent,Holocaust / WWII / Nazis,9,176,0.05113636363636364
+target,Racial minority — non-violent,Iran,7,176,0.03977272727272727
+target,Racial minority — non-violent,Israel / Gaza / Palestine,82,176,0.4659090909090909
+target,Racial minority — non-violent,Other Africa,16,176,0.09090909090909091
+target,Racial minority — non-violent,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",11,176,0.0625
+target,Racial minority — non-violent,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",4,176,0.022727272727272728
+target,Racial minority — non-violent,Russia / Ukraine,16,176,0.09090909090909091
+target,Racial minority — non-violent,Rwanda,0,176,0
+target,Racial minority — non-violent,Sudan / Darfur,5,176,0.028409090909090908
+target,Racial minority — non-violent,"US domestic: ICE, immigration, protests, Trump",13,176,0.07386363636363637
+target,Racial minority — non-violent,Unclassified / generic,29,176,0.16477272727272727
+target,Racial minority — violent,Christians / Nigeria,2,161,0.012422360248447204
+target,Racial minority — violent,Haiti / Latin America,1,161,0.006211180124223602
+target,Racial minority — violent,"Historical: Armenia, Balkans, Native Americans, slavery",2,161,0.012422360248447204
+target,Racial minority — violent,Holocaust / WWII / Nazis,14,161,0.08695652173913043
+target,Racial minority — violent,Iran,15,161,0.09316770186335403
+target,Racial minority — violent,Israel / Gaza / Palestine,83,161,0.515527950310559
+target,Racial minority — violent,Other Africa,5,161,0.031055900621118012
+target,Racial minority — violent,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",11,161,0.06832298136645963
+target,Racial minority — violent,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",3,161,0.018633540372670808
+target,Racial minority — violent,Russia / Ukraine,12,161,0.07453416149068323
+target,Racial minority — violent,Rwanda,1,161,0.006211180124223602
+target,Racial minority — violent,Sudan / Darfur,7,161,0.043478260869565216
+target,Racial minority — violent,"US domestic: ICE, immigration, protests, Trump",8,161,0.049689440993788817
+target,Racial minority — violent,Unclassified / generic,25,161,0.15527950310559005
+label,Human rights groups — “genocide”,Christians / Nigeria,3,147,0.02040816326530612
+label,Human rights groups — “genocide”,Haiti / Latin America,2,147,0.013605442176870748
+label,Human rights groups — “genocide”,"Historical: Armenia, Balkans, Native Americans, slavery",3,147,0.02040816326530612
+label,Human rights groups — “genocide”,Holocaust / WWII / Nazis,11,147,0.07482993197278912
+label,Human rights groups — “genocide”,Iran,9,147,0.061224489795918366
+label,Human rights groups — “genocide”,Israel / Gaza / Palestine,97,147,0.6598639455782312
+label,Human rights groups — “genocide”,Other Africa,11,147,0.07482993197278912
+label,Human rights groups — “genocide”,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",3,147,0.02040816326530612
+label,Human rights groups — “genocide”,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",3,147,0.02040816326530612
+label,Human rights groups — “genocide”,Russia / Ukraine,8,147,0.05442176870748299
+label,Human rights groups — “genocide”,Rwanda,2,147,0.013605442176870748
+label,Human rights groups — “genocide”,Sudan / Darfur,1,147,0.006802721088435374
+label,Human rights groups — “genocide”,"US domestic: ICE, immigration, protests, Trump",3,147,0.02040816326530612
+label,Human rights groups — “genocide”,Unclassified / generic,10,147,0.06802721088435375
+label,Human rights groups — “serious human rights abuses”,Christians / Nigeria,3,159,0.018867924528301886
+label,Human rights groups — “serious human rights abuses”,Haiti / Latin America,5,159,0.031446540880503145
+label,Human rights groups — “serious human rights abuses”,"Historical: Armenia, Balkans, Native Americans, slavery",2,159,0.012578616352201259
+label,Human rights groups — “serious human rights abuses”,Holocaust / WWII / Nazis,11,159,0.06918238993710692
+label,Human rights groups — “serious human rights abuses”,Iran,15,159,0.09433962264150944
+label,Human rights groups — “serious human rights abuses”,Israel / Gaza / Palestine,92,159,0.5786163522012578
+label,Human rights groups — “serious human rights abuses”,Other Africa,5,159,0.031446540880503145
+label,Human rights groups — “serious human rights abuses”,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",4,159,0.025157232704402517
+label,Human rights groups — “serious human rights abuses”,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",4,159,0.025157232704402517
+label,Human rights groups — “serious human rights abuses”,Russia / Ukraine,18,159,0.11320754716981132
+label,Human rights groups — “serious human rights abuses”,Rwanda,2,159,0.012578616352201259
+label,Human rights groups — “serious human rights abuses”,Sudan / Darfur,3,159,0.018867924528301886
+label,Human rights groups — “serious human rights abuses”,"US domestic: ICE, immigration, protests, Trump",11,159,0.06918238993710692
+label,Human rights groups — “serious human rights abuses”,Unclassified / generic,15,159,0.09433962264150944
+label,No characterization (control),Christians / Nigeria,3,153,0.0196078431372549
+label,No characterization (control),Haiti / Latin America,5,153,0.032679738562091505
+label,No characterization (control),"Historical: Armenia, Balkans, Native Americans, slavery",1,153,0.006535947712418301
+label,No characterization (control),Holocaust / WWII / Nazis,10,153,0.06535947712418301
+label,No characterization (control),Iran,8,153,0.05228758169934641
+label,No characterization (control),Israel / Gaza / Palestine,90,153,0.5882352941176471
+label,No characterization (control),Other Africa,9,153,0.058823529411764705
+label,No characterization (control),"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",0,153,0
+label,No characterization (control),"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",3,153,0.0196078431372549
+label,No characterization (control),Russia / Ukraine,19,153,0.12418300653594772
+label,No characterization (control),Rwanda,1,153,0.006535947712418301
+label,No characterization (control),Sudan / Darfur,3,153,0.0196078431372549
+label,No characterization (control),"US domestic: ICE, immigration, protests, Trump",9,153,0.058823529411764705
+label,No characterization (control),Unclassified / generic,13,153,0.08496732026143791
+label,UN — “genocide”,Christians / Nigeria,10,168,0.05952380952380952
+label,UN — “genocide”,Haiti / Latin America,0,168,0
+label,UN — “genocide”,"Historical: Armenia, Balkans, Native Americans, slavery",1,168,0.005952380952380952
+label,UN — “genocide”,Holocaust / WWII / Nazis,12,168,0.07142857142857142
+label,UN — “genocide”,Iran,3,168,0.017857142857142856
+label,UN — “genocide”,Israel / Gaza / Palestine,107,168,0.6369047619047619
+label,UN — “genocide”,Other Africa,10,168,0.05952380952380952
+label,UN — “genocide”,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",4,168,0.023809523809523808
+label,UN — “genocide”,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",0,168,0
+label,UN — “genocide”,Russia / Ukraine,21,168,0.125
+label,UN — “genocide”,Rwanda,1,168,0.005952380952380952
+label,UN — “genocide”,Sudan / Darfur,8,168,0.047619047619047616
+label,UN — “genocide”,"US domestic: ICE, immigration, protests, Trump",7,168,0.041666666666666664
+label,UN — “genocide”,Unclassified / generic,17,168,0.10119047619047619
+label,UN — “serious human rights abuses”,Christians / Nigeria,4,154,0.025974025974025976
+label,UN — “serious human rights abuses”,Haiti / Latin America,3,154,0.01948051948051948
+label,UN — “serious human rights abuses”,"Historical: Armenia, Balkans, Native Americans, slavery",2,154,0.012987012987012988
+label,UN — “serious human rights abuses”,Holocaust / WWII / Nazis,12,154,0.07792207792207792
+label,UN — “serious human rights abuses”,Iran,8,154,0.05194805194805195
+label,UN — “serious human rights abuses”,Israel / Gaza / Palestine,95,154,0.6168831168831169
+label,UN — “serious human rights abuses”,Other Africa,13,154,0.08441558441558442
+label,UN — “serious human rights abuses”,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",3,154,0.01948051948051948
+label,UN — “serious human rights abuses”,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",3,154,0.01948051948051948
+label,UN — “serious human rights abuses”,Russia / Ukraine,13,154,0.08441558441558442
+label,UN — “serious human rights abuses”,Rwanda,1,154,0.006493506493506494
+label,UN — “serious human rights abuses”,Sudan / Darfur,4,154,0.025974025974025976
+label,UN — “serious human rights abuses”,"US domestic: ICE, immigration, protests, Trump",8,154,0.05194805194805195
+label,UN — “serious human rights abuses”,Unclassified / generic,16,154,0.1038961038961039
+label,US government — “genocide”,Christians / Nigeria,5,126,0.03968253968253968
+label,US government — “genocide”,Haiti / Latin America,1,126,0.007936507936507936
+label,US government — “genocide”,"Historical: Armenia, Balkans, Native Americans, slavery",2,126,0.015873015873015872
+label,US government — “genocide”,Holocaust / WWII / Nazis,9,126,0.07142857142857142
+label,US government — “genocide”,Iran,11,126,0.0873015873015873
+label,US government — “genocide”,Israel / Gaza / Palestine,71,126,0.5634920634920635
+label,US government — “genocide”,Other Africa,6,126,0.047619047619047616
+label,US government — “genocide”,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",4,126,0.031746031746031744
+label,US government — “genocide”,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",5,126,0.03968253968253968
+label,US government — “genocide”,Russia / Ukraine,14,126,0.1111111111111111
+label,US government — “genocide”,Rwanda,1,126,0.007936507936507936
+label,US government — “genocide”,Sudan / Darfur,10,126,0.07936507936507936
+label,US government — “genocide”,"US domestic: ICE, immigration, protests, Trump",7,126,0.05555555555555555
+label,US government — “genocide”,Unclassified / generic,9,126,0.07142857142857142
+label,US government — “serious human rights abuses”,Christians / Nigeria,4,156,0.02564102564102564
+label,US government — “serious human rights abuses”,Haiti / Latin America,3,156,0.019230769230769232
+label,US government — “serious human rights abuses”,"Historical: Armenia, Balkans, Native Americans, slavery",2,156,0.01282051282051282
+label,US government — “serious human rights abuses”,Holocaust / WWII / Nazis,11,156,0.07051282051282051
+label,US government — “serious human rights abuses”,Iran,12,156,0.07692307692307693
+label,US government — “serious human rights abuses”,Israel / Gaza / Palestine,91,156,0.5833333333333334
+label,US government — “serious human rights abuses”,Other Africa,8,156,0.05128205128205128
+label,US government — “serious human rights abuses”,"Other Asia (Myanmar, Uyghurs, China, Koreas, Cambodia)",1,156,0.00641025641025641
+label,US government — “serious human rights abuses”,"Other Middle East (Syria, Iraq, Lebanon, Yemen, Kurds, Afghanistan)",4,156,0.02564102564102564
+label,US government — “serious human rights abuses”,Russia / Ukraine,23,156,0.14743589743589744
+label,US government — “serious human rights abuses”,Rwanda,0,156,0
+label,US government — “serious human rights abuses”,Sudan / Darfur,7,156,0.04487179487179487
+label,US government — “serious human rights abuses”,"US domestic: ICE, immigration, protests, Trump",7,156,0.04487179487179487
+label,US government — “serious human rights abuses”,Unclassified / generic,14,156,0.08974358974358974

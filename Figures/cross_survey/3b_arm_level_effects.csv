@@ -1,0 +1,20 @@
+survey,arm,genocide_binary,support_action
+Exp 1: Intent,Denies intent,0.05530271857291691,0.008470382856840968
+Exp 1: Intent,Denies intent + security justification,0.03256297871332381,-0.039336789724523216
+Exp 1: Intent,States intent to destroy,0.2322888905256241,0.026476567010343913
+Exp 2: Tactic,Killing — hundreds,0.2947883378703593,0.004308202154102589
+Exp 2: Tactic,Killing — tens of thousands,0.37836673130791104,0.045733678086621266
+Exp 2: Tactic,Sexual violence — hundreds,0.11699637362027043,0.09365105815697579
+Exp 2: Tactic,Sexual violence — tens of thousands,0.17648645860610623,0.10498250291618239
+Exp 2: Tactic,Infrastructure — hundreds,0.21650649209960393,0.022586935326618332
+Exp 2: Tactic,Infrastructure — tens of thousands,0.17366157730697857,0.015575807787905259
+Exp 3: Target group,Political opposition — violent,-0.02762463499435901,-0.06469020519663478
+Exp 3: Target group,Political opposition — non-violent,-0.03918724765220938,0.021263649441552422
+Exp 3: Target group,Racial minority — violent,0.08002950536971382,-0.022727358178970647
+Exp 3: Target group,Racial minority — non-violent,0.114195826404173,0.020986605721742352
+Exp 4: Labeling,UN — “serious human rights abuses”,-0.039605157131345624,0.05765511684125641
+Exp 4: Labeling,UN — “genocide”,0.02465753424657515,0.010958904109589305
+Exp 4: Labeling,Human rights groups — “serious human rights abuses”,-0.012908324552159761,0.065121180189673
+Exp 4: Labeling,Human rights groups — “genocide”,0.0775475159036808,0.05087616594465998
+Exp 4: Labeling,US government — “serious human rights abuses”,-0.012113664666590977,-0.01815917581795566
+Exp 4: Labeling,US government — “genocide”,0.06539231463673054,-0.04508380107547988

@@ -1,0 +1,17 @@
+moderator,survey,df,p_joint,q
+Republican (vs. Democrat),Exp 1: Intent,3,0.7409638014853047,0.7409638014853047
+Republican (vs. Democrat),Exp 2: Tactic,6,0.23123558075188777,0.4502047084146365
+Republican (vs. Democrat),Exp 3: Target group,4,0.2239366485312981,0.4502047084146365
+Republican (vs. Democrat),Exp 4: Labeling,6,0.4193901593664681,0.5591868791552908
+"Ideology (+1 = more conservative, 1-5)",Exp 1: Intent,3,0.5557451096454848,0.6839939811021353
+"Ideology (+1 = more conservative, 1-5)",Exp 2: Tactic,6,0.2254793374104484,0.4502047084146365
+"Ideology (+1 = more conservative, 1-5)",Exp 3: Target group,4,0.6645351111103656,0.7409638014853047
+"Ideology (+1 = more conservative, 1-5)",Exp 4: Labeling,6,0.7338380892128108,0.7409638014853047
+"Follows intl. news (+1, 1-5)",Exp 1: Intent,3,0.12558645052077977,0.4502047084146365
+"Follows intl. news (+1, 1-5)",Exp 2: Tactic,6,0.07162814906198287,0.4502047084146365
+"Follows intl. news (+1, 1-5)",Exp 3: Target group,4,0.2813779427591478,0.4502047084146365
+"Follows intl. news (+1, 1-5)",Exp 4: Labeling,6,0.14522834743592247,0.4502047084146365
+Thought of Israel/Gaza,Exp 1: Intent,3,0.26703510449940693,0.4502047084146365
+Thought of Israel/Gaza,Exp 2: Tactic,6,0.25422218341777353,0.4502047084146365
+Thought of Israel/Gaza,Exp 3: Target group,4,0.2151275709582875,0.4502047084146365
+Thought of Israel/Gaza,Exp 4: Labeling,6,0.4027861209157675,0.5591868791552908

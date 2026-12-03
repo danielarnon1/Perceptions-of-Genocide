@@ -1,0 +1,96 @@
+survey,item,arm,control_mean,est,p,p_joint,q
+Exp 1: Intent,Calling it genocide should commit countries to stronger action,Denies intent,4.083333333333333,-0.021174544084712192,0.7774433083501457,0.9774583978136221,0.9396006593747396
+Exp 1: Intent,Calling it genocide should commit countries to stronger action,Denies intent + security justification,4.083333333333333,-0.0332736525790983,0.6645925802099764,0.9774583978136221,0.9396006593747396
+Exp 1: Intent,Calling it genocide should commit countries to stronger action,States intent to destroy,4.083333333333333,-0.023841899776874544,0.7578809062435108,0.9774583978136221,0.9396006593747396
+Exp 1: Intent,Countries have a moral obligation to intervene,Denies intent,4.237179487179487,-0.006599744008673433,0.9287760391571386,0.992333082372168,0.9396006593747396
+Exp 1: Intent,Countries have a moral obligation to intervene,Denies intent + security justification,4.237179487179487,0.005673518610932654,0.9396006593747396,0.992333082372168,0.9396006593747396
+Exp 1: Intent,Countries have a moral obligation to intervene,States intent to destroy,4.237179487179487,0.015237908232120132,0.8387566099216326,0.992333082372168,0.9396006593747396
+Exp 1: Intent,The term is often used symbolically,Denies intent,3.246794871794872,-0.05119903352366423,0.5546361863438798,0.8620072746631682,0.9396006593747396
+Exp 1: Intent,The term is often used symbolically,Denies intent + security justification,3.246794871794872,-0.07365559780820051,0.40091217654758804,0.8620072746631682,0.9396006593747396
+Exp 1: Intent,The term is often used symbolically,States intent to destroy,3.246794871794872,-0.049607568742576234,0.578218489576692,0.8620072746631682,0.9396006593747396
+Exp 1: Intent,Governments should avoid the term unless prepared to act,Denies intent,3.625,-0.07377593595154966,0.43516444114323305,0.8093396457699663,0.9396006593747396
+Exp 1: Intent,Governments should avoid the term unless prepared to act,Denies intent + security justification,3.625,-0.031345012293870836,0.7381268064266869,0.8093396457699663,0.9396006593747396
+Exp 1: Intent,Governments should avoid the term unless prepared to act,States intent to destroy,3.625,-0.08091143253565192,0.39398829583459183,0.8093396457699663,0.9396006593747396
+Exp 1: Intent,Reserve the term for the very worst cases,Denies intent,3.5064102564102564,0.08392898744758626,0.38633935209374615,0.6743632183084933,0.9396006593747396
+Exp 1: Intent,Reserve the term for the very worst cases,Denies intent + security justification,3.5064102564102564,0.11706477732490228,0.22870937894425222,0.6743632183084933,0.9396006593747396
+Exp 1: Intent,Reserve the term for the very worst cases,States intent to destroy,3.5064102564102564,0.06234730785396557,0.5217814042928642,0.6743632183084933,0.9396006593747396
+Exp 2: Tactic,Calling it genocide should commit countries to stronger action,Killing — hundreds,4,0.01971830985915933,0.7863929975209907,0.0050522552845286214,0.937261023361856
+Exp 2: Tactic,Calling it genocide should commit countries to stronger action,Killing — tens of thousands,4,0.0631868131868184,0.37730109196953543,0.0050522552845286214,0.707439547442879
+Exp 2: Tactic,Calling it genocide should commit countries to stronger action,Sexual violence — hundreds,4,0.19830028328612342,0.0038791185455164423,0.0050522552845286214,0.023274711273098655
+Exp 2: Tactic,Calling it genocide should commit countries to stronger action,Sexual violence — tens of thousands,4,0.14164305949008976,0.04532604675687714,0.0050522552845286214,0.194254486100902
+Exp 2: Tactic,Calling it genocide should commit countries to stronger action,Infrastructure — hundreds,4,-0.046961325966846434,0.5285635451272344,0.0050522552845286214,0.8407046687888969
+Exp 2: Tactic,Calling it genocide should commit countries to stronger action,Infrastructure — tens of thousands,4,0.011267605633807576,0.8747769551377323,0.0050522552845286214,0.937261023361856
+Exp 2: Tactic,Countries have a moral obligation to intervene,Killing — hundreds,4.280112044817927,-0.026590918057359123,0.6794351978550393,0.011595082665642025,0.926502542529599
+Exp 2: Tactic,Countries have a moral obligation to intervene,Killing — tens of thousands,4.280112044817927,-0.04110105580693466,0.5324462902329681,0.011595082665642025,0.8407046687888969
+Exp 2: Tactic,Countries have a moral obligation to intervene,Sexual violence — hundreds,4.280112044817927,0.10515707699510926,0.09875258911676923,0.011595082665642025,0.36986738423914267
+Exp 2: Tactic,Countries have a moral obligation to intervene,Sexual violence — tens of thousands,4.280112044817927,0.07682846509709218,0.23291205951721836,0.011595082665642025,0.5434971209381838
+Exp 2: Tactic,Countries have a moral obligation to intervene,Infrastructure — hundreds,4.280112044817927,-0.07569215531516063,0.2536319897711525,0.011595082665642025,0.5434971209381838
+Exp 2: Tactic,Countries have a moral obligation to intervene,Infrastructure — tens of thousands,4.280112044817927,-0.10828105890242914,0.1109602152717428,0.011595082665642025,0.36986738423914267
+Exp 2: Tactic,The term is often used symbolically,Killing — hundreds,3.280112044817927,-0.04067542509961533,0.6071490220727157,0.8955275260864889,0.9107235331090735
+Exp 2: Tactic,The term is often used symbolically,Killing — tens of thousands,3.280112044817927,0.0138439991381192,0.8588682002387709,0.8955275260864889,0.937261023361856
+Exp 2: Tactic,The term is often used symbolically,Sexual violence — hundreds,3.280112044817927,-0.03365312130517758,0.6770348532453152,0.8955275260864889,0.926502542529599
+Exp 2: Tactic,The term is often used symbolically,Sexual violence — tens of thousands,3.280112044817927,0.0031740741622451503,0.9668601305223632,0.8955275260864889,0.9668601305223632
+Exp 2: Tactic,The term is often used symbolically,Infrastructure — hundreds,3.280112044817927,0.015468065679312953,0.8425399997362497,0.8955275260864889,0.937261023361856
+Exp 2: Tactic,The term is often used symbolically,Infrastructure — tens of thousands,3.280112044817927,0.066366828421511,0.40737335119334783,0.8955275260864889,0.7188941491647315
+Exp 2: Tactic,Governments should avoid the term unless prepared to act,Killing — hundreds,3.6246498599439776,0.020420562591236924,0.8084608888904695,0.12868518183045627,0.937261023361856
+Exp 2: Tactic,Governments should avoid the term unless prepared to act,Killing — tens of thousands,3.6246498599439776,-0.10267183796595213,0.2480921547795772,0.12868518183045627,0.5434971209381838
+Exp 2: Tactic,Governments should avoid the term unless prepared to act,Sexual violence — hundreds,3.6246498599439776,0.12605835535347623,0.14109278269743486,0.12868518183045627,0.4232783480923046
+Exp 2: Tactic,Governments should avoid the term unless prepared to act,Sexual violence — tens of thousands,3.6246498599439776,0.11189404940446751,0.18759538649202312,0.12868518183045627,0.5116237813418812
+Exp 2: Tactic,Governments should avoid the term unless prepared to act,Infrastructure — hundreds,3.6246498599439776,-0.014152622374914256,0.867998168339517,0.12868518183045627,0.937261023361856
+Exp 2: Tactic,Governments should avoid the term unless prepared to act,Infrastructure — tens of thousands,3.6246498599439776,-0.0049315500848192,0.954676658000797,0.12868518183045627,0.9668601305223632
+Exp 2: Tactic,Reserve the term for the very worst cases,Killing — hundreds,3.697478991596639,-0.2524085690614208,0.0014004687219824248,3.7911303078172747e-4,0.013420352279316513
+Exp 2: Tactic,Reserve the term for the very worst cases,Killing — tens of thousands,3.697478991596639,-0.3183581124757566,5.828269351219442e-5,3.7911303078172747e-4,0.0017484808053658326
+Exp 2: Tactic,Reserve the term for the very worst cases,Sexual violence — hundreds,3.697478991596639,-0.20172828338133544,0.011529197523212081,3.7911303078172747e-4,0.05764598761606041
+Exp 2: Tactic,Reserve the term for the very worst cases,Sexual violence — tens of thousands,3.697478991596639,-0.074249529840259,0.35299917218847565,3.7911303078172747e-4,0.7059983443769513
+Exp 2: Tactic,Reserve the term for the very worst cases,Infrastructure — hundreds,3.697478991596639,-0.25825247225961884,0.0012018703596294975,3.7911303078172747e-4,0.013420352279316513
+Exp 2: Tactic,Reserve the term for the very worst cases,Infrastructure — tens of thousands,3.697478991596639,-0.24959166765296964,0.0017893803039088683,3.7911303078172747e-4,0.013420352279316513
+Exp 3: Target group,Calling it genocide should commit countries to stronger action,Political opposition — violent,4.04424778761062,-0.07590916348144244,0.31515790495724916,0.6466343064002062,0.8487736441485713
+Exp 3: Target group,Calling it genocide should commit countries to stronger action,Political opposition — non-violent,4.04424778761062,-0.02758065003896185,0.7191280197151373,0.6466343064002062,0.8487736441485713
+Exp 3: Target group,Calling it genocide should commit countries to stronger action,Racial minority — violent,4.04424778761062,-0.035672596659415585,0.642412901191397,0.6466343064002062,0.8487736441485713
+Exp 3: Target group,Calling it genocide should commit countries to stronger action,Racial minority — non-violent,4.04424778761062,0.03391693337364402,0.64705221947764,0.6466343064002062,0.8487736441485713
+Exp 3: Target group,Countries have a moral obligation to intervene,Political opposition — violent,4.259587020648968,-0.01940994011827192,0.7766109317193912,0.2916328583089267,0.8552963936789666
+Exp 3: Target group,Countries have a moral obligation to intervene,Political opposition — non-violent,4.259587020648968,0.085247866769313,0.17325981350888375,0.2916328583089267,0.8487736441485713
+Exp 3: Target group,Countries have a moral obligation to intervene,Racial minority — violent,4.259587020648968,-0.03651881335254448,0.5903450611309531,0.2916328583089267,0.8487736441485713
+Exp 3: Target group,Countries have a moral obligation to intervene,Racial minority — non-violent,4.259587020648968,0.05545896167034069,0.3964763837639951,0.2916328583089267,0.8487736441485713
+Exp 3: Target group,The term is often used symbolically,Political opposition — violent,3.3805309734513274,-0.06949011773707034,0.41635330202411547,0.9047773450870792,0.8487736441485713
+Exp 3: Target group,The term is often used symbolically,Political opposition — non-violent,3.3805309734513274,-0.05769735492446594,0.4989136536523664,0.9047773450870792,0.8487736441485713
+Exp 3: Target group,The term is often used symbolically,Racial minority — violent,3.3805309734513274,-0.058597461789649204,0.4957632271579886,0.9047773450870792,0.8487736441485713
+Exp 3: Target group,The term is often used symbolically,Racial minority — non-violent,3.3805309734513274,-0.0805953445134089,0.3484948461974545,0.9047773450870792,0.8487736441485713
+Exp 3: Target group,Governments should avoid the term unless prepared to act,Political opposition — violent,3.687315634218289,0.02079234866445783,0.8125315739950183,0.6680370195568276,0.8552963936789666
+Exp 3: Target group,Governments should avoid the term unless prepared to act,Political opposition — non-violent,3.687315634218289,0.07142140235666386,0.4122657262171743,0.6680370195568276,0.8487736441485713
+Exp 3: Target group,Governments should avoid the term unless prepared to act,Racial minority — violent,3.687315634218289,-0.01271163126808288,0.8902817169702145,0.6680370195568276,0.8902817169702145
+Exp 3: Target group,Governments should avoid the term unless prepared to act,Racial minority — non-violent,3.687315634218289,-0.056125021359056615,0.5356843439323884,0.6680370195568276,0.8487736441485713
+Exp 3: Target group,Reserve the term for the very worst cases,Political opposition — violent,3.6843657817109143,-0.02962124220195056,0.7214575975262856,0.014050097179712291,0.8487736441485713
+Exp 3: Target group,Reserve the term for the very worst cases,Political opposition — non-violent,3.6843657817109143,0.09404469312859338,0.241667568723853,0.014050097179712291,0.8487736441485713
+Exp 3: Target group,Reserve the term for the very worst cases,Racial minority — violent,3.6843657817109143,-0.11415442354295859,0.1797165123197431,0.014050097179712291,0.8487736441485713
+Exp 3: Target group,Reserve the term for the very worst cases,Racial minority — non-violent,3.6843657817109143,-0.17112355316947936,0.04256977944175189,0.014050097179712291,0.8487736441485713
+Exp 4: Labeling,Calling it genocide should commit countries to stronger action,UN — “serious human rights abuses”,4.093150684931507,-0.04903303787268053,0.49330183172596787,0.18775353863026703,0.8020593875332075
+Exp 4: Labeling,Calling it genocide should commit countries to stronger action,UN — “genocide”,4.093150684931507,-0.14520547945205367,0.05480306159067798,0.18775353863026703,0.5534342693908896
+Exp 4: Labeling,Calling it genocide should commit countries to stronger action,Human rights groups — “serious human rights abuses”,4.093150684931507,-0.043700135480957844,0.5505897306912466,0.18775353863026703,0.8020593875332075
+Exp 4: Labeling,Calling it genocide should commit countries to stronger action,Human rights groups — “genocide”,4.093150684931507,-0.13588572766655085,0.06541227704578,0.18775353863026703,0.5534342693908896
+Exp 4: Labeling,Calling it genocide should commit countries to stronger action,US government — “serious human rights abuses”,4.093150684931507,-0.17028567115740312,0.02033499060238569,0.18775353863026703,0.5534342693908896
+Exp 4: Labeling,Calling it genocide should commit countries to stronger action,US government — “genocide”,4.093150684931507,-0.061632060289672684,0.3938709068357392,0.18775353863026703,0.7966080582246999
+Exp 4: Labeling,Countries have a moral obligation to intervene,UN — “serious human rights abuses”,4.32054794520548,-0.04995970991135888,0.4437827496110808,0.6577139860481572,0.8020593875332075
+Exp 4: Labeling,Countries have a moral obligation to intervene,UN — “genocide”,4.32054794520548,-0.10410958904109502,0.12250973519482067,0.6577139860481572,0.735058411168924
+Exp 4: Labeling,Countries have a moral obligation to intervene,Human rights groups — “serious human rights abuses”,4.32054794520548,-0.023844648502185043,0.7198657032397042,0.6577139860481572,0.8638388438876451
+Exp 4: Labeling,Countries have a moral obligation to intervene,Human rights groups — “genocide”,4.32054794520548,-0.07268469734223254,0.29202697700125146,0.6577139860481572,0.7966080582246999
+Exp 4: Labeling,Countries have a moral obligation to intervene,US government — “serious human rights abuses”,4.32054794520548,-0.009253179365259663,0.8865187654732385,0.6577139860481572,0.8865187654732385
+Exp 4: Labeling,Countries have a moral obligation to intervene,US government — “genocide”,4.32054794520548,-0.08559092514817344,0.20136618385404353,0.6577139860481572,0.7966080582246999
+Exp 4: Labeling,The term is often used symbolically,UN — “serious human rights abuses”,3.2958904109589042,0.06881547139403686,0.39830402911234997,0.17785301142986518,0.7966080582246999
+Exp 4: Labeling,The term is often used symbolically,UN — “genocide”,3.2958904109589042,-0.049315068493150885,0.5486315995468617,0.17785301142986518,0.8020593875332075
+Exp 4: Labeling,The term is often used symbolically,Human rights groups — “serious human rights abuses”,3.2958904109589042,-0.01841788348637511,0.8240619725263698,0.17785301142986518,0.8865187654732385
+Exp 4: Labeling,The term is often used symbolically,Human rights groups — “genocide”,3.2958904109589042,-0.045178160246654456,0.5881768841910189,0.17785301142986518,0.8020593875332075
+Exp 4: Labeling,The term is often used symbolically,US government — “serious human rights abuses”,3.2958904109589042,0.02917845956451124,0.7185097931123259,0.17785301142986518,0.8638388438876451
+Exp 4: Labeling,The term is often used symbolically,US government — “genocide”,3.2958904109589042,0.13963967500098123,0.07379123591878528,0.17785301142986518,0.5534342693908896
+Exp 4: Labeling,Governments should avoid the term unless prepared to act,UN — “serious human rights abuses”,3.665753424657534,-0.012812248186944892,0.8856431896469985,0.3857429477139154,0.8865187654732385
+Exp 4: Labeling,Governments should avoid the term unless prepared to act,UN — “genocide”,3.665753424657534,-0.043835616438355436,0.625110214374154,0.3857429477139154,0.8153611491836792
+Exp 4: Labeling,Governments should avoid the term unless prepared to act,Human rights groups — “serious human rights abuses”,3.665753424657534,0.015565256661147686,0.8569817538239416,0.3857429477139154,0.8865187654732385
+Exp 4: Labeling,Governments should avoid the term unless prepared to act,Human rights groups — “genocide”,3.665753424657534,0.12342036451625582,0.1555217952637091,0.3857429477139154,0.7776089763185455
+Exp 4: Labeling,Governments should avoid the term unless prepared to act,US government — “serious human rights abuses”,3.665753424657534,0.09733197479150159,0.2517463087867374,0.3857429477139154,0.7966080582246999
+Exp 4: Labeling,Governments should avoid the term unless prepared to act,US government — “genocide”,3.665753424657534,0.08496290772068901,0.3276479934919144,0.3857429477139154,0.7966080582246999
+Exp 4: Labeling,Reserve the term for the very worst cases,UN — “serious human rights abuses”,3.6410958904109587,0.08831587429492367,0.292144703330897,0.9135818321218312,0.7966080582246999
+Exp 4: Labeling,Reserve the term for the very worst cases,UN — “genocide”,3.6410958904109587,0.052054794520546725,0.5372769050589821,0.9135818321218312,0.8020593875332075
+Exp 4: Labeling,Reserve the term for the very worst cases,Human rights groups — “serious human rights abuses”,3.6410958904109587,0.04571729640222755,0.5825169613239596,0.9135818321218312,0.8020593875332075
+Exp 4: Labeling,Reserve the term for the very worst cases,Human rights groups — “genocide”,3.6410958904109587,0.0768528275377594,0.35076540474202644,0.9135818321218312,0.7966080582246999
+Exp 4: Labeling,Reserve the term for the very worst cases,US government — “serious human rights abuses”,3.6410958904109587,0.08066719498848976,0.3248088144146356,0.9135818321218312,0.7966080582246999
+Exp 4: Labeling,Reserve the term for the very worst cases,US government — “genocide”,3.6410958904109587,0.012199238528868294,0.8844765245537989,0.9135818321218312,0.8865187654732385
