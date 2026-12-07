@@ -29,3 +29,9 @@ IRB/
 .Rhistory
 .RData
 .Rproj.user/
+
+# Survey exports, instruments and vendor files (contain respondent data)
+Surveys/
+
+# Working reports shared with co-authors only (not public)
+reports/

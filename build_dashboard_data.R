@@ -236,6 +236,20 @@ all_tab <- list(
 )
 all_tab$n_total <- sum(all_tab$qual$N); all_tab$n_events <- sum(all_tab$recall$named)
 all_tab$n_arms <- nrow(filter(all_tab$eff, dv == "genocide_binary"))
+# Pooled cross tabs (all four surveys), adjusted for survey x arm; per-survey raw shares alongside
+xp_rows  <- read_csv(file.path(FIG, "crosstabs", "crosstabs_pooled_levels.csv"), show_col_types = FALSE)
+xp_tests <- read_csv(file.path(FIG, "crosstabs", "crosstabs_pooled_tests.csv"), show_col_types = FALSE)
+XT_SV <- c("Exp 1: Intent", "Exp 2: Tactic × Severity", "Exp 3: Target group × Activity", "Exp 4: Organization × Label")
+xt_sv <- xt %>% mutate(level = case_when(str_ends(level, " non-user") ~ "Does not use", str_ends(level, " user") ~ "Uses", TRUE ~ level))
+all_tab$xt <- lapply(seq_len(nrow(xp_tests)), function(i) {
+  t <- xp_tests[i, ]; r <- filter(xp_rows, var == t$var)
+  c(as.list(t), list(rows = lapply(seq_len(nrow(r)), function(j) {
+    s <- filter(xt_sv, var == t$var, level == r$level[j])
+    c(as.list(r[j, setdiff(names(r), "var")]),
+      list(sv = lapply(XT_SV, function(k) { z <- filter(s, survey == k); if (nrow(z)) list(p = z$p, n = z$n) else NULL })))
+  })))
+})
+all_tab$xt_overall <- with(filter(xp_rows, var == "news"), sum(raw * n) / sum(n))
 # per-survey comparability note now reports the vignette-version comparison
 comparability$long <- wd$long_mean[1]; comparability$short <- wd$short_mean[1]; comparability$p_long <- wd$p_raw[1]
 comparability$d_nov <- wd$diff_nov_only[1]; comparability$p_nov <- wd$p_nov_only[1]

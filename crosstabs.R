@@ -2,7 +2,8 @@
 # Cross tabs: share classifying the vignette as genocide (binary DV) by
 # demographic, political, religious and pre-treatment media characteristics.
 # Both surveys, pooled across treatment arms (randomization balances arms within
-# each group). Outputs: Figures/crosstabs/. Local only.
+# each group), plus pooled all-survey estimates adjusted for survey x arm.
+# Outputs: Figures/crosstabs/.
 # =============================================================================
 
 ROOT <- r"(C:\Users\danielarnon\Dropbox\My PC (LAPTOP-V9QNAF2J)\Documents\daniel\Universities\Arizona\Research\Genocide Perceptions)"
@@ -100,6 +101,59 @@ write_csv(bind_rows(tabs %>% mutate(level = as.character(level)),
                                        n, yes, var, p, se, lo, hi)),
           file.path(OUT, "crosstabs_genocide_binary.csv"))
 write_csv(bind_rows(chis, plat_chi %>% rename(var = platform)), file.path(OUT, "crosstabs_chisq.csv"))
+
+# -----------------------------------------------------------------------------
+# Pooled across all four surveys. Each group's share is adjusted for survey x arm
+# cells (centred cell dummies, so the group coefficients are shares at the pooled
+# arm mix). Tests: (a) groups differ (robust Wald, cell FE); (b) the group pattern
+# differs across surveys (robust Wald on group x survey terms). HC2 SEs.
+# -----------------------------------------------------------------------------
+suppressMessages({ library(estimatr); library(broom) })
+pdat <- dat %>% filter(!is.na(genocide)) %>% mutate(cell = factor(paste(survey, arm, sep = " | ")))
+wald <- function(f, terms) {
+  b <- coef(f)[terms]; ok <- !is.na(b); b <- b[ok]
+  if (!length(b)) return(c(chi = NA, df = 0, p = NA))
+  V <- vcov(f)[names(b), names(b)]; chi <- as.numeric(t(b) %*% solve(V, b))
+  c(chi = chi, df = length(b), p = pchisq(chi, length(b), lower.tail = FALSE))
+}
+pooled_var <- function(label, v) {
+  df <- pdat %>% filter(!is.na(.data[[v]]))
+  if (is.numeric(df[[v]])) df[[v]] <- factor(df[[v]], 0:1, c("Does not use", "Uses"))
+  df <- df %>% mutate(lev = droplevels(.data[[v]]), cell = droplevels(cell), survey = droplevels(survey))
+  X <- model.matrix(~ cell, df)[, -1, drop = FALSE]; X <- sweep(X, 2, colMeans(X)); colnames(X) <- paste0("c", seq_len(ncol(X)))
+  df <- bind_cols(df, as_tibble(X)); cx <- paste(colnames(X), collapse = " + ")
+  fa <- lm_robust(as.formula(paste("genocide ~ 0 + lev +", cx)), data = df, se_type = "HC2")
+  fd <- lm_robust(as.formula(paste("genocide ~ lev +", cx)), data = df, se_type = "HC2")
+  lv0 <- levels(df$lev); sv0 <- levels(df$survey)
+  IX <- do.call(cbind, lapply(lv0[-1], function(l) sapply(sv0[-1], function(s) as.numeric(df$lev == l & df$survey == s))))
+  colnames(IX) <- paste0("ix", seq_len(ncol(IX))); IX <- IX[, colSums(IX) > 0, drop = FALSE]
+  dh <- bind_cols(df, as_tibble(IX))
+  fh <- lm_robust(as.formula(paste("genocide ~ lev +", paste(colnames(IX), collapse = " + "), "+", cx)), data = dh, se_type = "HC2")
+  lv <- levels(df$lev); ta <- tidy(fa) %>% filter(str_starts(term, "lev")) %>% mutate(level = str_remove(term, "^lev"))
+  td <- tidy(fd) %>% filter(str_starts(term, "lev")) %>% mutate(level = str_remove(term, "^lev"))
+  cnt <- df %>% group_by(level = as.character(lev)) %>% summarise(n = n(), raw = mean(genocide), .groups = "drop")
+  rows <- tibble(var = v, level = lv) %>% left_join(cnt, by = "level") %>%
+    left_join(ta %>% transmute(level, adj = estimate, adj_lo = conf.low, adj_hi = conf.high), by = "level") %>%
+    left_join(td %>% transmute(level, diff = estimate, diff_lo = conf.low, diff_hi = conf.high, diff_p = p.value), by = "level") %>%
+    mutate(diff = coalesce(diff, 0))
+  jt <- wald(fd, paste0("lev", lv[-1])); ht <- wald(fh, colnames(IX))
+  big <- filter(rows, n >= 100)
+  test <- tibble(var = v, label = label, n = nrow(df), ref = lv[1], df_joint = jt[["df"]], p_joint = jt[["p"]],
+                 df_het = ht[["df"]], p_het = ht[["p"]], gap = max(big$adj) - min(big$adj),
+                 hi_level = big$level[which.max(big$adj)], lo_level = big$level[which.min(big$adj)],
+                 surveys = paste(str_extract(levels(df$survey), "Exp [0-9]"), collapse = ", "))
+  list(rows = rows, test = test)
+}
+P_VARS <- c(VARS, PLAT)
+pooled <- imap(P_VARS, pooled_var)
+p_rows  <- map_dfr(pooled, "rows")
+p_tests <- map_dfr(pooled, "test") %>% mutate(q_joint = p.adjust(p_joint, "BH"), q_het = p.adjust(p_het, "BH"))
+write_csv(p_rows, file.path(OUT, "crosstabs_pooled_levels.csv"))
+write_csv(p_tests, file.path(OUT, "crosstabs_pooled_tests.csv"))
+cat("\n== Pooled tests (adjusted for survey x arm) ==\n")
+p_tests %>% arrange(desc(gap)) %>% transmute(label, n, surveys, gap = round(100 * gap, 1), hi_level, lo_level,
+                                             p_joint = signif(p_joint, 2), q_joint = signif(q_joint, 2), p_het = signif(p_het, 2), q_het = signif(q_het, 2)) %>%
+  print(n = Inf, width = 200)
 
 # -----------------------------------------------------------------------------
 # Figures
