@@ -1,0 +1,749 @@
+% =====================================================================
+% Perceptions of Genocide — department workshop draft (all subfields)
+% Spine: hook -> question -> definition/schema -> lit by subfield -> theory
+%        -> hypotheses -> design -> results -> conclusion -> heavy appendix
+% The four-part SCHEMA tracker in the headline follows the talk:
+%   1 Intent  2 Acts & scale  3 Protected group  4 Designation
+%   \schema{0} hides it, \schema{5} lights all four.
+% Colors match Figures/cross_survey/fig2 (Exp 1 blue, 2 orange, 3 purple, 4 green).
+% Numbers are taken from Figures/ CSVs (source noted in comments).
+% Reference for what was fielded: the QSF files and dashboard.html, NOT the PAP
+% (slight departures). Wordings still taken from the PAP are flagged for QSF check.
+% Lit/theory slides: replace with the paper's front end (main.tex) and its citations.
+% Tables in tables/ are generated from the CSVs — regenerate, don't hand-edit.
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{dove}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\graphicspath{{../Figures/}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+% ---- schema colors ----
+\definecolor{cIntent}{HTML}{4A6FA5}
+\definecolor{cActs}{HTML}{D0743C}
+\definecolor{cGroup}{HTML}{8C6BB1}
+\definecolor{cLabel}{HTML}{5A9E6F}
+\newcommand{\cI}[1]{\textcolor{cIntent}{\textbf{#1}}}
+\newcommand{\cA}[1]{\textcolor{cActs}{\textbf{#1}}}
+\newcommand{\cG}[1]{\textcolor{cGroup}{\textbf{#1}}}
+\newcommand{\cL}[1]{\textcolor{cLabel}{\textbf{#1}}}
+
+% ---- schema tracker (headline) ----
+\newcounter{schemastate}
+\newcommand{\schema}[1]{\setcounter{schemastate}{#1}}
+\newcommand{\schemanode}[4]{% #1 index, #2 color, #3 label, #4 x position
+  \ifnum\value{schemastate}=#1\relax\def\sfill{#2}\def\stext{white}%
+  \else\ifnum\value{schemastate}=5\relax\def\sfill{#2}\def\stext{white}%
+  \else\def\sfill{#2!12}\def\stext{#2!60}\fi\fi
+  \node[fill=\sfill, text=\stext, rounded corners=2pt, minimum width=2.4cm, minimum height=.42cm, font=\tiny\bfseries] at (#4,0) {#3};}
+\setbeamertemplate{headline}{%
+  \ifnum\value{schemastate}>0
+  \vskip3pt\hfill
+  \begin{tikzpicture}[baseline]
+    \schemanode{1}{cIntent}{Intent}{0}
+    \schemanode{2}{cActs}{Acts \& scale}{2.55}
+    \schemanode{3}{cGroup}{Protected group}{5.1}
+    \schemanode{4}{cLabel}{Designation}{7.65}
+  \end{tikzpicture}\hspace{6pt}
+  \fi}
+\setbeamertemplate{footline}{\hfill\usebeamerfont{footline}\insertframenumber\hspace{6pt}\vskip4pt}
+
+% ---- jump buttons ----
+\newcommand{\app}[2]{\hyperlink{#1}{\beamergotobutton{#2}}}
+
+\title{What Makes an Atrocity a Genocide?}
+\subtitle{Thresholds in Public Perception}
+\author{Rachel Van Nostrand \and Rachel Schoner \and Daniel Arnon}
+\date{\todo{Department workshop, date}}
+
+\begin{document}
+
+% =====================================================================
+\section{Hook}
+% =====================================================================
+\schema{0}
+\begin{frame}\titlepage
+  \vfill\hfill\app{apptoc}{Appendix}
+\end{frame}
+
+\begin{frame}{The word is everywhere}
+  \centering
+  \fbox{\parbox[c][.55\textheight][c]{.8\textwidth}{\centering\todo{Google Trends: ``genocide'' (US, 2004--present) --- insert your screenshots/export here; add ``apartheid'' / ``ethnic cleansing'' as comparison series?}}}\\[.5em]
+  \small\todo{One-line caption: when the spikes are, and that this is search interest, not usage}
+\end{frame}
+
+\begin{frame}{When 8,000 Americans read about a fictional country\ldots}
+  % event_topics/event_recall_by_survey.csv; event_topics/dict_topic_shares_overall.csv
+  \begin{columns}[c]
+    \column{.48\textwidth}
+    \textit{``Were you thinking about any real-world event while reading this scenario?''}\\[.6em]
+    \textbf{45\%} named one (3,581 of 7,996).\\[.6em]
+    Of those, the event they named:
+    \column{.48\textwidth}
+    \small
+    \begin{tabular}{@{}lr@{}}\toprule
+      Israel / Gaza / Palestine & 52\%\\
+      Iran & 10\%\\
+      Russia / Ukraine & 8\%\\
+      Holocaust / WWII & 7\%\\
+      Sudan / Darfur & 3\%\\
+      Rwanda & 1\%\\\bottomrule
+    \end{tabular}\\[.3em]
+    \tiny Multiple mentions allowed. \todo{topic labels --- terminology for this room?}
+  \end{columns}
+  \vfill\hfill\app{appH}{All topics}
+\end{frame}
+
+\begin{frame}{The puzzle}
+  \begin{itemize}
+    \item ``Genocide'' has a precise legal meaning and a \textbf{very high bar}
+    \item Yet it is now a routine --- and fiercely contested --- word in politics, campuses, and news
+    \item Lower-threshold terms exist (war crimes, crimes against humanity, ethnic cleansing) --- but \emph{this} is the word people reach for
+  \end{itemize}
+  \vspace{.8em}
+  \begin{block}{Not today}
+    I will not adjudicate what is or is not genocide. The question is how \emph{people} decide.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Question}
+  \centering\Large
+  When do people call violence \emph{genocide}?\\[.6em]
+  \normalsize And which parts of the legal definition are they actually using?
+\end{frame}
+
+% =====================================================================
+\section{Definition and schema}
+% =====================================================================
+\begin{frame}{The legal definition (Genocide Convention, 1948, Art.~II)}
+  \small
+  ``\ldots any of the following acts committed with \cI{intent to destroy}, \cA{in whole or in part}, a \cG{national, ethnical, racial or religious group}, as such:
+  \begin{enumerate}[(a)]
+    \item \cA{Killing} members of the group;
+    \item Causing serious bodily or mental harm to members of the group;
+    \item Deliberately inflicting on the group conditions of life calculated to bring about its physical destruction in whole or in part;
+    \item Imposing measures intended to prevent births within the group;
+    \item Forcibly transferring children of the group to another group.''
+  \end{enumerate}
+\end{frame}
+
+\schema{5}
+\begin{frame}{A schema we will carry through the talk}
+  \begin{columns}[T]
+    \column{.52\textwidth}
+    \textbf{In the text}
+    \begin{enumerate}
+      \item \cI{Intent} --- ``intent to destroy \ldots as such''; the highest bar
+      \item \cA{Acts \& scale} --- (a)--(e); ``in whole or in part''
+      \item \cG{Protected group} --- national, ethnical, racial, religious (not political)
+    \end{enumerate}
+    \column{.45\textwidth}
+    \textbf{Around the text}
+    \begin{enumerate}\setcounter{enumi}{3}
+      \item \cL{Designation} --- who calls it genocide, and does that move people?
+    \end{enumerate}
+  \end{columns}
+  \vspace{1em}
+  \centering\small Watch the bar at the top right: it tracks which component we are on.
+\end{frame}
+
+% =====================================================================
+\section{What we know}
+% =====================================================================
+% TODO: rebuild lit slides from paper front end (main.tex) and its .bib
+\begin{frame}{Public law \& international law: the bar is intent}
+  \begin{itemize}
+    \item \cI{Intent} is the distinguishing element --- and the hardest to prove
+    \item ICJ, \textit{Bosnia v.\ Serbia} (2007): intent must be the ``only reasonable inference'' --- heavily debated
+    \item \cG{Protected groups} exclude political groups (cf.\ UNGA Res.\ 96(I), 1946, which included them)
+    \item Critiques: too narrow (Grigore 2025); conceptually troubled (Tatz \& Higgins 2016)
+    \item Coding disagreements carry into data: PITF 30 cases (Harff 2003) vs.\ Targeted Mass Killings 63 (Butcher et al.\ 2020)
+  \end{itemize}
+  \footnotesize\todo{verify ICJ year/cite; all others from PAP}
+\end{frame}
+
+\begin{frame}{American politics \& criminal justice: culpability, cues, partisanship}
+  \begin{itemize}
+    \item Folk judgments of blame track \cI{mental states} --- mens rea intuitions \todo{cite: folk culpability lit}
+    \item Who ``deserves'' state force: \cG{deservingness} and security framings \todo{cite}
+    \item \cL{Elite and source cues} shape mass opinion on foreign events \todo{cite: cue-taking lit}
+    \item Partisanship shapes perceptions of perpetrators more than race, religion, or citizenship (Cordell 2025)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparative politics \& IR: groupness, bias, and labels}
+  \begin{itemize}
+    \item Publics condemn or justify state and non-state violence through in-group lenses (Manekin \& Mitts 2022; Wasow 2020; Edwards \& Arnon 2021)
+    \item More violence $\rightarrow$ stronger condemnation: \cA{scale}
+    \item \cG{Ethnic / racial / religious groupness} vs.\ political targets \todo{cite}
+    \item Labels carry obligations: naming and shaming, R2P, the politics of saying ``genocide'' \todo{cite} --- \cL{designation}
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Theory}
+% =====================================================================
+\begin{frame}{Theory: a folk definition}
+  \begin{itemize}
+    \item People rely on a \textbf{folk definition}: intuitions about intent, victims, violence, and authoritative cues
+    \item It may track the law --- or diverge from it
+    \item Two questions for each component:
+      \begin{itemize}
+        \item Is it \textbf{necessary}? (absent it, do people withhold the label?)
+        \item Is it \textbf{sufficient}? (does adding it push people over the line?)
+      \end{itemize}
+    \item Candidate logics: victim/oppressor \textbullet\ groupness \textbullet\ deservingness \& security \todo{more theory later}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hypotheses, by component}
+  \small
+  \begin{tabular}{@{}p{.18\textwidth}p{.62\textwidth}l@{}}\toprule
+    Component & Hypothesis (PAP) & Test\\\midrule
+    \cI{Intent} & H1: Explicit intent to destroy $\uparrow$ genocide classification & Exp 1\\
+    \cA{Acts \& scale} & H4: More severe / systematic violence $\uparrow$ & Exp 2\\
+    \cG{Protected group} & H2: Group targeting $\uparrow$; H3: civilian (non-violent) targets $\uparrow$ vs.\ militants & Exp 3\\
+    \cL{Designation} & H6: A ``genocide'' label $\uparrow$; H5: more so from an authoritative source & Exp 4\\\bottomrule
+  \end{tabular}\\[.5em]
+  H7 (interactions) is out of scope for today.
+\end{frame}
+
+% =====================================================================
+\section{Research design}
+% =====================================================================
+\begin{frame}{Design: four parallel vignette experiments}
+  \begin{itemize}
+    \item Four US surveys fielded by Verasight, June--Nov.\ 2026; \textbf{N = 7,996}; no shared respondents
+    \item One news-style story about ``Country B''; \textbf{one sentence varies}; each experiment has its own control
+    \item Single-profile, not conjoint: a \textbf{threshold} question --- when is the label applied at all?
+    \item Outcomes:
+      \begin{enumerate}
+        \item \textbf{Genocide?} (Yes / No)
+        \item \textbf{Obligation to act}: ``Do governments have an obligation to respond?'' (Yes / No / Not sure)
+        \item \textbf{Definition}: ``In your own words, what makes an event a `genocide' rather than another form of violence?''
+      \end{enumerate}
+      plus fit (1--5), preferred response, emotions, thermometers, attitudes toward the term
+  \end{itemize}
+  \vfill\hfill\app{appA}{Instrument \& sample}
+\end{frame}
+
+\begin{frame}{The story everyone read: two versions of the base report}
+  % dashboard.html, "The base scenario was not identical across surveys"
+  \small
+  \begin{tabular}{@{}p{.18\textwidth}p{.38\textwidth}p{.36\textwidth}@{}}\toprule
+    & \textbf{Long} --- Exps 1 \& 3 (Nov.) & \textbf{Short} --- Exps 2 \& 4 (June, Nov.)\\\midrule
+    Dateline & January 1, 1998 & May 12, 2026\\
+    Core sentence & ``\ldots has carried out a violent campaign \emph{targeting} (Exp 1) / \emph{against} (Exp 3) \emph{civilians} across the country over the last six months.'' & ``\ldots has carried out a violent campaign across the country over the last six months.''\\
+    Closing & Civil-society appeals for restraint; public debate over how to characterize it & None\\
+    Treatment & After first sentence & After first sentence (Exp 2); at the end (Exp 4)\\\bottomrule
+  \end{tabular}\\[.5em]
+  \footnotesize Controls: long $\approx$ 9 pts higher than short, in June and November alike \todo{paste full QSF text for one version}
+\end{frame}
+
+\schema{1}
+\begin{frame}{Exp 1 --- Intent \hfill N = 1,300}
+  % intent/intent_summary_means.csv
+  \small
+  \begin{tabular}{@{}llr@{}}\toprule
+    Arm & Inserted sentence & N\\\midrule
+    Control & No information about intent & 312\\
+    Denial & Leaders deny targeting any particular group & 330\\
+    Denial + security & \ldots and explain it thwarts an imminent security threat & 333\\
+    Stated intent & Leaders explicitly state a goal of destroying the group & 325\\\bottomrule
+  \end{tabular}\\[.8em]
+  \textbf{Expect:} genocide $\uparrow$ with stated intent; denial $\downarrow$? \textbullet\ obligation \todo{?} \textbullet\ definitions: more mention intent? \todo{?}
+\end{frame}
+
+\schema{2}
+\begin{frame}{Exp 2 --- Tactic $\times$ Severity \hfill N = 2,499}
+  % exp2_summary_means.csv
+  \centering\small
+  \begin{tabular}{@{}lcc@{}}\toprule
+    & Hundreds & Tens of thousands\\\midrule
+    Targeted killings & 355 & 364\\
+    Widespread sexual violence & 353 & 353\\
+    Destruction of buildings, food, water & 362 & 355\\\bottomrule
+  \end{tabular}\\[.3em]
+  Control: no tactic or scale (N = 357)\\[.8em]
+  \raggedright\textbf{Expect:} genocide $\uparrow$ with killing and with scale \textbullet\ obligation \todo{?} \textbullet\ definitions: more mention killing/scale? \todo{?}
+\end{frame}
+
+\schema{3}
+\begin{frame}{Exp 3 --- Target group $\times$ Activity \hfill N = 1,700}
+  % target/target_summary_means.csv
+  \centering\small
+  \begin{tabular}{@{}lcc@{}}\toprule
+    & Violent & Non-violent\\\midrule
+    Political opposition & 344 & 346\\
+    Racial minority & 326 & 345\\\bottomrule
+  \end{tabular}\\[.3em]
+  Control: no group specified (N = 339)\\[.8em]
+  \raggedright\textbf{Expect:} racial minority $>$ opposition (protected group); non-violent $>$ violent (H3) \textbullet\ obligation \todo{?} \textbullet\ definitions \todo{?}
+\end{frame}
+
+\schema{4}
+\begin{frame}{Exp 4 --- Organization $\times$ Label \hfill N = 2,497}
+  % label/label_summary_means.csv
+  \centering\small
+  \begin{tabular}{@{}lcc@{}}\toprule
+    & ``Serious human rights abuses'' & ``Genocide''\\\midrule
+    United Nations & 340 & 365\\
+    International human rights groups & 364 & 351\\
+    US government & 363 & 349\\\bottomrule
+  \end{tabular}\\[.3em]
+  Control: no characterization (N = 365)\\[.8em]
+  \raggedright\textbf{Expect:} ``genocide'' $>$ ``abuses''; larger from authoritative source \textbullet\ obligation \todo{?} \textbullet\ definitions \todo{?}
+\end{frame}
+
+\schema{5}
+\begin{frame}{Pooling, and what else we can look at}
+  \begin{itemize}
+    \item \textbf{Pooled:} every arm vs.\ its own control on one scale; factorial contrasts pooled within Exp 3 and 4
+    \item \textbf{We have, and will use:} fit, preferred response, emotions, thermometers, attitudes toward the term, open-ended definitions, real-world event recall
+    \item \textbf{Robustness:} covariates, logit vs.\ LPM, weights, control comparability, balance
+    \item \textbf{Who:} crosstabs and heterogeneity by demographics, party, religion, news and social media
+  \end{itemize}
+  \vfill
+  \app{appB}{Full results}\ \app{appC}{Robustness}\ \app{appD}{Crosstabs}\ \app{appE}{Heterogeneity}
+\end{frame}
+
+% =====================================================================
+\section{Results}
+% =====================================================================
+\schema{0}
+\begin{frame}{Start from the baseline}
+  % robustness/control_rates_all_surveys.csv; cross_survey/1_vignette_wording_controls.csv
+  \begin{columns}[T]
+    \column{.45\textwidth}
+    A bare violent campaign across the country'' is already genocide to\\[.3em]
+    \centering{\Huge 30--41\%}\\[.3em]
+    \raggedright of control respondents.
+    \column{.5\textwidth}
+    \small
+    \begin{tabular}{@{}lc@{}}\toprule
+      Control & \% genocide\\\midrule
+      Exp 4 & 30\\ Exp 2 & 32\\ Exp 3 & 39\\ Exp 1 & 41\\\bottomrule
+    \end{tabular}\\[.3em]
+    \footnotesize Part of the spread is wording: long control text $\approx$ 9 pts higher than short ($p<.001$).
+  \end{columns}
+  \vfill\hfill\app{appC}{Control comparability}
+\end{frame}
+
+\begin{frame}{What people say genocide is}
+  % definitions/definitions_prevalence.csv (range across 4 surveys)
+  \centering
+  \begin{tabular}{@{}lc@{}}\toprule
+    Open-ended definition mentions\ldots & Range across surveys\\\midrule
+    \cG{A group} & 41--50\%\\
+    \cA{Killing} & 37--48\%\\
+    Elimination / destruction & 20--28\%\\
+    \cA{Scale} & 21--30\%\\
+    \cI{Intent} & 15--21\%\\
+    Legal terms & 18--26\%\\\bottomrule
+  \end{tabular}\\[.6em]
+  \raggedright Group and killing dominate. Intent --- the legal bar --- is rarely named.
+  \vfill\hfill\app{appG}{Definitions \& attitudes}
+\end{frame}
+
+\schema{1}
+\begin{frame}{\cI{Intent}: rarely named, strongly used}
+  \begin{columns}[c]
+    \column{.58\textwidth}
+    \includegraphics[width=\textwidth,height=.7\textheight,keepaspectratio]{intent/fig_intent_means.png}
+    \column{.4\textwidth}
+    \small
+    \begin{itemize}
+      \item Stated intent: \textbf{+23 pts} (41\% $\to$ 65\%)
+      \item Denial, with or without a security rationale: indistinguishable from silence (+6, +3; n.s.)
+      \item Obligation to act: unchanged (+3, n.s.)
+    \end{itemize}
+  \end{columns}
+  \vfill\hfill\app{appB1}{Exp 1 tables}
+\end{frame}
+
+\schema{2}
+\begin{frame}{\cA{Acts \& scale}: killing is the prototype}
+  \begin{columns}[c]
+    \column{.58\textwidth}
+    \includegraphics[width=\textwidth,height=.7\textheight,keepaspectratio]{fig_tactic_severity.png}
+    \column{.4\textwidth}
+    \small
+    \begin{itemize}
+      \item Every tactic moves classification
+      \item Killing: \textbf{+29} (hundreds), \textbf{+38} (tens of thousands)
+      \item Scale matters for killing only: sexual violence +12/+18; infrastructure +22/+17
+    \end{itemize}
+  \end{columns}
+  \vfill\hfill\app{appB2}{Exp 2 tables}
+\end{frame}
+
+\schema{3}
+\begin{frame}{\cG{Protected group}: race, not innocence}
+  \begin{columns}[c]
+    \column{.58\textwidth}
+    \includegraphics[width=\textwidth,height=.7\textheight,keepaspectratio]{target/pooled_by_group.png}
+    \column{.4\textwidth}
+    \small
+    \begin{itemize}
+      \item Racial minority vs.\ political opposition: \textbf{+13 pts} ($p<.001$)
+      \item Violent vs.\ non-violent: \textbf{+1} ($p=.64$) --- H3 not supported
+      \item Tracks the Convention's protected-group list, not deservingness
+    \end{itemize}
+  \end{columns}
+  \vfill\hfill\app{appB3}{Exp 3 tables}
+\end{frame}
+
+\schema{4}
+\begin{frame}{\cL{Designation}: the word, not the messenger}
+  \begin{columns}[c]
+    \column{.58\textwidth}
+    \includegraphics[width=\textwidth,height=.7\textheight,keepaspectratio]{label/pooled_by_label.png}
+    \column{.4\textwidth}
+    \small
+    \begin{itemize}
+      \item ``Genocide'' vs.\ ``serious abuses'': \textbf{+8 pts} ($p<.001$)
+      \item UN = human rights groups = US (joint $p=.25$) --- H5 not supported
+      \item No single arm survives BH correction
+    \end{itemize}
+  \end{columns}
+  \vfill\hfill\app{appB4}{Exp 4 tables}
+\end{frame}
+
+\schema{5}
+\begin{frame}{All four components on one scale}
+  \centering
+  \includegraphics[width=\textwidth,height=.82\textheight,keepaspectratio]{cross_survey/fig2_all_treatments_one_scale.png}
+\end{frame}
+
+\begin{frame}{Calling it genocide $\neq$ obligation to act}
+  \begin{columns}[c]
+    \column{.55\textwidth}
+    \includegraphics[width=\textwidth,height=.7\textheight,keepaspectratio]{cross_survey/fig3_classification_vs_obligation_arms.png}
+    \column{.43\textwidth}
+    \small
+    \begin{itemize}
+      \item 70--76\% of controls already say governments must respond
+      \item \cI{Intent} and \cA{killing} move the label, not the obligation
+      \item \cA{Sexual violence}: smallest label effect, \textbf{largest obligation effect} (+9 to +11)
+      \item Across individuals, those who say ``genocide'' are $\approx$17 pts more likely to say obligation (correlational)
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+\begin{frame}{Back to the schema: the public's working definition}
+  \begin{itemize}
+    \item \cI{Intent}: used --- strongly --- when stated; denials are not credited; rarely named
+    \item \cA{Acts \& scale}: killing is the prototype; numbers matter only for killing
+    \item \cG{Protected group}: race, not innocence --- closer to the law than to deservingness
+    \item \cL{Designation}: the word nudges; the messenger does not
+  \end{itemize}
+  \vspace{.5em}
+  \todo{One-sentence takeaway: necessary vs.\ sufficient}
+\end{frame}
+
+\schema{0}
+\begin{frame}{Back to the hook}
+  \begin{itemize}
+    \item Half of those who thought of a real event thought of one case \todo{framing for this room}
+    \item The public applies a legal word with a folk grammar: group + killing, and intent when it is spoken
+    \item The label and the obligation come apart
+    \item \textbf{Next:} lower-threshold terms --- crimes against humanity, war crimes, ethnic cleansing; who moves (partisanship, news diet)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \centering\Large Thank you\\[.5em]
+  \normalsize\todo{contact} \textbullet\ Dashboard: \url{danielarnon1.github.io/Perceptions-of-Genocide/dashboard.html}\\[1em]
+  \app{apptoc}{Appendix contents}
+\end{frame}
+
+% =====================================================================
+% APPENDIX
+% =====================================================================
+\appendix
+\setbeamertemplate{footline}{\hspace{6pt}\hyperlink{apptoc}{\beamerreturnbutton{Appendix contents}}\hfill\usebeamerfont{footline}A\insertframenumber\hspace{6pt}\vskip4pt}
+\schema{0}
+
+\begin{frame}[label=apptoc]{Appendix contents}
+  \small
+  \begin{columns}[T]
+    \column{.5\textwidth}
+    \hyperlink{appA}{\textbf{A. Design \& sample}}\\
+    \quad\hyperlink{appA1}{A1 Treatment wordings}\\
+    \quad\hyperlink{appA2}{A2 Sample \& data quality}\\
+    \quad\hyperlink{appA3}{A3 Balance}\\[.4em]
+    \hyperlink{appB}{\textbf{B. Full results by experiment}}\\
+    \quad\hyperlink{appB1}{B1 Intent}\quad\hyperlink{appB2}{B2 Tactic $\times$ severity}\\
+    \quad\hyperlink{appB3}{B3 Target group}\quad\hyperlink{appB4}{B4 Label}\\[.4em]
+    \hyperlink{appC}{\textbf{C. Robustness}}\\
+    \quad\hyperlink{appC1}{C1 Controls \& wording}\quad\hyperlink{appC2}{C2 Logit vs.\ LPM}\\
+    \quad\hyperlink{appC3}{C3 Weights}\quad\hyperlink{appC4}{C4 Recall / attention failures}\\[.4em]
+    \hyperlink{appD}{\textbf{D. Crosstabs (genocide = yes)}}\\
+    \quad\hyperlink{appD0}{D0 Summary of all characteristics}\\
+    \quad\hyperlink{appD1}{D1 Age, gender, race}\quad\hyperlink{appD2}{D2 Income, education}\\
+    \quad\hyperlink{appD3}{D3 Party, vote, ideology}\quad\hyperlink{appD4}{D4 Religion}\\
+    \quad\hyperlink{appD5}{D5 News}\quad\hyperlink{appD6}{D6 Social media}\quad\hyperlink{appD7}{D7 Figures}\quad\hyperlink{appD8}{D8 SES $\times$ news}
+    \column{.48\textwidth}
+    \hyperlink{appE}{\textbf{E. Heterogeneity}}\\
+    \quad\hyperlink{appE1}{E1 Common moderators}\quad\hyperlink{appE2}{E2 By experiment}\\[.4em]
+    \hyperlink{appF}{\textbf{F. Secondary outcomes}}\\
+    \quad fit, preferred response, emotions, thermometers\\[.4em]
+    \hyperlink{appG}{\textbf{G. Definitions \& attitudes}}\\
+    \quad\hyperlink{appG1}{G1 Definition criteria}\quad\hyperlink{appG2}{G2 Treatment effects}\\
+    \quad\hyperlink{appG3}{G3 Attitudes toward the term}\\[.4em]
+    \hyperlink{appH}{\textbf{H. Real-world events}}\\
+    \quad\hyperlink{appH1}{H1 Topics}\quad\hyperlink{appH2}{H2 Gaza mention as moderator}
+  \end{columns}
+\end{frame}
+
+% ---------------- A ----------------
+\begin{frame}[label=appA]{A. Design \& sample}
+  % dashboard.html; robustness/respondent_overlap_all.csv
+  \small
+  \begin{tabular}{@{}llllr@{}}\toprule
+    Exp. & Fielded (Verasight) & Base report & Check failures & N\\\midrule
+    2 Tactic & June 8--12, 2026 & Short & Attention failures excluded & 2,499\\
+    1 Intent & Nov.\ 4--12, 2026 & Long & 85 (6.5\%) recall failures retained + dummy & 1,300\\
+    4 Label & Nov.\ 6--20, 2026 & Short & 3 attention failures excluded & 2,497\\
+    3 Target & Nov.\ 20--28, 2026 & Long & 89 (5.2\%) recall failures retained + dummy & 1,700\\\bottomrule
+  \end{tabular}\\[.6em]
+  \begin{itemize}
+    \item Exp 2 panelists excluded from Exp 4; 0 shared IDs across all six survey pairs
+    \item Results hold when recall failures are dropped instead \hyperlink{appC4}{\beamergotobutton{C4}}
+    \item Departures from the PAP: \todo{list --- e.g., recall rule, fit 1--5, vignette versions}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[label=appA1]{A1. Treatment wordings \todo{verify vs.\ QSF}}
+  \tiny
+  \begin{tabular}{@{}lp{.72\textwidth}@{}}\toprule
+    \multicolumn{2}{@{}l}{\textbf{Exp 1 --- Intent}}\\
+    Denial & Leaders deny targeting any particular group.\\
+    Denial + security & Leaders deny targeting any particular group and explain that it is being done to thwart attacks by an imminent security threat.\\
+    Stated intent & Leaders explicitly state a goal of destroying the group.\\\midrule
+    \multicolumn{2}{@{}l}{\textbf{Exp 2 --- Tactic $\times$ Severity}}\\
+    Killing & Reports indicate that the campaign has involved targeted killings, affecting [hundreds / tens of thousands] of individuals.\\
+    Sexual violence & \ldots widespread sexual violence, affecting [\ldots]\\
+    Infrastructure & \ldots the destruction of buildings, food stores, and water systems, affecting [\ldots]\\\midrule
+    \multicolumn{2}{@{}l}{\textbf{Exp 3 --- Target group $\times$ Activity}} \\
+    Control & The campaign is described as targeting civilians in affected areas.\\
+    Treatments & The campaign targets members of a [political opposition group / racial minority group] who are described as engaging in [violent activities against the government / non-violent activities].\\\midrule
+    \multicolumn{2}{@{}l}{\textbf{Exp 4 --- Organization $\times$ Label}}\\
+    Control & No organization has publicly characterized the situation.\\
+    Treatments & In a recent statement, [the United Nations / international human rights organizations / the United States government] described the situation as [``serious human rights abuses'' / ``genocide''].\\\bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[label=appA2]{A2. Sample \& data quality}
+  \centering\input{tables/data_quality}\\[1em]
+  \raggedright\footnotesize Note Exp 2: shorter median time and 18\% under 3 minutes.
+\end{frame}
+
+\begin{frame}[label=appA3]{A3. Balance: joint tests}
+  \centering\input{tables/balance}\\[.5em]
+  \raggedright\footnotesize Flags: Exp 3 all-arms test $p=.026$; Exp 4 UN-abuses vs.\ control $p=.045$. Covariate-adjusted estimates in B.
+\end{frame}
+
+\begin{frame}{A3. Balance: love plots}
+  \centering
+  \includegraphics[width=.32\textwidth]{intent/intent_balance_loveplot.png}\hfill
+  \includegraphics[width=.32\textwidth]{target/target_balance_loveplot.png}\hfill
+  \includegraphics[width=.32\textwidth]{label/label_balance_loveplot.png}\\
+  \tiny Exp 1 \hfill Exp 3 \hfill Exp 4
+\end{frame}
+
+% ---------------- B ----------------
+\begin{frame}[label=appB]{B. Full results by experiment}
+  Each experiment: arm means for all main outcomes, then effects vs.\ own control, unadjusted and covariate-adjusted, with BH-corrected significance.\\[1em]
+  \hyperlink{appB1}{\beamergotobutton{B1 Intent}}\ \hyperlink{appB2}{\beamergotobutton{B2 Tactic}}\ \hyperlink{appB3}{\beamergotobutton{B3 Target}}\ \hyperlink{appB4}{\beamergotobutton{B4 Label}}
+\end{frame}
+
+\begin{frame}[label=appB1]{B1. Exp 1 --- Intent: means}
+  \centering\input{tables/means_intent}
+\end{frame}
+\begin{frame}{B1. Exp 1 --- Intent: effects}
+  \centering\input{tables/effects_intent}
+\end{frame}
+\begin{frame}{B1. Exp 1 --- Intent: effects plot}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{intent/fig_intent_effects.png}
+\end{frame}
+
+\begin{frame}[label=appB2]{B2. Exp 2 --- Tactic $\times$ Severity: means}
+  \centering\input{tables/means_tactic}
+\end{frame}
+\begin{frame}{B2. Exp 2 --- Tactic $\times$ Severity: effects}
+  \centering\input{tables/effects_tactic}
+\end{frame}
+
+\begin{frame}[label=appB3]{B3. Exp 3 --- Target group: means}
+  \centering\input{tables/means_target}
+\end{frame}
+\begin{frame}{B3. Exp 3 --- Target group: effects}
+  \centering\input{tables/effects_target}
+\end{frame}
+\begin{frame}{B3. Exp 3 --- pooled by activity (violent vs.\ non-violent)}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{target/pooled_by_activity.png}
+\end{frame}
+
+\begin{frame}[label=appB4]{B4. Exp 4 --- Label: means}
+  \centering\input{tables/means_label}
+\end{frame}
+\begin{frame}{B4. Exp 4 --- Label: effects}
+  \centering\input{tables/effects_label}
+\end{frame}
+\begin{frame}{B4. Exp 4 --- pooled by organization}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{label/pooled_by_organization.png}
+\end{frame}
+
+% ---------------- C ----------------
+\begin{frame}[label=appC]{C. Robustness}
+  \hyperlink{appC1}{\beamergotobutton{C1 Controls \& wording}}\ \hyperlink{appC2}{\beamergotobutton{C2 Logit vs.\ LPM}}\ \hyperlink{appC3}{\beamergotobutton{C3 Weights}}\ \hyperlink{appC4}{\beamergotobutton{C4 Recall / attention}}\\[1em]
+  Covariate-adjusted estimates are in each B table (``Ctrls'' columns).
+\end{frame}
+\begin{frame}[label=appC1]{C1. Control groups and vignette wording}
+  \centering\input{tables/robust_controls}\\[.6em]
+  \includegraphics[width=.7\textwidth,height=.45\textheight,keepaspectratio]{cross_survey/fig1_vignette_wording_controls.png}
+\end{frame}
+\begin{frame}[label=appC2]{C2. Logit AMEs vs.\ LPM (genocide = yes)}
+  \centering\input{tables/robust_logit}
+\end{frame}
+\begin{frame}[label=appC3]{C3. Weighted vs.\ unweighted outcome means}
+  \centering\input{tables/robust_weights}
+\end{frame}
+\begin{frame}[label=appC4]{C4. Recall / attention failures: retained vs.\ excluded}
+  \centering\input{tables/robust_recall}
+\end{frame}
+
+% ---------------- D ----------------
+\begin{frame}[label=appD]{D. Crosstabs: who says ``genocide''?}
+  Pooled across all four surveys and arms. Raw share saying ``genocide''; adjusted share and difference from reference level (survey and arm fixed effects \todo{confirm adjustment set}).\\[1em]
+  \hyperlink{appD0}{\beamergotobutton{D0 Summary}}\ \hyperlink{appD1}{\beamergotobutton{D1 Demographics}}\ \hyperlink{appD2}{\beamergotobutton{D2 SES}}\ \hyperlink{appD3}{\beamergotobutton{D3 Politics}}\\[.3em]
+  \hyperlink{appD4}{\beamergotobutton{D4 Religion}}\ \hyperlink{appD5}{\beamergotobutton{D5 News}}\ \hyperlink{appD6}{\beamergotobutton{D6 Social media}}\ \hyperlink{appD7}{\beamergotobutton{D7 Figures}}\ \hyperlink{appD8}{\beamergotobutton{D8 SES $\times$ news}}
+\end{frame}
+\begin{frame}[label=appD0]{D0. All characteristics: joint tests and gaps}
+  \centering\input{tables/xtab_summary}\\[.3em]
+  \raggedright\tiny Gap = highest minus lowest level (pts). Het.\ $p$: does the pattern differ across the four surveys?
+\end{frame}
+\begin{frame}[label=appD1]{D1. Age, gender, race}
+  \centering\input{tables/xtab_demog1}
+\end{frame}
+\begin{frame}[label=appD2]{D2. Income, education}
+  \centering\input{tables/xtab_demog2}
+\end{frame}
+\begin{frame}[label=appD3]{D3. Party, 2024 vote, ideology}
+  \centering\input{tables/xtab_politics}
+\end{frame}
+\begin{frame}[label=appD4]{D4. Religion and religiosity}
+  \centering\input{tables/xtab_religion}
+\end{frame}
+\begin{frame}[label=appD5]{D5. News attention and platforms}
+  \centering\input{tables/xtab_news}
+\end{frame}
+\begin{frame}[label=appD6]{D6. Social media (1/2)}
+  \centering\input{tables/xtab_social1}
+\end{frame}
+\begin{frame}{D6. Social media (2/2)}
+  \centering\input{tables/xtab_social2}
+\end{frame}
+\begin{frame}[label=appD7]{D7. Crosstab figures: demographics, politics \& religion}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.75\textheight,keepaspectratio]{crosstabs/xtab_demographics.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.75\textheight,keepaspectratio]{crosstabs/xtab_politics_religion.png}
+\end{frame}
+\begin{frame}{D7. Crosstab figures: news \& social media}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.75\textheight,keepaspectratio]{crosstabs/xtab_news.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.75\textheight,keepaspectratio]{crosstabs/xtab_social_media.png}
+\end{frame}
+\begin{frame}[label=appD8]{D8. Education, income \& news: gradients}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{crosstabs/ses_news_gradients.png}
+\end{frame}
+\begin{frame}{D8. Education, income \& news: joint distribution}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{crosstabs/ses_news_heatmaps.png}
+\end{frame}
+
+% ---------------- E ----------------
+\begin{frame}[label=appE]{E. Heterogeneity}
+  \hyperlink{appE1}{\beamergotobutton{E1 Common moderators}}\ \hyperlink{appE2}{\beamergotobutton{E2 By experiment}}\\[1em]
+  902 moderator $\times$ outcome tests; after BH correction, one has $q<.10$. Treat subgroup patterns as descriptive.
+\end{frame}
+\begin{frame}[label=appE1]{E1. Common moderators across surveys}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{cross_survey/fig4_common_moderators.png}
+\end{frame}
+\begin{frame}[label=appE2]{E2. Heterogeneity: Intent and Tactic}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_heterogeneity_intent.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_heterogeneity_tactic.png}
+\end{frame}
+\begin{frame}{E2. Heterogeneity: Target and Label}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_heterogeneity_target.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_heterogeneity_label.png}
+\end{frame}
+\begin{frame}{E2. Subgroup effects on genocide = yes: Intent and Tactic}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_subgroups_genocide_intent.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_subgroups_genocide_tactic.png}
+\end{frame}
+\begin{frame}{E2. Subgroup effects on genocide = yes: Target and Label}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_subgroups_genocide_target.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_subgroups_genocide_label.png}
+\end{frame}
+
+% ---------------- F ----------------
+\begin{frame}[label=appF]{F. Secondary outcomes: Intent and Tactic}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_secondary_effects_intent.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_secondary_effects_tactic.png}
+\end{frame}
+\begin{frame}{F. Secondary outcomes: Target and Label}
+  \centering
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_secondary_effects_target.png}\hfill
+  \includegraphics[width=.49\textwidth,height=.78\textheight,keepaspectratio]{secondary/fig_secondary_effects_label.png}
+\end{frame}
+
+% ---------------- G ----------------
+\begin{frame}[label=appG]{G. Definitions \& attitudes}
+  \hyperlink{appG1}{\beamergotobutton{G1 Definition criteria}}\ \hyperlink{appG2}{\beamergotobutton{G2 Treatment effects}}\ \hyperlink{appG3}{\beamergotobutton{G3 Attitudes}}\\[1em]
+  Open-ended ``In your own words\ldots'' definitions, coded for criteria \todo{coding method: dictionary? validation?}
+\end{frame}
+\begin{frame}[label=appG1]{G1. What respondents' definitions mention}
+  \centering\input{tables/definitions}\\[.5em]
+  \includegraphics[width=.6\textwidth,height=.45\textheight,keepaspectratio]{definitions/definitions_by_education.png}
+\end{frame}
+\begin{frame}[label=appG2]{G2. Do treatments change definitions?}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{cross_survey/fig5_definitions_by_treatment.png}
+\end{frame}
+\begin{frame}[label=appG3]{G3. Attitudes toward the term}
+  \centering\input{tables/attitudes}\\[.5em]
+  \includegraphics[width=.75\textwidth,height=.5\textheight,keepaspectratio]{cross_survey/fig6_term_attitudes_by_treatment.png}
+\end{frame}
+
+% ---------------- H ----------------
+\begin{frame}[label=appH]{H. Real-world events respondents had in mind}
+  \hyperlink{appH1}{\beamergotobutton{H1 Topics}}\ \hyperlink{appH2}{\beamergotobutton{H2 Gaza mention as moderator}}\\[1em]
+  ``Were you thinking about any real-world event while reading this scenario?'' (Yes / No / Not sure), then described in their own words.
+\end{frame}
+\begin{frame}[label=appH1]{H1. Topics mentioned (dictionary coding, pooled)}
+  \begin{columns}[c]
+    \column{.5\textwidth}\centering\input{tables/events}
+    \column{.48\textwidth}\includegraphics[width=\textwidth,height=.75\textheight,keepaspectratio]{event_topics/fig_event_topics_by_survey.png}
+  \end{columns}
+\end{frame}
+\begin{frame}{H1. Structural topic model (k = 12)}
+  \centering\includegraphics[width=\textwidth,height=.8\textheight,keepaspectratio]{event_topics/fig_stm_topics.png}
+\end{frame}
+\begin{frame}[label=appH2]{H2. Does thinking of Gaza moderate treatment effects?}
+  \centering\input{tables/gaza}\\[.5em]
+  \raggedright\footnotesize Main est.: difference in genocide = yes for respondents mentioning Gaza; interaction $p$: joint test of Gaza $\times$ arms. Post-treatment measure --- interpret with care.
+\end{frame}
+
+\end{document}

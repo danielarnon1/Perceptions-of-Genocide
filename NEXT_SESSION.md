@@ -2,6 +2,19 @@
 
 *Left by Daniel on 2026-12-07 for the next Claude Code session. Read this before doing anything else.*
 
+## Update 2 (late, 2026-12-07): the working draft is `slides/workshop.tex`
+
+Daniel picked the direction. **Audience: a department-wide political science workshop**, with faculty and grad students from American, CP, IR, policy/admin, criminal justice and public law. They will critique substance, story and methods.
+- **Hook:** a broad puzzle with semi-generalizable evidence. The Google Trends slide is a placeholder for Daniel's screenshots. The in-sample real-world-event recall is already on a slide.
+- **Lit and theory:** organized by subfield and stated clearly, leading to the hypotheses. **Replace the current lit slides with the paper's front end and its citations.** These are in `main.tex` inside Daniel's zipped LaTeX folder, which is not in the repo. Ask him for it.
+- **Schema tracker:** the four components (intent · acts & scale · protected group · designation) run in the headline on every frame from the question to the conclusion. Keep it.
+- **Appendix:** heavy, with a clickable contents page (A–H). Crosstabs live in D.
+- **Source of truth for what was fielded:** the QSF files and `dashboard.html`, not the PAP. There were slight departures. The treatment wordings in A1 still come from the PAP and need checking against the QSF.
+- **Obligation** = "Do governments have an obligation to respond?" (`support_action`).
+- **Recall failures (Exp 1, 3)** are retained with a dummy. Confirmed robust to excluding them: appendix C4.
+- **Appendix tables** are generated from `Figures/` CSVs by `slides/make_tables.py`, run as `python3 make_tables.py <repo>`. An R port is pending if Daniel wants one. Don't hand-edit `slides/tables/`.
+- Options A–C (`slides/option*.tex`, `FLOW_OPTIONS.md`) are superseded. Keep them for reference only.
+
 ## Update (overnight, 2026-12-07)
 
 Three draft flows already exist in `slides/`. Read `slides/FLOW_OPTIONS.md` first: it compares the options, summarizes the results so far (with source CSVs), and ends with open questions for Daniel. Start there. Ask Daniel those questions, then help him pick and merge an option into his real deck. Don't start over.
