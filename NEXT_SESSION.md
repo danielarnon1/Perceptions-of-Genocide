@@ -1,0 +1,79 @@
+# Next session: build the flow of the presentation
+
+*Left by Daniel on 2026-12-07 for the next Claude Code session. Read this before doing anything else.*
+
+## Your task for the first part of the session
+
+Do **not** edit slides yet. Read this note, the PAP (`Perceptions_of_Genocide-PAP v3.md`), the README, and the outputs in `Figures/`. Then propose a **slide-by-slide flow** for the talk that follows the schema below, and wait for Daniel to react before you write any LaTeX.
+
+The slides are Beamer/LaTeX and are **not in this repo**. Ask Daniel for the `.tex` file, or for the Overleaf project, if you don't have it yet.
+
+What to deliver:
+
+1. A numbered outline: one line per slide, giving the title, the one claim the slide makes, and the figure or table it uses (with its filename in `Figures/`, where one exists).
+2. A short list of gaps: results the story needs that don't exist yet, slides with no evidence behind them, and places where the PAP and the realized analysis differ.
+3. Questions for Daniel. Ask them; don't guess.
+
+## Daniel's notes (lightly cleaned, in his order)
+
+**Start slow.** What is the internationally recognized definition, and what does it mean? Pre-empt: *I won't adjudicate today what is or is not genocide.* The talk is about what people think genocide is, how they understand it, and when they think they see it and designate it. It also probes a bit into *why* they think this way.
+
+The questions are built around the international definition and how it shapes the designation of an act as genocide.
+
+**Why this term?** It has a meaning and a high threshold. There are lower-threshold terms (crimes against humanity, war crimes, and designations within them such as ethnic cleansing), and we may go there next. For now we stay with understanding the term on its face. Why? The term is used a lot these days and has become contentious. In my circles I encounter it more often than I used to, and I want to understand how its use is shaped and is being shaped.
+
+**What do we know so far (lit review)?** Judgments of violence are shaped by biases against "others" who are deemed more or less rightful, in predictable ways. But how does that intersect with designating a *label* for violence?
+- Is it about victim and oppressor? (lit)
+- Is it about racial/ethnic/religious/sectarian groupness? (lit)
+- Is it about who is more or less deserving of violence by the state, and how that intersects with perceptions of security? (lit)
+
+**Theory: what should we expect?** How does the definition operate?
+- Strict textualness?
+- Scale and scope?
+- Targets and victims?
+- Who designates it?
+- The highest bar: intent.
+- What is necessary, and what is sufficient?
+
+(More theory building comes later.)
+
+**Hypotheses follow this schema, and so do the results.** The schema is intent, severity and scale, label and organization, targeting. Integrate it throughout the talk and walk through the four components of the definition. Pose the central question as a core component of the definition, and carry it through, so the audience arrives at the research design already expecting these four treatments.
+
+**Research design.** Then show the variants within each treatment, with one slide per experiment. Each slide gives the experiment's details: N, the treatment arms (2×2, 4 arms, or whatever the design is), and the expected outcomes on the DVs. Daniel listed the DVs as "genocide yes/no, obligation to [respond], genocide definitions."
+- Slides 1–4: one experiment each.
+- Slide 5: the four surveys pooled, across treatment and control arms.
+- The DVs can be mentioned on these slides, but they probably need a slide of their own covering robustness and other measures. Summarize everything else there: these are things we can still look at and will look at.
+
+**Results: here's the story so far.** Use the results headlines from before, and attach specific results in one frame of findings.
+- Start with the baseline control. Show the control vignette again, then the variants.
+- Run through the findings.
+- Compile them, then look across them to examine and see what the pattern is.
+
+**Then write the conclusion and return to the intro.** See how it flows.
+
+## Mapping to check: the Convention's components and the four experiments
+
+Genocide Convention, Art. II: *acts committed with intent to destroy, in whole or in part, a national, ethnical, racial or religious group, as such*, followed by the five enumerated acts (a)–(e). This text is quoted in the PAP, §"What is Genocide?". A first-pass mapping for Daniel to confirm or change:
+
+| Component of the definition | Experiment | Arms (from PAP Table 1) |
+|---|---|---|
+| Intent ("intent to destroy… as such") | Exp 1: Intent | none / states intent / denies / denies + security rationale |
+| Acts and "in whole or in part" (scale) | Exp 2: Tactic × Severity | control + {killing, sexual violence, infrastructure} × {hundreds, tens of thousands} |
+| Protected group (national/ethnical/racial/religious) | Exp 3: Target group × Victim status | "civilians" + {political opposition, racial minority} × {militant, non-violent} |
+| Who designates it | Exp 4: Organization × Labeling | none + {UN, HROs, US} × {"serious human rights abuses", "genocide"} |
+
+Note that "who designates" is not part of the legal text. It is the *social* side of the definition, so decide how to frame that slide.
+
+## Dataset and design quirks to raise with Daniel (don't resolve these yourself)
+
+- **N per experiment.** The PAP gives only planned sizes (Table 9, and 10,000 total on the consent form). Pull the realized Ns, after the attention-check exclusions, from the scripts and outputs, and confirm them with Daniel.
+- **Number of arms in Exp 1.** Table 1 lists four conditions (3a and 3b), but the power table counts three.
+- **DV names.** Daniel's notes say "genocide yes/no, obligation, definitions." The PAP's primary DVs are classification (Y/N), fit (1–7), support for international action (Y/N) and preferred response. The obligation-to-respond item and the open-ended definitions (`definitions_open.R`) are post-treatment items. Ask which three he wants on the design slides.
+- **Pooled slide.** Check what `cross_survey.R` and the pooled scripts (`label_pooled.R`, `target_pooled.R`) actually pool. It is either the controls across the four surveys or treatment vs. control. Confirm before building the slide.
+
+## Style reminders
+
+- Precise; walk through the bigger ideas in bullets; be blunt about weak spots in the flow.
+- Code: R, tidyverse, commented, non-verbose.
+- Check every citation and fact before putting it on a slide.
+- Stay on task: flow first, then slides.
