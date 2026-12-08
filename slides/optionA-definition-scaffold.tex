@@ -1,0 +1,241 @@
+% OPTION A — Definition as scaffold. Follows NEXT_SESSION.md order literally.
+% Numbers are from Figures/ CSVs (file named in a comment on each frame).
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble}
+
+\begin{document}
+
+\begin{frame}\titlepage\end{frame}
+
+% ---------- 1. Start slow ----------
+\begin{frame}{Start slow}
+  \begin{itemize}
+    \item There is an internationally recognized legal definition of genocide.
+    \item \textbf{Today I will not adjudicate} what is or is not a genocide.
+    \item The question is what \emph{people} think genocide is:
+      \begin{itemize}
+        \item how they understand it
+        \item when they think they see it, and designate it
+        \item and a first look at \emph{why}
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The legal definition (Genocide Convention, Art.~II, 1948)}
+  \small
+  \textit{``\ldots any of the following acts committed with \textbf{intent to destroy}, \textbf{in whole or in part}, a \textbf{national, ethnical, racial or religious group}, as such:''}
+  \begin{enumerate}[(a)]
+    \item Killing members of the group;
+    \item Causing serious bodily or mental harm to members of the group;
+    \item Deliberately inflicting on the group conditions of life calculated to bring about its physical destruction in whole or in part;
+    \item Imposing measures intended to prevent births within the group;
+    \item Forcibly transferring children of the group to another group.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{What the definition asks for: four components}
+  \begin{columns}[T]
+    \column{.5\textwidth}
+    \textbf{In the text}
+    \begin{enumerate}
+      \item \textbf{Intent} --- ``intent to destroy \ldots as such'' (the highest bar)
+      \item \textbf{Acts \& scale} --- (a)--(e), ``in whole or in part''
+      \item \textbf{Protected group} --- national, ethnical, racial, religious
+    \end{enumerate}
+    \column{.5\textwidth}
+    \textbf{Around the text}
+    \begin{enumerate}\setcounter{enumi}{3}
+      \item \textbf{Designation} --- who calls it genocide, and does that matter?
+    \end{enumerate}
+    \vspace{1em}
+    \footnotesize\todo{Decide framing: designation is social, not legal.}
+  \end{columns}
+\end{frame}
+
+% ---------- 2. Why this term ----------
+\begin{frame}{Why this term?}
+  \begin{itemize}
+    \item The term has a meaning --- and a \textbf{high threshold}
+    \item Lower-threshold neighbors: crimes against humanity, war crimes; designations within them (e.g., ethnic cleansing) --- \emph{maybe next}
+    \item For now: the term on its face
+    \item Why now? It is used a lot, it has become contentious, and I encounter it more often than I used to \todo{evidence of usage trend?}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Central question}
+  \centering\Large
+  How do people decide that violence is genocide --- \\[.5em]
+  and how does the definition shape that designation?
+\end{frame}
+
+% ---------- 3. What we know ----------
+\begin{frame}{What we know: perceptions of violence are biased, predictably}
+  \begin{itemize}
+    \item Publics condemn or justify state and non-state violence, but through in-group lenses (Manekin \& Mitts 2022; Wasow 2020; Edwards \& Arnon 2021)
+    \item More violence $\rightarrow$ stronger condemnation
+    \item In the US, partisanship shapes perceptions of perpetrators more than race, religion or citizenship (Cordell 2025)
+    \item \textbf{Open question:} how does this carry over to a \emph{label} for violence?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Three candidate logics}
+  \begin{enumerate}
+    \item \textbf{Victim vs.\ oppressor} \todo{cite}
+    \item \textbf{Groupness} --- racial / ethnic / religious / sectarian \todo{cite}
+    \item \textbf{Deservingness \& security} --- who ``deserves'' state violence \todo{cite}
+  \end{enumerate}
+\end{frame}
+
+% ---------- 4. Theory ----------
+\begin{frame}{Theory: how does the definition operate?}
+  \begin{itemize}
+    \item Strict textualness?
+    \item Scale and scope?
+    \item Targets and victims?
+    \item Who designates it?
+    \item Intent --- the highest bar
+  \end{itemize}
+  \vspace{.5em}
+  \textbf{What is necessary? What is sufficient?}
+\end{frame}
+
+\begin{frame}{Expectations, by component}
+  \small
+  \begin{tabular}{@{}lll@{}}\toprule
+    Component & Expectation & Experiment\\\midrule
+    Intent & Stated intent $\uparrow$ classification & Exp 1\\
+    Acts \& scale & More severe / systematic $\uparrow$ & Exp 2\\
+    Protected group & Group targeting $\uparrow$; civilians $\uparrow$ vs.\ militants & Exp 3\\
+    Designation & ``Genocide'' label $\uparrow$, more so from credible source & Exp 4\\\bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------- 5. Research design ----------
+\begin{frame}{Design: four vignette experiments, one story}
+  \begin{itemize}
+    \item US online samples, \textbf{N $\approx$ 8,000} (1,300 / 2,499 / 1,700 / 2,497) \todo{confirm exclusions}
+    \item Same news-style story about ``Country B''; one sentence varies
+    \item Each experiment has its own control
+    \item DVs: genocide yes/no \textbullet\ fit (1--5) \todo{1--5 or 1--7?} \textbullet\ obligation to respond \textbullet\ open-ended definition
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The vignette (control)}
+  \small
+  \fbox{\parbox{.9\textwidth}{
+  \textbf{World News Today} --- International Desk\\[.3em]
+  Reports from local residents and independent observers indicate that the government of Country B has carried out a campaign against its people in parts of the country over the last six months.\\[.3em]
+  \textcolor{blue}{[Treatment sentence]}\\[.3em]
+  Local organizations report that individuals and communities in affected areas have experienced major disruptions to daily life. \ldots\ Public debate continues over how to characterize the situation in Country B and what actions, if any, the international community should take.}}
+  \vspace{.3em}\\\footnotesize\todo{Short vs.\ long control wording differs across surveys --- show the one used.}
+\end{frame}
+
+\begin{frame}{Exp 1: Intent \hfill N = 1,300}
+  \begin{tabular}{@{}ll@{}}\toprule
+    Arm & Treatment sentence\\\midrule
+    Control & No information about intent\\
+    Denial & Leaders deny targeting any particular group\\
+    Denial + security & \ldots and explain it thwarts an imminent security threat\\
+    Stated intent & Leaders explicitly state a goal of destroying the group\\\bottomrule
+  \end{tabular}
+  \vspace{.5em}\\Expect: stated intent $\uparrow$; denial $\downarrow$?
+\end{frame}
+
+\begin{frame}{Exp 2: Tactic $\times$ Severity \hfill N = 2,499}
+  \centering
+  \begin{tabular}{@{}lcc@{}}\toprule
+    & Hundreds & Tens of thousands\\\midrule
+    Targeted killings & \checkmark & \checkmark\\
+    Sexual violence & \checkmark & \checkmark\\
+    Infrastructure destruction & \checkmark & \checkmark\\\bottomrule
+  \end{tabular}\\[.3em]
+  + control (no tactic or scale) = 7 arms\\[.5em]
+  \raggedright Expect: killing $>$ others; tens of thousands $>$ hundreds
+\end{frame}
+
+\begin{frame}{Exp 3: Target group $\times$ Activity \hfill N = 1,700}
+  \centering
+  \begin{tabular}{@{}lcc@{}}\toprule
+    & Violent & Non-violent\\\midrule
+    Political opposition & \checkmark & \checkmark\\
+    Racial minority & \checkmark & \checkmark\\\bottomrule
+  \end{tabular}\\[.3em]
+  + control (``civilians'') = 5 arms\\[.5em]
+  \raggedright Expect: racial minority $>$ opposition (protected group); non-violent $>$ violent
+\end{frame}
+
+\begin{frame}{Exp 4: Organization $\times$ Label \hfill N = 2,497}
+  \centering
+  \begin{tabular}{@{}lcc@{}}\toprule
+    & ``Serious human rights abuses'' & ``Genocide''\\\midrule
+    United Nations & \checkmark & \checkmark\\
+    Int'l human rights groups & \checkmark & \checkmark\\
+    US government & \checkmark & \checkmark\\\bottomrule
+  \end{tabular}\\[.3em]
+  + control (no characterization) = 7 arms\\[.5em]
+  \raggedright Expect: ``genocide'' $>$ ``abuses''; larger from credible source
+\end{frame}
+
+\begin{frame}{Pooling the four surveys, and what else we measured}
+  \begin{itemize}
+    \item Pooled: each arm vs.\ its own control, on one scale
+    \item Also measured: obligation to respond; preferred response; open-ended definition; attitudes toward the term; robustness (controls, weights, logit vs.\ LPM)
+    \item \emph{Things we can still --- and will --- look at}: heterogeneity, news diet, Gaza stance
+  \end{itemize}
+\end{frame}
+
+% ---------- 6. Results ----------
+\begin{frame}{Baseline: a bare ``campaign'' is already genocide to a third}
+  % robustness/control_rates_all_surveys.csv
+  \centering
+  \begin{tabular}{@{}lc@{}}\toprule
+    Control group & \% ``genocide''\\\midrule
+    Exp 4 (label) & 30\\
+    Exp 2 (tactic) & 32\\
+    Exp 3 (target) & 39\\
+    Exp 1 (intent) & 41\\\bottomrule
+  \end{tabular}\\[.5em]
+  \raggedright\small Part of the spread is wording: long control text $\approx$ +9 pts vs.\ short (\texttt{cross\_survey/1\_\ldots csv})
+\end{frame}
+
+\begin{frame}{Findings by component}
+  % intent/, exp2_, target/pooled_contrasts, label/pooled_contrasts
+  \small
+  \begin{columns}[T]
+    \column{.5\textwidth}
+    \textbf{Intent}: stated intent +23 pts (41\%$\to$65\%); denial = silence\\[.6em]
+    \textbf{Acts \& scale}: killing +29/+38; sexual violence +12/+18; infrastructure +22/+17 --- scale matters for killing only
+    \column{.5\textwidth}
+    \textbf{Group}: racial minority vs.\ opposition +13 pts; violent vs.\ non-violent: +1 (n.s.)\\[.6em]
+    \textbf{Designation}: ``genocide'' vs.\ ``abuses'' +8 pts; messenger doesn't matter (joint $p=.25$)
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Every treatment on one scale}
+  \centering
+  \includegraphics[height=.85\textheight]{cross_survey/fig2_all_treatments_one_scale.png}
+\end{frame}
+
+\begin{frame}{Calling it genocide $\neq$ wanting to act}
+  % exp2_treatment_effects.csv; intent/; cross_survey/3a
+  \begin{itemize}
+    \item 70--76\% say the international community should act, even in control
+    \item Intent and killing move the label, not the obligation (n.s.)
+    \item Sexual violence: smallest label effect, \textbf{largest obligation effect} (+9 to +11)
+    \item Individually, classifiers are $\approx$17 pts more likely to support action (correlational)
+  \end{itemize}
+\end{frame}
+
+% ---------- 7. Conclusion ----------
+\begin{frame}{Back to the definition}
+  \begin{itemize}
+    \item \textbf{Intent}: used --- strongly --- when stated; denial isn't credited
+    \item \textbf{Acts \& scale}: killing is the prototype; numbers matter only for killing
+    \item \textbf{Protected group}: race, not innocence
+    \item \textbf{Designation}: the word nudges; the messenger doesn't
+  \end{itemize}
+  \vspace{.5em}
+  \todo{One-sentence takeaway that returns to slide 2}
+\end{frame}
+
+\end{document}

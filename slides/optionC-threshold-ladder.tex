@@ -1,0 +1,101 @@
+% OPTION C — Threshold ladder. Public/layman register, ~16 frames.
+% Ladder chart: effects in pts vs. each survey's own control (cross_survey/fig2 source CSVs).
+\documentclass[aspectratio=169,12pt]{beamer}
+\input{preamble}
+
+\begin{document}
+
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Not a verdict}
+  \centering\large
+  I'm not here to tell you what is or isn't genocide.\\[.8em]
+  I want to know when \emph{you} would call it one --- and why.
+\end{frame}
+
+\begin{frame}{The definition, in plain words}
+  Genocide is acts like killing \ldots\\[.3em]
+  \quad committed \textbf{to destroy} \ldots\\[.3em]
+  \quad\quad all or part of a \textbf{national, ethnic, racial or religious group} \ldots\\[.3em]
+  \quad\quad\quad \textbf{as such} --- because of who they are.\\[1em]
+  \footnotesize (Genocide Convention, 1948, Art.~II)
+\end{frame}
+
+\begin{frame}{Why ask now?}
+  \begin{itemize}
+    \item The word is everywhere
+    \item It has a high bar --- there are lower ones: war crimes, crimes against humanity, ethnic cleansing
+    \item People clearly don't agree on where the line is
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The experiment in one picture}
+  \centering
+  8,000 Americans read the same short news story about ``Country B.''\\[.5em]
+  \textbf{We changed one sentence.}\\[.5em]
+  Then asked: \emph{would you call this genocide?}
+\end{frame}
+
+\begin{frame}{Step 0: one in three already say yes}
+  \centering\Huge 30--41\%\\[.3em]
+  \normalsize call a vague ``campaign against its people'' genocide
+\end{frame}
+
+\begin{frame}{What moves people over the line?}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      xbar, width=.55\textwidth, height=.78\textheight,
+      xlabel={Points above that survey's control},
+      symbolic y coords={UN says ``genocide'',US says ``genocide'',HROs say ``genocide'',Racial minority targeted,Leader states intent to destroy,Killing: hundreds,Killing: tens of thousands},
+      ytick=data, y tick label style={font=\small},
+      nodes near coords, nodes near coords align={horizontal},
+      xmin=0, xmax=45, bar width=9pt, enlarge y limits=0.1]
+      % label/, target/ (non-violent arm), intent/, exp2_ — no-controls estimates
+      \addplot coordinates {(2,UN says ``genocide'') (7,US says ``genocide'') (8,HROs say ``genocide'') (11,Racial minority targeted) (23,Leader states intent to destroy) (29,Killing: hundreds) (38,Killing: tens of thousands)};
+    \end{axis}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Biggest steps: killing, and saying it out loud}
+  \begin{itemize}
+    \item Tens of thousands killed: +38 pts --- to 70\%
+    \item Leader states a goal of destroying the group: +23 --- to 65\%
+    \item Racial minority (vs.\ civilians): +11
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What does \emph{not} move people}
+  \begin{itemize}
+    \item The government \textbf{denying} it --- even with a security reason
+    \item \textbf{Who} says ``genocide'' --- UN, rights groups, US look the same
+    \item Whether the victims \textbf{fought back}
+    \item A political opposition (vs.\ an ethnic/racial group)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Calling it genocide $\neq$ wanting to act}
+  \begin{itemize}
+    \item About three in four want the world to act --- whatever the details
+    \item Sexual violence: the \emph{least} likely to be called genocide, the \emph{most} likely to make people want action
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{So how do people use the definition?}
+  \begin{itemize}
+    \item \textbf{Intent}: yes --- when it's spoken
+    \item \textbf{Group}: yes --- race/ethnicity, not politics
+    \item \textbf{Acts}: killing above all
+    \item \textbf{Labels}: a nudge, not a verdict
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What this means for the argument about the word}
+  \todo{Daniel: 2--3 bullets --- implications for public debate; terminology for this audience}
+\end{frame}
+
+\begin{frame}
+  \centering\Large Thank you\\[.5em]\normalsize\todo{contact / dashboard link}
+\end{frame}
+
+\end{document}

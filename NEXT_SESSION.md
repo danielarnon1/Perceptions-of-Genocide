@@ -2,6 +2,10 @@
 
 *Left by Daniel on 2026-12-07 for the next Claude Code session. Read this before doing anything else.*
 
+## Update (overnight, 2026-12-07)
+
+Three draft flows already exist in `slides/`. Read `slides/FLOW_OPTIONS.md` first: it compares the options, summarizes the results so far (with source CSVs), and ends with open questions for Daniel. Start there. Ask Daniel those questions, then help him pick and merge an option into his real deck. Don't start over.
+
 ## Your task for the first part of the session
 
 Do **not** edit slides yet. Read this note, the PAP (`Perceptions_of_Genocide-PAP v3.md`), the README, and the outputs in `Figures/`. Then propose a **slide-by-slide flow** for the talk that follows the schema below, and wait for Daniel to react before you write any LaTeX.

@@ -1,0 +1,149 @@
+% OPTION B — Folk vs. legal definition. Puzzle-first; per-experiment design in appendix.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble}
+
+\begin{document}
+
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Not adjudicating}
+  \centering\large
+  Today I won't say what is or isn't genocide.\\[.8em]
+  I'll ask what people \emph{think} it is --- and what actually moves them to say so.
+\end{frame}
+
+\begin{frame}{A question for the room}
+  \centering\Large
+  In a sentence: what makes something a genocide?\\[1em]
+  \normalsize\textit{(write it down --- we'll come back to it)}
+\end{frame}
+
+\begin{frame}{What $\approx$8,000 Americans wrote}
+  % definitions/definitions_prevalence.csv (range across 4 surveys)
+  \centering
+  \begin{tabular}{@{}lc@{}}\toprule
+    Mentions\ldots & Share of respondents\\\midrule
+    A group & 41--50\%\\
+    Killing & 37--48\%\\
+    Elimination / destruction & 20--28\%\\
+    Scale & 21--30\%\\
+    \textbf{Intent} & \textbf{15--21\%}\\\bottomrule
+  \end{tabular}\\[.5em]
+  \small\todo{confirm coding scheme; consider figure definitions/definitions\_genocide\_rate.png}
+\end{frame}
+
+\begin{frame}{What the law says}
+  \small
+  \textit{``\ldots acts committed with \textbf{intent to destroy}, in whole or in part, a \textbf{national, ethnical, racial or religious group}, as such: (a) killing members of the group; (b) \ldots''} --- Genocide Convention, Art.~II
+  \vspace{1em}
+  \begin{itemize}
+    \item Legal bar: \textbf{intent}. Public answer: \textbf{group + killing}.
+    \item Does the folk definition track the legal one --- or something else?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why it matters, and why now}
+  \begin{itemize}
+    \item High threshold; lower-threshold neighbors (crimes against humanity, war crimes, ethnic cleansing)
+    \item The term is used more, and is more contested \todo{usage evidence}
+    \item Labels carry obligations --- legal and political
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What we know}
+  \begin{itemize}
+    \item Judgments of violence follow in-group biases, predictably (Manekin \& Mitts 2022; Wasow 2020; Edwards \& Arnon 2021; Cordell 2025)
+    \item Candidate logics for the \emph{label}: victim/oppressor \textbullet\ groupness \textbullet\ deservingness \& security \todo{cites}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Theory: necessary vs.\ sufficient}
+  If people use the legal definition, then:
+  \begin{enumerate}
+    \item Stated \textbf{intent} should move them most
+    \item A \textbf{protected group} should matter more than a political one
+    \item \textbf{Killing at scale} should matter more than other harms
+    \item An authoritative \textbf{label} should add little beyond the facts
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Design: one story, four levers}
+  \small
+  \begin{tabular}{@{}llr@{}}\toprule
+    Lever & Variation & N\\\midrule
+    Intent & none / denial / denial + security / stated & 1,300\\
+    Acts \& scale & \{killing, sexual violence, infrastructure\} $\times$ \{hundreds, tens of thousands\} & 2,499\\
+    Group & \{opposition, racial minority\} $\times$ \{violent, non-violent\} & 1,700\\
+    Label & \{UN, HROs, US\} $\times$ \{``abuses'', ``genocide''\} & 2,497\\\bottomrule
+  \end{tabular}\\[.5em]
+  Each lever vs.\ its own control. Details in appendix.
+\end{frame}
+
+\begin{frame}{The story everyone read}
+  \small
+  \fbox{\parbox{.9\textwidth}{
+  The government of Country B has carried out a campaign against its people in parts of the country over the last six months.
+  \textcolor{blue}{[one sentence changes]} \ldots\ Public debate continues over how to characterize the situation \ldots}}\\[.5em]
+  Control: 30--41\% already call this genocide.
+\end{frame}
+
+\begin{frame}{1. Intent: rarely named, strongly used}
+  \centering
+  \includegraphics[height=.7\textheight]{intent/fig_intent_means.png}\\
+  \small Stated intent +23 pts (41\%$\to$65\%). Denial $\approx$ silence.
+\end{frame}
+
+\begin{frame}{2. Acts \& scale: killing is the prototype}
+  \centering
+  \includegraphics[height=.7\textheight]{fig_tactic_severity.png}\\
+  \small Killing +29/+38. Scale matters for killing only.
+\end{frame}
+
+\begin{frame}{3. Group: race, not innocence}
+  \centering
+  \includegraphics[height=.7\textheight]{target/pooled_by_group.png}\\
+  \small Racial minority vs.\ opposition +13 pts; violent vs.\ non-violent +1 (n.s.)
+\end{frame}
+
+\begin{frame}{4. Label: the word, not the messenger}
+  \centering
+  \includegraphics[height=.7\textheight]{label/pooled_by_label.png}\\
+  \small ``Genocide'' vs.\ ``abuses'' +8 pts; UN = HROs = US (joint $p=.25$)
+\end{frame}
+
+\begin{frame}{All levers on one scale}
+  \centering
+  \includegraphics[height=.85\textheight]{cross_survey/fig2_all_treatments_one_scale.png}
+\end{frame}
+
+\begin{frame}{Twist: the label is not the obligation}
+  \centering
+  \includegraphics[height=.7\textheight]{cross_survey/fig3_classification_vs_obligation_arms.png}\\
+  \small Sexual violence: smallest label effect, largest obligation effect.
+\end{frame}
+
+\begin{frame}{What's next}
+  \begin{itemize}
+    \item Robustness: controls, weights, logit vs.\ LPM, control comparability
+    \item Who moves: heterogeneity by party, news diet, Gaza stance
+    \item Lower-threshold terms: crimes against humanity, ethnic cleansing
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The public's working definition}
+  \centering\large
+  \todo{Draft:} Killing, of a racial/ethnic group, at scale --- and if the perpetrator says so, that settles it. Who calls it genocide barely matters.
+\end{frame}
+
+\begin{frame}{Back to your answer}
+  \centering\large
+  Look at what you wrote.\\[.5em]
+  Did you name intent? \\[.3em] Would a leader's words change your mind?
+\end{frame}
+
+\appendix
+\begin{frame}{Appendix: experiment details}
+  \todo{Move per-experiment frames from Option A here (arms, N, expectations).}
+\end{frame}
+
+\end{document}
