@@ -94,3 +94,18 @@ Note that "who designates" is not part of the legal text. It is the *social* sid
 - Code: R, tidyverse, commented, non-verbose.
 - Check every citation and fact before putting it on a slide.
 - Stay on task: flow first, then slides.
+
+## Note for Dec 9 morning: is this about genocide or about Gaza?
+
+Start here before touching slides. Red-team doc: https://claude.ai/artifact/Kg7as5LP1mrVtQn3bRo76s
+
+- Gaza is the public's *prototype*, not its *rule*. 52% of those naming a real event named Israel/Gaza/Palestine (45–60% by survey); Holocaust 7%, Rwanda 1%. Gaza × arm interactions are n.s. in all four surveys (p = .21–.40; `Figures/gaza_interaction_summary.csv`). The mention is post-treatment.
+- Questions to work through:
+  1. Is Gaza the standard? (an exemplar, yes; a rule, no evidence so far)
+  2. Should it be? (Article II applies case by case; one contested exemplar may polarize the word itself. Myanmar is now an adjudicated exemplar after the ICJ's Nov 19, 2026 ruling, yet only 1.5–5.7% mention "Other Asia")
+  3. Is the study about genocide or about Gaza? (The design strips identity so the answer is "genocide"; Gaza is why it is urgent.)
+  4. Does opinion shape international law, or the reverse? The slide says public opinion "feeds" courts, but the cited papers test law → opinion:
+     - strezhnev2019rulers = Strezhnev, Simmons & Kim, "Rulers or Rules?", EJIL 2019 (illegality messages vs. elite cues, refugee policy)
+     - wallace2013international = Wallace, "International Law and Public Attitudes Toward Torture", IO 67(1) 2013
+     - von2017public = not identified; check bib.bib
+  Read these and either reword the slide or add a cite for opinion → courts.
